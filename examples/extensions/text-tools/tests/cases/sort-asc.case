@@ -1,0 +1,9 @@
+kind: command sort-asc
+--- input
+charlie
+alpha
+bravo
+--- expected
+alpha
+bravo
+charlie

@@ -1,0 +1,11 @@
+kind: command decode-jwt
+--- input
+eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiI0MiJ9.sig
+--- expected
+Header:
+{"alg":"HS256"}
+
+Payload:
+{"sub":"42"}
+
+Signature: 3 chars

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Drin
+GenericName=Text Editor
+Comment=Fast text editor with JSON, Markdown, TOML, YAML, HTML and CSV preview
+Exec=drin %F
+Icon=drin
+Terminal=false
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;application/json;application/toml;application/yaml;text/csv;text/html;
+StartupWMClass=drin

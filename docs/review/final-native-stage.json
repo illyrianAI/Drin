@@ -1,0 +1,63 @@
+[
+  {
+    "name": "final-x11-windows",
+    "args": [
+      "cargo",
+      "check",
+      "--locked",
+      "-p",
+      "drin",
+      "--target",
+      "x86_64-pc-windows-gnu"
+    ],
+    "exit": 0,
+    "seconds": 1.9253273010253906
+  },
+  {
+    "name": "final-x11-macos",
+    "args": [
+      "cargo",
+      "check",
+      "--locked",
+      "-p",
+      "drin",
+      "--target",
+      "aarch64-apple-darwin"
+    ],
+    "exit": 0,
+    "seconds": 1.652014970779419
+  },
+  {
+    "name": "final-x11-base64-cases",
+    "args": [
+      "/home/et/Desktop/drin/target/release/extkit",
+      "test",
+      "/tmp/drin-engineering-review/matrix-base64.dpx",
+      "/home/et/Desktop/drin/examples/extensions/base64/tests/cases"
+    ],
+    "exit": 0,
+    "seconds": 0.006310224533081055
+  },
+  {
+    "name": "final-x11-tasks-cases",
+    "args": [
+      "/home/et/Desktop/drin/target/release/extkit",
+      "test",
+      "/tmp/drin-engineering-review/matrix-tasks.dpx",
+      "/home/et/Desktop/drin/examples/extensions/tasks/tests/cases"
+    ],
+    "exit": 0,
+    "seconds": 0.009156227111816406
+  },
+  {
+    "name": "final-x11-wordtools-cases",
+    "args": [
+      "/home/et/Desktop/drin/target/release/extkit",
+      "test",
+      "/tmp/drin-engineering-review/matrix-wordtools.dpx",
+      "/home/et/Desktop/drin/examples/extensions/wordtools/tests/cases"
+    ],
+    "exit": 0,
+    "seconds": 0.013740301132202148
+  }
+]

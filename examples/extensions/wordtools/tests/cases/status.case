@@ -1,0 +1,5 @@
+kind: status count
+--- input
+one two three four
+--- expected
+4 words

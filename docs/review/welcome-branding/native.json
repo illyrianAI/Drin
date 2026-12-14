@@ -1,0 +1,20 @@
+{
+  "exit": 0,
+  "backend": "isolated Xvfb X11, real ordinary release, XTEST keyboard",
+  "steps": [
+    "startup Welcome",
+    "Ctrl+W on sole Welcome",
+    "middle-click sole Welcome",
+    "Ctrl+N then Ctrl+W",
+    "Ctrl+N then Ctrl+F",
+    "eight Ctrl+Plus",
+    "eight Ctrl+Minus",
+    "Ctrl+W to Welcome"
+  ],
+  "viewport": [
+    1900,
+    900
+  ],
+  "user_documents_used": false,
+  "config_root": "/tmp/drin-logo-checks/native-welcome-vih00dpm/CONFIG/drin"
+}

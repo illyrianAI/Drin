@@ -1,0 +1,49 @@
+{
+  "schema": 1,
+  "id": "drin.office",
+  "version": "1.1.0",
+  "name": "Office Documents (DOCX, ODT, RTF, XLSX)",
+  "description": "Open and save Word (.docx), OpenDocument (.odt), Rich Text (.rtf), and view Excel (.xlsx) workbooks as Markdown inside the WASM sandbox, with live progress reporting.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace"],
+  "contributes": {
+    "codecs": [
+      {
+        "id": "docx",
+        "name": "Word Document",
+        "extensions": ["docx"],
+        "text_format": "markdown",
+        "decode": true,
+        "encode": true
+      },
+      {
+        "id": "odt",
+        "name": "OpenDocument Text",
+        "extensions": ["odt"],
+        "text_format": "markdown",
+        "decode": true,
+        "encode": true
+      },
+      {
+        "id": "rtf",
+        "name": "Rich Text Format",
+        "extensions": ["rtf"],
+        "text_format": "markdown",
+        "decode": true,
+        "encode": true
+      },
+      {
+        "id": "xlsx",
+        "name": "Excel Workbook",
+        "extensions": ["xlsx"],
+        "text_format": "markdown",
+        "decode": true,
+        "encode": false
+      }
+    ],
+    "settings": [
+      { "id": "log_warnings", "title": "Log lossy conversion warnings", "type": "bool", "default": true }
+    ]
+  },
+  "limits": { "memory_mib": 64 }
+}

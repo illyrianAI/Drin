@@ -1,0 +1,14 @@
+{
+  "before": {
+    "bytes": 12427240,
+    "sha256": "4fee03a3256936f05d8bcaf19d260e9219afb0e3f76e5b368ef3bc0c299b60b1"
+  },
+  "release": {
+    "bytes": 12426848,
+    "sha256": "66690c65efdf5afce9a6221eb554a620310235e5d32bf1c4ca03295dfab7962c"
+  },
+  "installed": {
+    "bytes": 12426848,
+    "sha256": "66690c65efdf5afce9a6221eb554a620310235e5d32bf1c4ca03295dfab7962c"
+  }
+}

@@ -1,0 +1,6 @@
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: server already running
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: server already running
+PASS: tab-only native X11 cursor, alpha 128 {'width': 81, 'height': 36, 'x': 1500, 'y': 850, 'alpha': 128} {'width': 81, 'height': 36, 'x': 1300, 'y': 780, 'alpha': 128}
+PASS: native detach/merge, unsaved text, source closure, single-instance Unicode open, safe-mode refusal, last-document window close and final Welcome

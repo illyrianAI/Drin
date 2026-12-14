@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "id": "drin.pdf",
+  "version": "1.1.0",
+  "name": "PDF Documents",
+  "description": "Open PDF files as editable Markdown and save Markdown back to clean multi-page PDF inside the WASM sandbox, with live progress reporting.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace"],
+  "contributes": {
+    "codecs": [
+      {
+        "id": "pdf",
+        "name": "PDF Document",
+        "extensions": ["pdf"],
+        "text_format": "markdown",
+        "decode": true,
+        "encode": true
+      }
+    ],
+    "settings": [
+      { "id": "include_title_heading", "title": "Prepend PDF title as H1 heading when missing", "type": "bool", "default": false }
+    ]
+  },
+  "limits": { "memory_mib": 64 }
+}

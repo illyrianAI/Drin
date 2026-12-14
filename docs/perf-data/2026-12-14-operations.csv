@@ -1,0 +1,131 @@
+tool,build,operation,input_mib,peak_extra_mib,elapsed_ms,rss_mib,result
+opsbench,before,open (in-memory bytes),1,1.1,7,6,completed
+opsbench,before,save (stream to sink),1,0.0,0,7,completed
+opsbench,before,find-next,1,0.0,0,8,completed
+opsbench,before,find-prev,1,0.0,0,8,completed
+opsbench,before,count (cap 10k),1,0.0,0,8,completed
+opsbench,before,replace-all (every line),1,1.2,48,9,completed
+opsbench,before,undo replace-all,1,0.0,0,9,completed
+opsbench,before,redo replace-all,1,0.0,0,9,completed
+opsbench,before,open (streamed file),1,1.2,4,9,completed
+opsbench,before,save (atomic file),1,0.1,2,9,completed
+opsbench,before,folder search (1 file),1,0.3,1,9,completed
+opsbench,before,format json,1,1.9,22,9,completed
+opsbench,before,minify json,1,1.0,14,11,completed
+opsbench,before,format csv,1,1.2,18,11,completed
+opsbench,before,preview csv,1,3.8,18,11,completed
+opsbench,before,format markdown,1,5.2,693,12,completed
+opsbench,before,format html,1,9.7,41,12,completed
+opsbench,before,format toml,1,22.5,78,14,completed
+opsbench,before,format yaml,1,3.1,147,14,completed
+opsbench,before,open (in-memory bytes),10,11.4,39,36,completed
+opsbench,before,save (stream to sink),10,0.0,1,36,completed
+opsbench,before,find-next,10,0.0,4,36,completed
+opsbench,before,find-prev,10,0.0,5,36,completed
+opsbench,before,count (cap 10k),10,0.0,6,36,completed
+opsbench,before,replace-all (every line),10,11.4,375,48,completed
+opsbench,before,undo replace-all,10,0.0,0,48,completed
+opsbench,before,redo replace-all,10,0.0,0,48,completed
+opsbench,before,open (streamed file),10,11.4,22,59,completed
+opsbench,before,save (atomic file),10,0.1,8,68,completed
+opsbench,before,folder search (1 file),10,0.3,7,68,completed
+opsbench,before,format json,10,18.1,178,45,completed
+opsbench,before,minify json,10,9.9,179,66,completed
+opsbench,before,format csv,10,11.4,406,66,completed
+opsbench,before,preview csv,10,4.3,21,66,completed
+opsbench,before,format markdown,10,,,,refused: over the markdown format limit
+opsbench,before,format html,10,,,,refused: over the html format limit
+opsbench,before,format toml,10,,,,refused: over the toml format limit
+opsbench,before,format yaml,10,,,,refused: over the yaml format limit
+opsbench,before,open (in-memory bytes),50,56.8,213,126,completed
+opsbench,before,save (stream to sink),50,0.0,5,162,completed
+opsbench,before,find-next,50,0.0,23,162,completed
+opsbench,before,find-prev,50,0.0,51,162,completed
+opsbench,before,count (cap 10k),50,0.0,24,162,completed
+opsbench,before,replace-all (every line),50,56.8,3881,220,completed
+opsbench,before,undo replace-all,50,0.0,0,220,completed
+opsbench,before,redo replace-all,50,0.0,0,220,completed
+opsbench,before,open (streamed file),50,56.8,457,220,completed
+opsbench,before,save (atomic file),50,0.1,41,220,completed
+opsbench,before,folder search (1 file),50,0.3,28,220,completed
+opsbench,before,format json,50,89.9,2200,204,completed
+opsbench,before,minify json,50,49.3,846,311,completed
+opsbench,before,format csv,50,56.8,1830,311,completed
+opsbench,before,preview csv,50,4.3,70,311,completed
+opsbench,before,format markdown,50,,,,refused: over the markdown format limit
+opsbench,before,format html,50,,,,refused: over the html format limit
+opsbench,before,format toml,50,,,,refused: over the toml format limit
+opsbench,before,format yaml,50,,,,refused: over the yaml format limit
+opsbench,after,open (in-memory bytes),1,1.1,4,6,completed
+opsbench,after,save (stream to sink),1,0.0,0,7,completed
+opsbench,after,find-next,1,0.0,0,7,completed
+opsbench,after,find-prev,1,0.0,0,7,completed
+opsbench,after,count (cap 10k),1,0.0,0,7,completed
+opsbench,after,replace-all (every line),1,1.2,39,9,completed
+opsbench,after,undo replace-all,1,0.0,0,9,completed
+opsbench,after,redo replace-all,1,0.0,0,9,completed
+opsbench,after,open (streamed file),1,1.2,2,9,completed
+opsbench,after,save (atomic file),1,0.1,1,9,completed
+opsbench,after,folder search (1 file),1,0.3,1,9,completed
+opsbench,after,format json,1,1.9,18,9,completed
+opsbench,after,minify json,1,1.0,13,11,completed
+opsbench,after,format csv,1,1.2,16,11,completed
+opsbench,after,preview csv,1,3.8,14,11,completed
+opsbench,after,format markdown,1,5.2,484,12,completed
+opsbench,after,format html,1,9.7,44,12,completed
+opsbench,after,format toml,1,22.5,136,14,completed
+opsbench,after,format yaml,1,3.1,197,14,completed
+opsbench,after,open (in-memory bytes),10,11.4,30,36,completed
+opsbench,after,save (stream to sink),10,0.0,1,36,completed
+opsbench,after,find-next,10,0.0,4,36,completed
+opsbench,after,find-prev,10,0.0,5,36,completed
+opsbench,after,count (cap 10k),10,0.0,4,36,completed
+opsbench,after,replace-all (every line),10,11.4,401,48,completed
+opsbench,after,undo replace-all,10,0.0,0,48,completed
+opsbench,after,redo replace-all,10,0.0,0,48,completed
+opsbench,after,open (streamed file),10,11.4,26,59,completed
+opsbench,after,save (atomic file),10,0.1,10,68,completed
+opsbench,after,folder search (1 file),10,0.3,6,68,completed
+opsbench,after,format json,10,18.1,202,45,completed
+opsbench,after,minify json,10,9.9,500,66,completed
+opsbench,after,format csv,10,11.4,622,66,completed
+opsbench,after,preview csv,10,4.3,63,66,completed
+opsbench,after,format markdown,10,,,,refused: over the markdown format limit
+opsbench,after,format html,10,,,,refused: over the html format limit
+opsbench,after,format toml,10,,,,refused: over the toml format limit
+opsbench,after,format yaml,10,,,,refused: over the yaml format limit
+opsbench,after,open (in-memory bytes),50,56.8,560,126,completed
+opsbench,after,save (stream to sink),50,0.0,10,162,completed
+opsbench,after,find-next,50,0.0,34,162,completed
+opsbench,after,find-prev,50,0.0,108,162,completed
+opsbench,after,count (cap 10k),50,0.0,69,162,completed
+opsbench,after,replace-all (every line),50,56.8,4582,220,completed
+opsbench,after,undo replace-all,50,0.0,0,220,completed
+opsbench,after,redo replace-all,50,0.0,0,220,completed
+opsbench,after,open (streamed file),50,56.8,136,220,completed
+opsbench,after,save (atomic file),50,0.1,45,220,completed
+opsbench,after,folder search (1 file),50,0.3,29,220,completed
+opsbench,after,format json,50,89.9,1110,204,completed
+opsbench,after,minify json,50,49.3,1767,311,completed
+opsbench,after,format csv,50,56.8,2640,311,completed
+opsbench,after,preview csv,50,4.3,51,311,completed
+opsbench,after,format markdown,50,,,,refused: over the markdown format limit
+opsbench,after,format html,50,,,,refused: over the html format limit
+opsbench,after,format toml,50,,,,refused: over the toml format limit
+opsbench,after,format yaml,50,,,,refused: over the yaml format limit
+rssbench,before,process start,40,,0,3,completed
+rssbench,before,open in-memory bytes + drop a document,40,,295,84,completed
+rssbench,before,"format JSON (stream into a new rope), undo, drop",40,,1961,84,completed
+rssbench,before,"replace-all on every line, undo, redo, drop",40,,5490,84,completed
+rssbench,before,"save (stream) + find + count, drop",40,,457,84,completed
+rssbench,before,"preview JSON tree (within UI size limit), drop",40,,19,84,completed
+rssbench,before,"folder search of a large file, drop",40,,86,84,completed
+rssbench,before,drop the test inputs,40,,0,4,completed
+rssbench,after,process start,40,,0,3,completed
+rssbench,after,open in-memory bytes + drop a document,40,,368,84,completed
+rssbench,after,"format JSON (stream into a new rope), undo, drop",40,,1581,84,completed
+rssbench,after,"replace-all on every line, undo, redo, drop",40,,2717,84,completed
+rssbench,after,"save (stream) + find + count, drop",40,,268,84,completed
+rssbench,after,"preview JSON tree (within UI size limit), drop",40,,26,84,completed
+rssbench,after,"folder search of a large file, drop",40,,70,84,completed
+rssbench,after,drop the test inputs,40,,0,4,completed

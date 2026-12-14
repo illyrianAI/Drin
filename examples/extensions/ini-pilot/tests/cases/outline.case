@@ -1,0 +1,10 @@
+kind: outline inix-outline
+--- input
+[db]
+host = localhost
+
+[app]
+name = drin
+--- expected
+1 1 db
+4 1 app

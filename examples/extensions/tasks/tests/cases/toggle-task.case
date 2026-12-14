@@ -1,0 +1,7 @@
+kind: command toggle-task
+--- input
+[ ] first task
+[x] second task
+--- expected
+[x] first task
+[x] second task

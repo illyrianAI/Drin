@@ -1,0 +1,23 @@
+[package]
+name = "doc-codecs"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Pure-Rust, bomb-bounded binary document codecs (DOCX, ODT, RTF, XLSX, PDF) shared by Drin and its WASM extensions."
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[features]
+default = ["office", "pdf"]
+office = ["dep:miniz_oxide"]
+pdf = ["dep:miniz_oxide"]
+
+[dependencies]
+miniz_oxide = { version = "0.8.9", optional = true, default-features = false, features = ["with-alloc"] }

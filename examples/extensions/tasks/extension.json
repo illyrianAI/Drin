@@ -1,0 +1,45 @@
+{
+  "schema": 1,
+  "id": "drin-examples.tasks",
+  "version": "1.1.0",
+  "name": "Task Lists",
+  "description": "Flagship .todo workflow: syntax highlighting, outline, rich status bar, interactive Tasks sidebar view, formatting, validation, table preview, and task commands.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace", "storage"],
+  "contributes": {
+    "commands": [
+      { "id": "progress", "title": "Tasks: Show Progress", "menu": "view", "input": "document" },
+      { "id": "toggle-task", "title": "Tasks: Toggle Current Task", "menu": "edit", "input": "document", "context_menu": ["editor"] },
+      { "id": "sort-open", "title": "Tasks: Move Open Tasks First", "menu": "edit", "input": "document" },
+      { "id": "archive-done", "title": "Tasks: Archive Done Tasks", "menu": "edit", "input": "document" }
+    ],
+    "formats": [
+      { "id": "todo", "name": "Task List", "extensions": ["todo"], "format": true, "validate": true, "preview": "table" }
+    ],
+    "languages": [
+      {
+        "id": "todo",
+        "name": "Task List",
+        "extensions": ["todo"],
+        "grammar": [
+          { "kind": "heading", "match": "^\\s*#+.*$" },
+          { "kind": "keyword", "match": "^\\s*\\[[xX]\\]" },
+          { "kind": "attr", "match": "^\\s*\\[\\s*\\]" }
+        ]
+      }
+    ],
+    "snippets": [
+      { "prefix": "task", "title": "New Task", "body": "[ ] ${1:Task description}$0", "extensions": ["todo"] }
+    ],
+    "providers": [
+      { "id": "todo-outline", "kind": "outline", "title": "Task List Sections", "extensions": ["todo"] },
+      { "id": "todo-status", "kind": "status", "title": "Task Progress", "extensions": ["todo"] }
+    ],
+    "views": [
+      { "id": "board", "title": "Tasks", "default_slot": "primary", "icon": "check" }
+    ],
+    "settings": [
+      { "id": "done_mark", "title": "Mark for done tasks", "type": "enum", "values": ["x", "X"], "default": "x" }
+    ]
+  }
+}

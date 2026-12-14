@@ -1,0 +1,43 @@
+{
+  "held_before": {
+    "width": 81,
+    "height": 36,
+    "alpha": 128,
+    "pixel": [
+      60,
+      29,
+      47
+    ],
+    "background": [
+      103,
+      38,
+      71
+    ],
+    "tab": [
+      17,
+      19,
+      23
+    ]
+  },
+  "held_after": {
+    "width": 81,
+    "height": 36,
+    "alpha": 128,
+    "pixel": [
+      58,
+      28,
+      47
+    ],
+    "background": [
+      99,
+      37,
+      71
+    ],
+    "tab": [
+      17,
+      19,
+      23
+    ]
+  },
+  "passed": true
+}

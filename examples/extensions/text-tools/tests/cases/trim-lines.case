@@ -1,0 +1,7 @@
+kind: command trim-lines
+--- input
+  alpha  
+	bravo	
+--- expected
+alpha
+bravo

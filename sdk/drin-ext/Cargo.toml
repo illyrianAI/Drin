@@ -1,0 +1,23 @@
+[package]
+name = "drin-ext"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "SDK for Drin extensions (ABI 2): write handlers in plain Rust, test them natively, export them to WebAssembly."
+
+# No dependencies, so an extension's supply chain is just this crate and the author's own code.
+[dependencies]
+
+[features]
+# Turn on when the manifest asks for the `storage` permission (the module then imports the storage functions).
+storage = []
+
+[lints.rust]
+# The only `unsafe` is the three host-import calls in `ffi.rs` (compiled for wasm32 only), which allows it locally.
+unsafe_code = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"

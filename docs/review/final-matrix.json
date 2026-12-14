@@ -1,0 +1,207 @@
+[
+  {
+    "name": "x11-fmt",
+    "args": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.8926770687103271,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-clippy",
+    "args": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 3.179762840270996,
+    "debug_symbols": 0
+  },
+  {
+    "name": "x11-clippy-all",
+    "args": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 3.563262462615967,
+    "debug_symbols": 0
+  },
+  {
+    "name": "x11-no-default",
+    "args": [
+      "cargo",
+      "check",
+      "--locked",
+      "-p",
+      "drin",
+      "--no-default-features"
+    ],
+    "exit": 0,
+    "seconds": 1.6842930316925049,
+    "debug_symbols": 0
+  },
+  {
+    "name": "x11-sbom",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "policy",
+      "sbom",
+      "--",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 0.0695798397064209,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-workspace",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "--workspace",
+      "--",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 177.38288569450378,
+    "debug_symbols": 0
+  },
+  {
+    "name": "x11-release-ignored",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 161.37482619285583,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-opsbench",
+    "args": [
+      "cargo",
+      "run",
+      "--locked",
+      "--release",
+      "-p",
+      "opsbench",
+      "--",
+      "--sizes",
+      "1,10,50"
+    ],
+    "exit": 0,
+    "seconds": 5.5324788093566895,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-rssbench",
+    "args": [
+      "cargo",
+      "run",
+      "--locked",
+      "--release",
+      "-p",
+      "rssbench",
+      "--",
+      "40",
+      "--trim"
+    ],
+    "exit": 0,
+    "seconds": 1.1272804737091064,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-extkit",
+    "args": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "extkit"
+    ],
+    "exit": 0,
+    "seconds": 0.09506487846374512,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-install-after-extkit",
+    "args": [
+      "install",
+      "-m755",
+      "target/release/drin",
+      "/home/et/.local/bin/drin"
+    ],
+    "exit": 0,
+    "seconds": 0.006421566009521484,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-deny",
+    "args": [
+      "/tmp/drin-engineering-review/bin/bin/cargo-deny",
+      "check",
+      "advisories",
+      "bans",
+      "licenses",
+      "sources"
+    ],
+    "exit": 0,
+    "seconds": 0.7678747177124023,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-ordinary-release",
+    "args": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "drin"
+    ],
+    "exit": 0,
+    "seconds": 110.45379161834717,
+    "debug_symbols": null
+  },
+  {
+    "name": "x11-install",
+    "args": [
+      "install",
+      "-m755",
+      "target/release/drin",
+      "/home/et/.local/bin/drin"
+    ],
+    "exit": 0,
+    "seconds": 0.006233692169189453,
+    "debug_symbols": null
+  }
+]

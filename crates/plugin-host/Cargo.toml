@@ -1,0 +1,25 @@
+[package]
+name = "plugin-host"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+formats-core = { version = "0.1.0", path = "../formats-core" }
+serde_json = "1.0.157"
+thiserror = "2"
+# `wat` is optional and only behind `testkit`: a plugin must be a compiled binary; the text format would add a parser
+# (and its dependencies) to the attack surface. Tests compile WAT through the dev-dependency below.
+wat = { version = "1.263.0", optional = true }
+wasmi = { version = "2.0.3", default-features = false, features = ["stable", "std", "validate", "auto-dispatch"] }
+
+[features]
+# Test fixtures (generated ABI 2 modules) for this and other crates' tests; never enabled by the application.
+testkit = ["dep:wat"]
+
+[dev-dependencies]
+tempfile = "3.27.0"
+wat = "1.263.0"

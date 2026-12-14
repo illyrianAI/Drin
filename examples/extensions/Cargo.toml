@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "base64",
+    "ini-pilot",
+    "office",
+    "pdf",
+    "tasks",
+    "text-tools",
+    "wordtools",
+]
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.release.package.drin-ini-pilot]
+opt-level = 3

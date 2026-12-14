@@ -1,0 +1,5 @@
+kind: command url-encode
+--- input
+hello world/a?b=1
+--- expected
+hello%20world%2Fa%3Fb%3D1

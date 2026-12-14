@@ -1,0 +1,74 @@
+[workspace]
+resolver = "2"
+exclude = ["vendor/egui-0.37/crates/egui", "vendor/egui-0.37/crates/epaint"]
+members = ["crates/editor-core", "crates/formats-core", "crates/formats", "crates/doc-codecs", "crates/app-io", "crates/app-ui", "crates/workspace", "crates/perfkit", "crates/opsbench", "crates/rssbench", "crates/memtrim", "crates/policy", "crates/plugin-host", "crates/extensions", "crates/git-companion", "crates/softrender", "crates/app-shell", "crates/native-dnd", "crates/terminal", "crates/agent", "crates/app", "crates/app-android", "crates/extkit", "crates/drin-mcp", "sdk/drin-ext"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+# Zero trust: hostile input must never panic product code (tests are exempt via clippy.toml).
+unwrap_used = "warn"
+expect_used = "warn"
+panic = "warn"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+strip = true
+
+# Fast local release profile for daily iteration (~3-5x faster than full LTO release;
+# keeps runtime speed near-identical without touching the shipping [profile.release]).
+[profile.release-fast]
+inherits = "release"
+lto = false
+codegen-units = 16
+incremental = true
+strip = false
+
+# Keep CPU-hot rendering, rope editing, search, and formatting at maximum speed while shrinking
+# cold UI/glue/Wasm-interpreter code (smaller binary = fewer resident executable pages = lower RSS).
+[profile.release.package.softrender]
+opt-level = 3
+
+[profile.release.package.editor-core]
+opt-level = 3
+
+[profile.release.package.formats-core]
+opt-level = 3
+
+[profile.release.package.formats]
+opt-level = 3
+
+[profile.release.package.workspace]
+opt-level = 3
+
+[profile.release.package.zune-jpeg]
+opt-level = 3
+
+[profile.dev.package.zune-jpeg]
+opt-level = 2
+
+[profile.release.package.wasmi]
+opt-level = "z"
+
+[profile.release.package.wasmparser]
+opt-level = "z"
+
+[profile.release.package.ureq]
+opt-level = "z"
+
+[profile.release.package.rustls]
+opt-level = "z"
+
+# Backport Unicode bidirectional text support while the upstream release is pending.
+[patch.crates-io]
+egui = { path = "vendor/egui-0.37/crates/egui" }
+epaint = { path = "vendor/egui-0.37/crates/epaint" }

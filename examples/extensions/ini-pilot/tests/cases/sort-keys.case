@@ -1,0 +1,17 @@
+kind: command sort-keys
+--- input
+[db]
+port = 5432
+host = localhost
+
+[app]
+z = 1
+a = 2
+--- expected
+[db]
+host = localhost
+port = 5432
+
+[app]
+a = 2
+z = 1

@@ -1,0 +1,5 @@
+# Product code must never panic on hostile input; tests may unwrap freely.
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-panic-in-tests = true
+allow-indexing-slicing-in-tests = true

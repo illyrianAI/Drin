@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="app.drin.editor">
+    <application
+        android:allowBackup="false"
+        android:extractNativeLibs="false"
+        android:label="Drin"
+        android:theme="@style/DrinTheme"
+        android:usesCleartextTraffic="false">
+        <activity
+            android:name="app.drin.editor.DrinActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|navigation|screenSize|smallestScreenSize|screenLayout|density|uiMode|layoutDirection|locale|fontScale|touchscreen|colorMode"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:windowSoftInputMode="adjustResize">
+            <meta-data android:name="android.app.lib_name" android:value="drin_android" />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

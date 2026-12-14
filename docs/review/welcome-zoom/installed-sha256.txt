@@ -1,0 +1,2 @@
+16f6f5c5e15090c75d682e46ad7d360154af024593ed229840aadee88fcb25d0  /home/et/Desktop/drin/target/release/drin
+16f6f5c5e15090c75d682e46ad7d360154af024593ed229840aadee88fcb25d0  /home/et/.local/bin/drin

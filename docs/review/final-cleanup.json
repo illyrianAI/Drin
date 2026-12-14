@@ -1,0 +1,11 @@
+{
+  "removed_review_created_paths": [
+    "/home/et/Desktop/drin/target/review-final-checks",
+    "/home/et/Desktop/drin/target/review-before-clear"
+  ],
+  "available_bytes_before": 74148323328,
+  "available_bytes_after": 76097519616,
+  "net_bytes_recovered": 1949196288,
+  "timestamp_utc": "2026-11-27T11:16:23Z",
+  "retained": "source snapshots, hashes, logs, fuzz seeds, before/final executables in private external archive; target/release and installed ordinary Drin preserved"
+}

@@ -1,0 +1,65 @@
+[
+  {
+    "input_bytes": 1048580,
+    "legacy": {
+      "median_ms": 9.656245,
+      "min_ms": 7.795121,
+      "max_ms": 9.94138,
+      "peak_extra_bytes": 3022912,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "streamed": {
+      "median_ms": 11.738296,
+      "min_ms": 10.240856,
+      "max_ms": 12.025836,
+      "peak_extra_bytes": 37088,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "time_percent": 21.56170436852005,
+    "peak_reduction_percent": 98.77310355048378
+  },
+  {
+    "input_bytes": 10485763,
+    "legacy": {
+      "median_ms": 96.673875,
+      "min_ms": 95.220416,
+      "max_ms": 102.09266,
+      "peak_extra_bytes": 24182848,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "streamed": {
+      "median_ms": 119.23297,
+      "min_ms": 118.292953,
+      "max_ms": 126.853728,
+      "peak_extra_bytes": 37120,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "time_percent": 23.33525474178002,
+    "peak_reduction_percent": 99.84650277750578
+  },
+  {
+    "input_bytes": 52428815,
+    "legacy": {
+      "median_ms": 485.256108,
+      "min_ms": 465.550122,
+      "max_ms": 513.629553,
+      "peak_extra_bytes": 96731264,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "streamed": {
+      "median_ms": 602.155134,
+      "min_ms": 584.835211,
+      "max_ms": 624.106659,
+      "peak_extra_bytes": 37280,
+      "retained_bytes": 0,
+      "runs": 5
+    },
+    "time_percent": 24.090170957724453,
+    "peak_reduction_percent": 99.96146023688888
+  }
+]

@@ -1,0 +1,18 @@
+    Blocking waiting for file lock on build directory
+   Compiling rssbench v0.1.0 (/home/et/Desktop/drin/crates/rssbench)
+    Finished `release` profile [optimized] target(s) in 5m 32s
+     Running `target/release/rssbench 40 --trim`
+allocator: system (glibc), malloc_trim after every step, document size: 40 MB
+
+| after (everything dropped) | RSS MB | ms |
+|---|---|---|
+| process start | 3 | 0 |
+| open + drop a document | 84 | 210 |
+| format JSON (stream into a new rope), undo, drop | 84 | 1096 |
+| replace-all on every line, undo, redo, drop | 86 | 960 |
+| save (stream) + find + count, drop | 85 | 305 |
+| preview JSON tree (10 MB), drop | 85 | 1293 |
+| folder search of a large file, drop | 85 | 252 |
+| drop the test inputs | 5 | 0 |
+
+resident memory retained after everything: 2 MB above process start

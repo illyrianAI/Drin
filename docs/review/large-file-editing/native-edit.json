@@ -1,0 +1,118 @@
+{
+  "rows": [
+    {
+      "case": "small",
+      "input_bytes": 8192,
+      "input_sha256": "a66dabeb2e404fab88414ab91f4527360dd0505a2b62ee905f23beadc1487b64",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "below-threshold",
+      "input_bytes": 49151,
+      "input_sha256": "282b11b3b4f56505de42b4d0eb8a2d230dbfb783a951be4697dd1bbb09ac643c",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "above-threshold",
+      "input_bytes": 49153,
+      "input_sha256": "1e964fdc8134b3de5985be235a631fe906e6ff3a56ea82719569bb157943b902",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "one-mib",
+      "input_bytes": 1048576,
+      "input_sha256": "107074db220bddd4fe07ff6b7bf3d9a6ba57b9be58d76d1ca70a5af7ab6c7ff4",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "forty-mib",
+      "input_bytes": 41943040,
+      "input_sha256": "086457da66efaa04e5b07cbb5df68551c3500b0357dad332afce30bf92aacc4e",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "long-line",
+      "input_bytes": 20971520,
+      "input_sha256": "6adfa0775cbd16a3f50d1fda1d7bd7f375dd1f9af5e6dfb751a87d3dff68699c",
+      "encoding": "utf8",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "bom-crlf",
+      "input_bytes": 73730,
+      "input_sha256": "5a5661f312f4fac3449bdca18da10b4c4561e539ac08d8f345dc9101907314ed",
+      "encoding": "bom",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    },
+    {
+      "case": "utf16-crlf",
+      "input_bytes": 147456,
+      "input_sha256": "111a644f5b2ab2db046a7dc79e6cd367a32c385effafca4d8983427c52a63be9",
+      "encoding": "utf16",
+      "validated_steps": [
+        "type/save",
+        "undo/save",
+        "redo/save",
+        "delete/save",
+        "undo-delete/save"
+      ],
+      "exit": 0
+    }
+  ],
+  "binary_sha256": "48162eeccd9632c7601a58a99c85c1f6c408ca5a1795b88c5ffe74e4d5eddec6",
+  "method": "Xvfb :190, XTEST input, real ordinary release and explicit saves; scratch XDG roots; no DRIN_SCRIPT; native IME composition and Wayland unverified"
+}

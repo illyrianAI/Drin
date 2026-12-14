@@ -1,0 +1,2 @@
+PASS Wayland: last-document close retires original/root window; new Welcome survives
+PASS Wayland: forwarded open uses survivor; closing sole document retains Welcome

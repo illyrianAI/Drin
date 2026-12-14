@@ -1,0 +1,13 @@
+[package]
+name = "memtrim"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# This crate holds the project's only unsafe code (one FFI call), so it sets its own lints instead of inheriting the
+# workspace's `unsafe_code = "forbid"`.
+[lints.rust]
+unsafe_code = "allow"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }

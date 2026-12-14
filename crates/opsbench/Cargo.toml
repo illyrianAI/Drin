@@ -1,0 +1,17 @@
+[package]
+name = "opsbench"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+publish = false
+
+[lints]
+workspace = true
+
+[dependencies]
+app-io = { version = "0.1.0", path = "../app-io" }
+editor-core = { version = "0.1.0", path = "../editor-core" }
+formats = { version = "0.1.0", path = "../formats" }
+perfkit = { version = "0.1.0", path = "../perfkit" }
+tempfile = "3.27.0"
+workspace = { version = "0.1.0", path = "../workspace" }

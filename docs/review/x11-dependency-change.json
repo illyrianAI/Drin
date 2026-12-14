@@ -1,0 +1,11 @@
+{
+  "root_lock_sha256_before": "795d2efebf294c08692ccd68467abdc769b7d327f55323ad0b89b6e0512a189f",
+  "root_lock_sha256_after": "56847e59c165cc0b71331d86995d8af032e22ca05bb2c112995f77008c9bd3e3",
+  "packages_added": [],
+  "packages_removed": [],
+  "change": "Enable existing softbuffer X11 backend; add its edge to already locked as-raw-xcb-connection. No package versions changed.",
+  "runtime_nodes_before": 157,
+  "runtime_nodes_after": 157,
+  "runtime_nodes_added": [],
+  "runtime_nodes_removed": []
+}

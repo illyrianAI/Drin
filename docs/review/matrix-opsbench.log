@@ -1,0 +1,61 @@
+    Finished `release` profile [optimized] target(s) in 0.07s
+     Running `target/release/opsbench --sizes 1,10,50`
+| operation | size MB | peak extra MB | peak / size | ms | RSS MB |
+|---|---|---|---|---|---|
+| open (in-memory bytes) | 1 | 1.1 | 1.13 | 2 | 6 |
+| save (stream to sink) | 1 | 0.0 | 0.00 | 0 | 7 |
+| find-next | 1 | 0.0 | 0.00 | 0 | 7 |
+| find-prev | 1 | 0.0 | 0.00 | 0 | 7 |
+| count (cap 10k) | 1 | 0.0 | 0.00 | 0 | 7 |
+| replace-all (every line) | 1 | 1.1 | 1.14 | 14 | 9 |
+| undo replace-all | 1 | 0.0 | 0.00 | 0 | 9 |
+| redo replace-all | 1 | 0.0 | 0.00 | 0 | 9 |
+| open (streamed file) | 1 | 1.2 | 1.20 | 1 | 9 |
+| save (atomic file) | 1 | 0.3 | 0.25 | 0 | 9 |
+| folder search (1 file) | 1 | 1.0 | 1.01 | 2 | 10 |
+| format json | 1 | 1.9 | 1.86 | 10 | 8 |
+| minify json | 1 | 1.0 | 1.01 | 10 | 11 |
+| format csv | 1 | 1.2 | 1.17 | 7 | 9 |
+| preview csv | 1 | 6.0 | 6.00 | 18 | 8 |
+| format markdown | 1 | 37.9 | 37.93 | 175 | 9 |
+| format html | 1 | 11.4 | 11.42 | 18 | 19 |
+| format toml | 1 | 38.6 | 38.64 | 39 | 40 |
+| format yaml | 1 | 4.1 | 4.06 | 153 | 40 |
+| open (in-memory bytes) | 10 | 11.4 | 1.14 | 17 | 45 |
+| save (stream to sink) | 10 | 0.0 | 0.00 | 0 | 45 |
+| find-next | 10 | 0.0 | 0.00 | 2 | 45 |
+| find-prev | 10 | 0.0 | 0.00 | 1 | 45 |
+| count (cap 10k) | 10 | 0.0 | 0.00 | 2 | 45 |
+| replace-all (every line) | 10 | 11.4 | 1.14 | 78 | 57 |
+| undo replace-all | 10 | 0.0 | 0.00 | 0 | 57 |
+| redo replace-all | 10 | 0.0 | 0.00 | 0 | 57 |
+| open (streamed file) | 10 | 11.4 | 1.14 | 10 | 59 |
+| save (atomic file) | 10 | 0.3 | 0.03 | 3 | 68 |
+| folder search (1 file) | 10 | 10.0 | 1.00 | 17 | 68 |
+| format json | 10 | 18.1 | 1.81 | 96 | 68 |
+| minify json | 10 | 9.9 | 0.99 | 96 | 78 |
+| format csv | 10 | 11.4 | 1.14 | 66 | 78 |
+| preview csv | 10 | 7.2 | 0.72 | 26 | 78 |
+| format markdown | 10 | refused: over the markdown format limit | | | |
+| format html | 10 | refused: over the html format limit | | | |
+| format toml | 10 | refused: over the toml format limit | | | |
+| format yaml | 10 | refused: over the yaml format limit | | | |
+| open (in-memory bytes) | 50 | 56.8 | 1.14 | 77 | 178 |
+| save (stream to sink) | 50 | 0.0 | 0.00 | 2 | 178 |
+| find-next | 50 | 0.0 | 0.00 | 10 | 178 |
+| find-prev | 50 | 0.0 | 0.00 | 14 | 178 |
+| count (cap 10k) | 50 | 0.0 | 0.00 | 5 | 178 |
+| replace-all (every line) | 50 | 56.8 | 1.14 | 253 | 224 |
+| undo replace-all | 50 | 0.0 | 0.00 | 0 | 224 |
+| redo replace-all | 50 | 0.0 | 0.00 | 0 | 224 |
+| open (streamed file) | 50 | 56.8 | 1.14 | 89 | 220 |
+| save (atomic file) | 50 | 0.3 | 0.01 | 23 | 221 |
+| folder search (1 file) | 50 | 50.0 | 1.00 | 131 | 221 |
+| format json | 50 | 89.9 | 1.80 | 552 | 262 |
+| minify json | 50 | 49.4 | 0.99 | 501 | 369 |
+| format csv | 50 | 56.8 | 1.14 | 373 | 170 |
+| preview csv | 50 | 7.2 | 0.14 | 32 | 240 |
+| format markdown | 50 | refused: over the markdown format limit | | | |
+| format html | 50 | refused: over the html format limit | | | |
+| format toml | 50 | refused: over the toml format limit | | | |
+| format yaml | 50 | refused: over the yaml format limit | | | |

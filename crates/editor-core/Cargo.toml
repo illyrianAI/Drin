@@ -1,0 +1,18 @@
+[package]
+name = "editor-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+regex-cursor = { version = "0.1.5", features = ["ropey"] }
+ropey = { version = "1", default-features = false, features = ["simd"] }
+thiserror = "2.0.21"
+
+[dev-dependencies]
+# Reference for differential tests only; the product code uses regex-cursor directly.
+regex = "1.13.2"
+perfkit = { path = "../perfkit" }

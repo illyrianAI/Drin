@@ -1,0 +1,9 @@
+/target
+/fuzz/target
+/fuzz/corpus
+/fuzz/artifacts
+*.swp
+/examples/extensions/target
+/examples/extensions/*/target
+*.dpx
+*.secret

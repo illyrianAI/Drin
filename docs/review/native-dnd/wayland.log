@@ -1,0 +1,2 @@
+PASS Wayland external file drop: multiple files, Unicode, deduplication, remote URI rejected
+PASS Wayland fallback: tab-only 50%-opacity native cursor while held, detach on release, Escape and merge

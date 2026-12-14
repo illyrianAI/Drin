@@ -1,0 +1,4 @@
+examples/extensions/*/extension.json text eol=lf
+docs/SBOM.txt text eol=lf
+docs/COMPONENTS.tsv text eol=lf
+*.sh text eol=lf

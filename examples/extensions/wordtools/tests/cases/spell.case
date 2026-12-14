@@ -1,0 +1,8 @@
+kind: spell dictionary
+--- input
+the
+teh
+recieve
+--- expected
+teh: tea, ten, the, tech, bed
+recieve: receive, believe, recipe, revive

@@ -1,0 +1,11 @@
+kind: command dedupe
+--- input
+alpha
+bravo
+alpha
+charlie
+bravo
+--- expected
+alpha
+bravo
+charlie

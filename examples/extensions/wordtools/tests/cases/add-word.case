@@ -1,0 +1,5 @@
+kind: command add-word
+--- input
+drinlang
+--- expected
+message: Added `drinlang` to custom dictionary (1 words).

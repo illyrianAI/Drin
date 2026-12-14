@@ -1,0 +1,40 @@
+   Compiling editor-core v0.1.0 (/home/et/Desktop/drin/crates/editor-core)
+   Compiling formats v0.1.0 (/home/et/Desktop/drin/crates/formats)
+    Finished `release` profile [optimized] target(s) in 23.35s
+     Running tests/memory_ndjson.rs (target/release/build/formats/9c4ecbc0c0ac4691/out/memory_ndjson-9c4ecbc0c0ac4691)
+
+running 1 test
+test paired_resource_measurements ... input_bytes=1048580 run=0 legacy=true peak_extra=3022912 retained=0 ms=7.795121
+input_bytes=1048580 run=0 legacy=false peak_extra=37088 retained=0 ms=10.240856
+input_bytes=1048580 run=1 legacy=false peak_extra=37088 retained=0 ms=11.415749
+input_bytes=1048580 run=1 legacy=true peak_extra=3022912 retained=0 ms=9.941380
+input_bytes=1048580 run=2 legacy=true peak_extra=3022912 retained=0 ms=9.480992
+input_bytes=1048580 run=2 legacy=false peak_extra=37088 retained=0 ms=12.025836
+input_bytes=1048580 run=3 legacy=false peak_extra=37088 retained=0 ms=11.738296
+input_bytes=1048580 run=3 legacy=true peak_extra=3022912 retained=0 ms=9.748658
+input_bytes=1048580 run=4 legacy=true peak_extra=3022912 retained=0 ms=9.656245
+input_bytes=1048580 run=4 legacy=false peak_extra=37088 retained=0 ms=11.852495
+input_bytes=10485763 run=0 legacy=true peak_extra=24182848 retained=0 ms=98.790546
+input_bytes=10485763 run=0 legacy=false peak_extra=37120 retained=0 ms=119.924372
+input_bytes=10485763 run=1 legacy=false peak_extra=37120 retained=0 ms=126.853728
+input_bytes=10485763 run=1 legacy=true peak_extra=24182848 retained=0 ms=102.092660
+input_bytes=10485763 run=2 legacy=true peak_extra=24182848 retained=0 ms=95.220416
+input_bytes=10485763 run=2 legacy=false peak_extra=37120 retained=0 ms=119.232970
+input_bytes=10485763 run=3 legacy=false peak_extra=37120 retained=0 ms=118.920049
+input_bytes=10485763 run=3 legacy=true peak_extra=24182848 retained=0 ms=96.673875
+input_bytes=10485763 run=4 legacy=true peak_extra=24182848 retained=0 ms=96.097100
+input_bytes=10485763 run=4 legacy=false peak_extra=37120 retained=0 ms=118.292953
+input_bytes=52428815 run=0 legacy=true peak_extra=96731264 retained=0 ms=493.423631
+input_bytes=52428815 run=0 legacy=false peak_extra=37280 retained=0 ms=605.502579
+input_bytes=52428815 run=1 legacy=false peak_extra=37280 retained=0 ms=624.106659
+input_bytes=52428815 run=1 legacy=true peak_extra=96731264 retained=0 ms=467.232290
+input_bytes=52428815 run=2 legacy=true peak_extra=96731264 retained=0 ms=465.550122
+input_bytes=52428815 run=2 legacy=false peak_extra=37280 retained=0 ms=602.155134
+input_bytes=52428815 run=3 legacy=false peak_extra=37280 retained=0 ms=591.721008
+input_bytes=52428815 run=3 legacy=true peak_extra=96731264 retained=0 ms=485.256108
+input_bytes=52428815 run=4 legacy=true peak_extra=96731264 retained=0 ms=513.629553
+input_bytes=52428815 run=4 legacy=false peak_extra=37280 retained=0 ms=584.835211
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 6.81s
+

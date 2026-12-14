@@ -1,0 +1,5 @@
+kind: command decode
+--- input
+SGVsbG8sIERyaW4h
+--- expected
+Hello, Drin!

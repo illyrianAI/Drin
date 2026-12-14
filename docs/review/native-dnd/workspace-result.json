@@ -1,0 +1,8 @@
+{
+  "check": "workspace",
+  "exit_code": 0,
+  "passed": 986,
+  "failed": 0,
+  "ignored": 9,
+  "note": "Successful rerun after concurrent host builds invalidated an earlier rustdoc artifact."
+}

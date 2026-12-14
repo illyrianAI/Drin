@@ -1,0 +1,46 @@
+[package]
+name = "app-ui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[features]
+default = ["plugins"]
+plugins = ["dep:plugin-host", "dep:extensions", "dep:git-companion"]
+agent = ["dep:agent"]
+dev-tools = ["app-shell/dev-tools", "app-io/dev-tools"]
+
+[dependencies]
+app-io = { version = "0.1.0", path = "../app-io" }
+editor-core = { version = "0.1.0", path = "../editor-core" }
+plugin-host = { version = "0.1.0", path = "../plugin-host", optional = true }
+extensions = { version = "0.1.0", path = "../extensions", optional = true }
+git-companion = { version = "0.1.0", path = "../git-companion", optional = true }
+app-shell = { version = "0.1.0", path = "../app-shell" }
+egui = "0.37"
+pulldown-cmark = { version = "0.13.6", default-features = false }
+formats = { version = "0.1.0", path = "../formats" }
+doc-codecs = { version = "0.1.0", path = "../doc-codecs" }
+memtrim = { version = "0.1.0", path = "../memtrim" }
+png = "0.18.1"
+zune-jpeg = "0.5.15"
+serde_json = "1.0.157"
+sys-locale = "0.3.2"
+workspace = { version = "0.1.0", path = "../workspace" }
+
+[dev-dependencies]
+perfkit = { path = "../perfkit" }
+softrender = { path = "../softrender" }
+plugin-host = { version = "0.1.0", path = "../plugin-host", features = ["testkit"] }
+tempfile = "3.27.0"
+
+[target.'cfg(not(target_os = "android"))'.dependencies]
+terminal = { version = "0.1.0", path = "../terminal" }
+agent = { version = "0.1.0", path = "../agent", optional = true }
+
+[target.'cfg(target_os = "android")'.dependencies]
+jni = "0.22.4"
+bytemuck = "1"

@@ -1,0 +1,17 @@
+[package]
+name = "workspace"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+app-io = { version = "0.1.0", path = "../app-io" }
+editor-core = { version = "0.1.0", path = "../editor-core" }
+memchr = "2.8.3"
+
+[dev-dependencies]
+perfkit = { path = "../perfkit" }
+tempfile = "3.27.0"

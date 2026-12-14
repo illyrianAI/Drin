@@ -1,0 +1,20 @@
+[
+  {
+    "version": "before",
+    "binary_bytes": 12179640,
+    "sha256": "a246be3651001488a5a2d9ad6400f9d4dbd7faee3043aca313e6e74623763c54",
+    "rss_bytes": 20602880,
+    "threads": 2,
+    "idle_cpu_seconds": 0.0,
+    "sample_seconds": 10
+  },
+  {
+    "version": "after",
+    "binary_bytes": 12267648,
+    "sha256": "9d7008c4030a3379c4146c20ff54fdc0d6a51caf74a07b712ff4f4fdcf633027",
+    "rss_bytes": 21610496,
+    "threads": 2,
+    "idle_cpu_seconds": 0.01,
+    "sample_seconds": 10
+  }
+]

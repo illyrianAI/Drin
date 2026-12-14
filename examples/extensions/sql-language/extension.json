@@ -1,0 +1,54 @@
+{
+  "schema": 1,
+  "id": "drin-examples.sql-language",
+  "version": "1.1.0",
+  "name": "SQL Language",
+  "description": "Case-insensitive modern SQL syntax colours (CTEs, window functions, bind params, quoted identifiers), comments, snippets, and keybindings. Data only: no code.",
+  "api": 1,
+  "contributes": {
+    "languages": [
+      {
+        "id": "sql",
+        "name": "SQL",
+        "extensions": ["sql"],
+        "line_comment": "--",
+        "grammar": [
+          { "kind": "comment", "match": "--.*$" },
+          { "kind": "comment", "begin": "/\\*", "end": "\\*/" },
+          { "kind": "string", "match": "'(?:[^']|'')*'" },
+          { "kind": "key", "match": "\"(?:[^\"]|\"\")+\"" },
+          { "kind": "attr", "match": "\\$\\d+|:[a-zA-Z_][a-zA-Z0-9_]*" },
+          {
+            "kind": "keyword",
+            "case_insensitive": true,
+            "words": [
+              "select", "from", "where", "and", "or", "not", "insert", "into", "values", "update", "set", "delete",
+              "create", "table", "drop", "alter", "join", "left", "right", "inner", "outer", "on", "group", "by",
+              "order", "having", "limit", "as", "null", "is", "in", "distinct", "union", "all", "case", "when",
+              "then", "else", "end", "with", "asc", "desc", "between", "like", "ilike", "exists", "primary", "foreign",
+              "key", "index", "view", "default", "unique", "true", "false", "offset", "cross", "full", "using", "begin",
+              "commit", "rollback", "returning", "truncate", "explain", "coalesce", "cast", "count", "sum", "avg",
+              "min", "max", "over", "partition", "window", "lateral", "recursive", "filter", "within", "merge",
+              "conflict", "nothing", "excluded", "upsert", "jsonb", "serial", "varchar", "timestamp", "interval",
+              "trigger", "procedure", "function", "schema", "grant", "revoke"
+            ]
+          },
+          { "kind": "number", "match": "\\b\\d+(?:\\.\\d+)?\\b" },
+          { "kind": "punct", "match": "[(),;*=<>+-]" }
+        ]
+      }
+    ],
+    "snippets": [
+      { "prefix": "sel", "title": "Select", "body": "SELECT ${1:columns}\nFROM ${2:table}\nWHERE $0;", "extensions": ["sql"] },
+      { "prefix": "ins", "title": "Insert", "body": "INSERT INTO ${1:table} (${2:columns})\nVALUES ($0);", "extensions": ["sql"] },
+      { "prefix": "upd", "title": "Update", "body": "UPDATE ${1:table}\nSET ${2:column} = ${3:value}\nWHERE $0;", "extensions": ["sql"] },
+      { "prefix": "cte", "title": "Common Table Expression (WITH)", "body": "WITH ${1:cte_name} AS (\n  SELECT ${2:*}\n  FROM ${3:table}\n)\nSELECT *\nFROM ${1:cte_name}$0;", "extensions": ["sql"] },
+      { "prefix": "crt", "title": "Create Table", "body": "CREATE TABLE ${1:table_name} (\n  id SERIAL PRIMARY KEY,\n  ${2:name} TEXT NOT NULL$0\n);", "extensions": ["sql"] },
+      { "prefix": "win", "title": "Window Function", "body": "${1:ROW_NUMBER}() OVER (PARTITION BY ${2:group_col} ORDER BY ${3:order_col})$0", "extensions": ["sql"] }
+    ],
+    "keybindings": [
+      { "command": "toggle-comment", "key": "Ctrl+Alt+7" },
+      { "command": "duplicate-line", "key": "Ctrl+Alt+D" }
+    ]
+  }
+}

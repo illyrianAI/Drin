@@ -1,0 +1,207 @@
+[
+  {
+    "name": "editing-fmt",
+    "args": [
+      "cargo",
+      "fmt",
+      "--all",
+      "--check"
+    ],
+    "exit": 0,
+    "seconds": 0.9199514389038086,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-clippy",
+    "args": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 3.2028181552886963,
+    "debug_symbols": 0
+  },
+  {
+    "name": "editing-clippy-all",
+    "args": [
+      "cargo",
+      "clippy",
+      "--locked",
+      "--workspace",
+      "--all-targets",
+      "--all-features",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "exit": 0,
+    "seconds": 3.897477149963379,
+    "debug_symbols": 0
+  },
+  {
+    "name": "editing-no-default",
+    "args": [
+      "cargo",
+      "check",
+      "--locked",
+      "-p",
+      "drin",
+      "--no-default-features"
+    ],
+    "exit": 0,
+    "seconds": 1.7497062683105469,
+    "debug_symbols": 0
+  },
+  {
+    "name": "editing-sbom",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "-p",
+      "policy",
+      "sbom",
+      "--",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 0.07581472396850586,
+    "debug_symbols": 0
+  },
+  {
+    "name": "editing-workspace",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "--workspace",
+      "--",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 185.79216313362122,
+    "debug_symbols": 0
+  },
+  {
+    "name": "editing-release-ignored",
+    "args": [
+      "cargo",
+      "test",
+      "--locked",
+      "--release",
+      "--workspace",
+      "--",
+      "--ignored",
+      "--test-threads=1"
+    ],
+    "exit": 0,
+    "seconds": 146.43008756637573,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-opsbench",
+    "args": [
+      "cargo",
+      "run",
+      "--locked",
+      "--release",
+      "-p",
+      "opsbench",
+      "--",
+      "--sizes",
+      "1,10,50"
+    ],
+    "exit": 0,
+    "seconds": 5.672821044921875,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-rssbench",
+    "args": [
+      "cargo",
+      "run",
+      "--locked",
+      "--release",
+      "-p",
+      "rssbench",
+      "--",
+      "40",
+      "--trim"
+    ],
+    "exit": 0,
+    "seconds": 1.3154361248016357,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-extkit",
+    "args": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "extkit"
+    ],
+    "exit": 0,
+    "seconds": 0.11581134796142578,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-install-after-extkit",
+    "args": [
+      "install",
+      "-m755",
+      "target/release/drin",
+      "/home/et/.local/bin/drin"
+    ],
+    "exit": 0,
+    "seconds": 0.00966644287109375,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-deny",
+    "args": [
+      "/tmp/drin-engineering-review/bin/bin/cargo-deny",
+      "check",
+      "advisories",
+      "bans",
+      "licenses",
+      "sources"
+    ],
+    "exit": 0,
+    "seconds": 1.0768623352050781,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-ordinary-release",
+    "args": [
+      "cargo",
+      "build",
+      "--locked",
+      "--release",
+      "-p",
+      "drin"
+    ],
+    "exit": 0,
+    "seconds": 116.2007749080658,
+    "debug_symbols": null
+  },
+  {
+    "name": "editing-install",
+    "args": [
+      "install",
+      "-m755",
+      "target/release/drin",
+      "/home/et/.local/bin/drin"
+    ],
+    "exit": 0,
+    "seconds": 0.006336212158203125,
+    "debug_symbols": null
+  }
+]

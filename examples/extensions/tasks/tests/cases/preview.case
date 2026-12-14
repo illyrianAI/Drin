@@ -1,0 +1,7 @@
+kind: preview
+--- input
+# S
+[x] a
+[ ] b
+--- expected
+{"preview":"table","headers":["Done","Task","Section"],"rows":[["yes","a","S"],["","b","S"]],"truncated":false}

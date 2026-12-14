@@ -1,0 +1,43 @@
+[package]
+name = "drin-fuzz"
+version = "0.0.0"
+edition = "2021"
+publish = false
+license = "MIT"
+
+# Coverage-guided fuzz targets for every parser of untrusted extension input. Not part of the workspace; needs
+# `cargo install cargo-fuzz` and a nightly toolchain:  cd fuzz && cargo +nightly fuzz run package
+[workspace]
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+extensions = { path = "../crates/extensions" }
+formats = { path = "../crates/formats" }
+plugin-host = { path = "../crates/plugin-host" }
+
+[[bin]]
+name = "package"
+path = "fuzz_targets/package.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "manifest"
+path = "fuzz_targets/manifest.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "answers"
+path = "fuzz_targets/answers.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "grammar"
+path = "fuzz_targets/grammar.rs"
+test = false
+doc = false

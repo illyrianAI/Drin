@@ -1,0 +1,6 @@
+kind: validate
+--- input
+[x] fine
+[?] odd
+--- expected
+error 2:2 the mark must be empty or `x`

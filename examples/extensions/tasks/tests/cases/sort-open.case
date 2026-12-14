@@ -1,0 +1,9 @@
+kind: command sort-open
+--- input
+# Sprint
+[x] done
+[ ] open
+--- expected
+# Sprint
+[ ] open
+[x] done

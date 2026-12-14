@@ -1,0 +1,75 @@
+/home/et/Desktop/drin/scripts/gnome-dnd-smoke.py:29: PyGIWarning: GdkPixbuf was imported without specifying a version first. Use gi.require_version('GdkPixbuf', '2.0') before import to ensure that the right version gets loaded.
+  from gi.repository import Gio, GLib, GdkPixbuf
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.Daemon' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.Daemon'
+fusermount3: mount failed: Operation not permitted
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.a11y.Bus' requested by ':1.3' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.a11y.Bus'
+dbus-daemon[3888288]: Activating service name='org.a11y.atspi.Registry' requested by ':1.0' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888288]: Successfully activated service 'org.a11y.atspi.Registry'
+SpiRegistry daemon is running with well-known name - org.a11y.atspi.Registry
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.Shell.Screencast' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.impl.portal.PermissionStore' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.Shell.CalendarServer' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Sources5' requested by ':1.9' (uid=1000 pid=3888312 comm="/usr/libexec/gnome-shell-calendar-server" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.10' (uid=1000 pid=3888324 comm="/usr/libexec/evolution-source-registry" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'ca.desrt.dconf'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.Shell.Notifications' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.OnlineAccounts' requested by ':1.10' (uid=1000 pid=3888324 comm="/usr/libexec/evolution-source-registry" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Sources5'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.Shell.CalendarServer'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.evolution.dataserver.Calendar8' requested by ':1.9' (uid=1000 pid=3888312 comm="/usr/libexec/gnome-shell-calendar-server" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.Shell.Notifications'
+goa-daemon-Message: 23:21:47.644: goa-daemon version 3.58.0 starting
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.Identity' requested by ':1.13' (uid=1000 pid=3888358 comm="/usr/libexec/goa-daemon" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.Identity'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.OnlineAccounts'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.Calendar8'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.evolution.dataserver.AddressBook10' requested by ':1.15' (uid=1000 pid=3888373 comm="/usr/libexec/evolution-calendar-factory" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.evolution.dataserver.AddressBook10'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.UDisks2VolumeMonitor' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.UDisks2VolumeMonitor'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.AfcVolumeMonitor' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.AfcVolumeMonitor'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.GPhoto2VolumeMonitor' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.GPhoto2VolumeMonitor'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.GoaVolumeMonitor' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.portal.IBus' requested by ':1.20' (uid=1000 pid=3888353 comm="ibus-daemon --panel disable" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.GoaVolumeMonitor'
+Not connected to the ibus bus
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activated service 'org.freedesktop.portal.IBus' failed: Process org.freedesktop.portal.IBus exited with status 1
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.MTPVolumeMonitor' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.MTPVolumeMonitor'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.Shell.Screencast'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gtk.vfs.Metadata' requested by ':1.1' (uid=1000 pid=3888242 comm="gnome-shell --headless --no-x11 --virtual-monitor" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gtk.vfs.Metadata'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.portal.Desktop' requested by ':1.24' (uid=1000 pid=3888454 comm="/usr/libexec/ibus-extension-gtk3" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.portal.Documents' requested by ':1.31' (uid=1000 pid=3888644 comm="/usr/libexec/xdg-desktop-portal" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+fusermount3: mount failed: Operation not permitted
+error: fuse init failed: Can't mount path /tmp/drin-dnd-bus-2g3wvi4x/runtime/doc
+
+(/usr/libexec/xdg-desktop-portal:3888644): xdg-desktop-portal-WARNING **: 23:21:48.158: Document portal fuse mount point unknown: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name :1.32 was not provided by any .service files
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gnome' requested by ':1.31' (uid=1000 pid=3888644 comm="/usr/libexec/xdg-desktop-portal" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.gnome.Settings.GlobalShortcutsProvider' requested by ':1.33' (uid=1000 pid=3888659 comm="/usr/libexec/xdg-desktop-portal-gnome" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.gnome.Settings.GlobalShortcutsProvider'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gnome'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.impl.portal.desktop.gtk' requested by ':1.31' (uid=1000 pid=3888644 comm="/usr/libexec/xdg-desktop-portal" label="chatgpt (unconfined)")
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.gtk'
+
+(/usr/libexec/xdg-desktop-portal:3888644): xdg-desktop-portal-WARNING **: 23:21:48.514: Failed to connect to PipeWire: Couldn't connect to PipeWire
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Activating service name='org.freedesktop.secrets' requested by ':1.31' (uid=1000 pid=3888644 comm="/usr/libexec/xdg-desktop-portal" label="chatgpt (unconfined)")
+** Message: 23:21:48.523: couldn't access control socket: /tmp/drin-dnd-bus-2g3wvi4x/runtime/keyring/control: No such file or directory
+discover_other_daemon: 0dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+dbus-daemon[3888237]: [session uid=1000 pid=3888237 pidfd=5] Successfully activated service 'org.freedesktop.secrets'
+PASS Wayland: only a 50%-opacity tab follows the pointer while held {'width': 81, 'height': 36, 'alpha': 128, 'pixel': (60, 29, 47), 'background': (103, 38, 71), 'tab': (17, 19, 23)} {'width': 81, 'height': 36, 'alpha': 128, 'pixel': (58, 28, 47), 'background': (99, 37, 71), 'tab': (17, 19, 23)}
+PASS Wayland: tab-only proxy cancellation and cross-window merge
+Gdk-Message: 23:22:11.602: Lost connection to Wayland compositor.
+Gdk-Message: 23:22:11.602: Lost connection to Wayland compositor.
+A connection to the bus can't be made
+gnome-shell-calendar-server[3888312]: Lost (or failed to acquire) the name org.gnome.Shell.CalendarServer - exiting
+
+(evolution-calendar-factory:3888373): libedbus-private-WARNING **: 23:22:11.756: Error setting property 'ConnectionStatus' on interface org.gnome.evolution.dataserver.Source: The connection is closed (g-io-error-quark, 18)
+
+(evolution-addressbook-factory:3888401): libedbus-private-WARNING **: 23:22:11.758: Error setting property 'ConnectionStatus' on interface org.gnome.evolution.dataserver.Source: The connection is closed (g-io-error-quark, 18)

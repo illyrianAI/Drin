@@ -1,0 +1,5 @@
+kind: command clear-dictionary
+--- input
+
+--- expected
+message: Cleared custom dictionary.

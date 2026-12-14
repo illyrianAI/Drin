@@ -1,0 +1,17 @@
+[package]
+name = "drin-ini-pilot"
+version = "1.0.0"
+edition = "2021"
+license = "MIT"
+publish = false
+
+# Phase 4 pilot: the built-in INI format (formats::ini) compiled into a sandboxed extension, to measure the cost of
+# moving a built-in parser into the sandbox. Built on its own for wasm32-unknown-unknown.
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+formats = { path = "../../../crates/formats" }
+drin-ext = { path = "../../../sdk/drin-ext" }
+serde_json = "1.0.157"

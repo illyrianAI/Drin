@@ -1,0 +1,9 @@
+kind: format
+--- input
+[db]
+host = localhost
+port = 5432
+--- expected
+[db]
+host = localhost
+port = 5432

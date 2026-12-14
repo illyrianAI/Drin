@@ -1,0 +1,20 @@
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: server already running
+_XSERVTransSocketUNIXCreateListener: ...SocketCreateListener() failed
+_XSERVTransMakeAllCOTSServerListeners: server already running
+
+Traceback (most recent call last):
+  File "/home/et/Desktop/drin/scripts/window-smoke.py", line 155, in <module>
+    main()
+    ~~~~^^
+  File "/home/et/Desktop/drin/scripts/window-smoke.py", line 148, in main
+    smoke(binary, Path(temp), display)
+    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/et/Desktop/drin/scripts/window-smoke.py", line 104, in smoke
+    wait_for(lambda: len(windows()) == 1 and original not in windows(),
+    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+             "closing the last document must close its window when another is open")
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/et/Desktop/drin/scripts/window-smoke.py", line 23, in wait_for
+    raise AssertionError(message)
+AssertionError: closing the last document must close its window when another is open

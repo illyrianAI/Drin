@@ -1,0 +1,45 @@
+   Compiling app-shell v0.1.0 (/home/et/Desktop/drin/crates/app-shell)
+    Finished `test` profile [unoptimized] target(s) in 0.75s
+     Running unittests src/lib.rs (target/review-final-checks/debug/build/app-shell/344163b3bb291c79/out/app_shell-344163b3bb291c79)
+
+running 31 tests
+test clipboard::tests::failed_empty_write_suppresses_stale_clipboard_text ... ok
+test clipboard::tests::failed_write_is_the_next_paste_and_unicode_is_exact ... ok
+test clipboard::tests::middle_click_emits_primary_selection_paste ... ok
+test clipboard::tests::missing_native_backend_reports_failure_and_retains_the_payload ... ok
+test clipboard::tests::shortcuts_rewrite_to_cut_copy_paste_with_crlf_normalized ... ok
+test clipboard::tests::successful_copy_clears_failed_payload_and_empty_text_does_not_paste ... ok
+test error::tests::messages_name_the_failing_step ... ok
+test frame::tests::primitives_hash_matches_identical_frames_and_detects_visual_changes ... ok
+test frame::tests::reused_surface_matches_a_fresh_frame_after_translucent_scene_changes ... ok
+test frame::tests::texture_deltas_are_cleared_even_when_a_frame_cannot_be_painted ... ok
+test guard::tests::captures_str_string_and_opaque_panic_messages ... ok
+test guard::tests::returns_the_value_when_nothing_panics ... ok
+test ime::tests::a_composition_and_its_ending_are_kept ... ok
+test ime::tests::empty_preedits_without_a_composition_are_dropped ... ok
+test pixels::tests::byte_view_has_the_same_pixel_count_and_little_endian_bgra_order ... ok
+test pixels::tests::converts_channels_and_size ... ok
+test pixels::tests::tolerates_a_short_buffer ... ok
+test run::tests::only_clean_exit_runs_normal_cleanup ... ok
+test schedule::tests::a_frame_with_input_resets_the_streak ... ok
+test schedule::tests::a_runaway_loop_is_throttled_after_thirty_inputless_frames_and_input_releases_it ... ok
+test schedule::tests::earliest_across_windows ... ok
+test schedule::tests::every_repaint_source_is_held_to_the_frame_spacing ... ok
+test schedule::tests::input_repaints_are_spaced_at_least_one_frame_apart ... ok
+test schedule::tests::keeps_the_earliest_request_and_ignores_never ... ok
+test schedule::tests::take_due_fires_once_when_time_has_come ... ok
+test spec::tests::builder_carries_title_id_and_valid_position_only ... ok
+test spec::tests::physical_surface_budget_preserves_normal_sizes_and_bounds_large_displays ... ok
+test spec::tests::size_is_clamped_and_sanitised ... ok
+test stats::tests::disabled_never_reports ... ok
+test stats::tests::event_kinds_are_tallied_and_reported_most_frequent_first ... ok
+test stats::tests::reports_average_and_worst_once_per_window_then_restarts ... ok
+
+test result: ok. 31 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+   Doc-tests app_shell
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

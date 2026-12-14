@@ -1,0 +1,17 @@
+[
+  {
+    "requested_mib": 1,
+    "input_bytes": 1048580,
+    "sha256": "0a530e88334567b98d00fe53a0e0ee510a82115121b53e28a96cd2349c4a8f5b"
+  },
+  {
+    "requested_mib": 10,
+    "input_bytes": 10485763,
+    "sha256": "5509ff5c6aaa54d6ac6c6114215141e89e60dabcfea23998bcf9a6e2666f141c"
+  },
+  {
+    "requested_mib": 50,
+    "input_bytes": 52428815,
+    "sha256": "c1ad80f30196385e160d5c7f59fdbc51431d5f708e8c7615700161475d881002"
+  }
+]

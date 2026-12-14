@@ -1,0 +1,19 @@
+{
+  "tests": {
+    "workspace": {
+      "passed": 969,
+      "failed": 0,
+      "ignored": 9
+    },
+    "release-ignored": {
+      "passed": 9,
+      "failed": 0,
+      "ignored": 0
+    }
+  },
+  "installed_sha256": "71ea5bba8dcfeeb274ef1450350d833dcc6049629d591139e14479d700f5ac22",
+  "installed_binary_bytes": 12268728,
+  "native_x11_passed": true,
+  "native_wayland_passed": true,
+  "windows_macos_cross_check_passed": true
+}

@@ -1,0 +1,9 @@
+kind: format
+--- input
+#Today
+[X]  write docs
+[]test
+--- expected
+# Today
+[x] write docs
+[ ] test

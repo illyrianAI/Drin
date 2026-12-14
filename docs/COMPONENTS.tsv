@@ -1,0 +1,351 @@
+component	version	origin	license	sha256	graphs
+accesskit	0.25.2	crates.io	MIT OR Apache-2.0	4e883d1d28c5fd5568c79ed2d2bd48d9f2fd3945c8974ed0f53690ceddb051be	editor
+adler2	2.0.1	crates.io	0BSD OR MIT OR Apache-2.0	320119579fcad9c21884f5c4861d16174d0e06250625266f50fe6898340abefa	editor,examples
+agent	0.1.0	crates/agent	MIT	-	editor
+ahash	0.8.13	crates.io	MIT OR Apache-2.0	0fca89247609239eeb6915e6991111866b92d7b31025e69302bbf430cc4d2c38	editor
+aho-corasick	1.1.5	crates.io	Unlicense OR MIT	c982642fa9e8606056828ee9a8505737230110bb1099153c79efe865c59d12ba	editor,examples,fuzz
+android-activity	0.6.1	crates.io	MIT OR Apache-2.0	0f2a1bb052857d5dd49572219344a7332b31b76405648eabac5bc68978251bcd	editor
+android-properties	0.2.2	crates.io	MIT	fc7eb209b1518d6bb87b283c20095f5228ecda460da70b44f0802523dea6da04	editor
+app-io	0.1.0	crates/app-io	MIT	-	editor,fuzz
+app-shell	0.1.0	crates/app-shell	MIT	-	editor
+app-ui	0.1.0	crates/app-ui	MIT	-	editor
+arbitrary	1.5.0	crates.io	MIT OR Apache-2.0	3bc62ac97cc33321f50863d514c3bc38a453947a8f9e781137e47c7401020aed	fuzz
+arboard	3.7.0	crates.io	MIT OR Apache-2.0	aeb9553e62312c8756a5979254fc6d7da8bbeb5986a1e17037fab932f7037917	editor
+arraydeque	0.5.1	crates.io	MIT/Apache-2.0	7d902e3d592a523def97af8f317b08ce16b7ab854c1985a0c671e6f15cebc236	editor,examples,fuzz
+as-raw-xcb-connection	1.0.1	crates.io	MIT OR Apache-2.0	175571dd1d178ced59193a6fc02dde1b972eb0bc56c892cde9beeceac5bf0f6b	editor
+atomic-waker	1.1.2	crates.io	Apache-2.0 OR MIT	1505bd5d3d116872e7271a6d4e16d81d0c8570876c8de68093a09ac269d8aac0	editor
+aws-lc-rs	1.19.0	crates.io	ISC AND (Apache-2.0 OR ISC)	048006790404103c488e6c5616b3e7e702a71292aadda08e8f7698a9e0d2eb53	editor
+aws-lc-sys	0.47.0	crates.io	ISC AND (Apache-2.0 OR ISC) AND Apache-2.0 AND MIT AND BSD-3-Clause AND (Apache-2.0 OR ISC OR MIT) AND (Apache-2.0 OR ISC OR MIT-0)	8bfbe32ac36b3c428696ce315464181bc4029d689fd58e3f2a4e58c252242f52	editor
+base64	0.23.1	crates.io	MIT OR Apache-2.0	ac07cdecf99051d9a5238b80f35af32cdeba5b336e55d957b318b50137e18da5	editor
+bitflags	1.3.2	crates.io	MIT/Apache-2.0	bef38d45163c2f1dde094a7dfd33ccf595c92905c8f8f4fdc18d06fb1037718a	editor
+bitflags	2.13.2	crates.io	MIT OR Apache-2.0	3ded4057c258ba199e2d26386d3af3780957ecaee6c4ef4041c6b4b8b97c0b06	editor,examples,fuzz
+block2	0.5.1	crates.io	MIT	2c132eebf10f5cad5289222520a4a058514204aed6d791f1cf4fe8088b82d15f	editor
+block2	0.6.2	crates.io	MIT	cdeb9d870516001442e364c5220d3574d2da8dc765554b4a617230d33fa58ef5	editor
+bumpalo	3.20.4	crates.io	MIT OR Apache-2.0	87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db	editor
+bytemuck	1.25.2	crates.io	Zlib OR Apache-2.0 OR MIT	95832e849adfb21180ccb6826a99da14e5d266ae5c2e668e1602cf234f153797	editor
+bytemuck_derive	1.12.1	crates.io	Zlib OR Apache-2.0 OR MIT	6a1f896587b6f2c069c73d2f0913e2d590c3990285cd2f0b6aa02b786b4c679c	editor
+bytes	1.12.2	crates.io	MIT	776dfebd015e2d8732c684a2c71003674ccb49457b539b9e82151ba38e96dd7c	editor
+calloop	0.13.0	crates.io	MIT	b99da2f8558ca23c71f4fd15dc57c906239752dd27ff3c00a1d56b685b7cbfec	editor
+calloop-wayland-source	0.3.0	crates.io	MIT	95a66a987056935f7efce4ab5668920b5d0dac4a7c99991a67395f13702ddd20	editor
+cc	1.11.3	crates.io	MIT OR Apache-2.0	02f0e023adb368345ce0ca6cdfc0f24a06554468d0e8503e14a0841de79bfa69	editor,fuzz
+cfg-if	1.0.5	crates.io	MIT OR Apache-2.0	4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600	editor,fuzz
+cfg_aliases	0.2.2	crates.io	MIT	f079e83a288787bcd14a6aea84cee5c87a67c5a3e660c30f557a3d24761b3527	editor
+clipboard-win	5.4.3	crates.io	BSL-1.0	052af7878466feccda12ba7a6a67d019d712f296809559b47c12c8cc196d3a9a	editor
+cmake	0.1.58	crates.io	MIT OR Apache-2.0	c0f78a02292a74a88ac736019ab962ece0bc380e3f977bf72e376c5d78ff0678	editor
+combine	4.6.9	crates.io	MIT	4356eba6976435498d05a311ee9fc486da3bc81c200d3f0d7dd9703b41913f92	editor
+concurrent-queue	2.5.0	crates.io	Apache-2.0 OR MIT	4ca0197aee26d1ae37445ee532fefce43251d24cc7c166799f4d46817f1d3973	editor
+core-foundation	0.9.4	crates.io	MIT OR Apache-2.0	91e195e091a93c46f7102ec7818a2aa394e1e1771c3ab4825963fa03e45afb8f	editor
+core-foundation-sys	0.8.7	crates.io	MIT OR Apache-2.0	773648b94d0e5d620f64f280777445740e61fe701025087ec8b57f45c791888b	editor
+core-graphics	0.23.2	crates.io	MIT OR Apache-2.0	c07782be35f9e1140080c6b96f0d44b739e2278479f64e02fdab4e32dfd8b081	editor
+core-graphics-types	0.1.3	crates.io	MIT OR Apache-2.0	45390e6114f68f718cc7a830514a96f903cccd70d02a8f6d9f643ac4ba45afaf	editor
+crc32fast	1.5.6	crates.io	MIT OR Apache-2.0	fd9ae8fcb3ea71b0b26338b4ffb13006bb175de8fd07921089a906ce7e5e6945	editor
+crossbeam-utils	0.8.23	crates.io	MIT OR Apache-2.0	a31eee39dddec8330830986fcd7625edb5a24ec90ea038215273bbc3adb08ac6	editor
+csv	1.4.0	crates.io	Unlicense/MIT	52cd9d68cf7efc6ddfaaee42e7288d3a99d613d4b50f76ce9827ae0c6e14f938	editor
+csv-core	0.1.13	crates.io	Unlicense/MIT	704a3c26996a80471189265814dbc2c257598b96b8a7feae2d31ace646bb9782	editor
+ctor	0.10.1	crates.io	Apache-2.0 OR MIT	83cf0d42651b16c6dfe68685716d18480d18a9c39c62d76e8cf3eb6ed5d8bcbf	editor
+cursor-icon	1.2.0	crates.io	MIT OR Apache-2.0 OR Zlib	f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f	editor
+dispatch	0.2.0	crates.io	MIT	bd0c93bb4b0c6d9b77f4435b0ae98c24d17f1c45b2ff844c6151a07256ca923b	editor
+dispatch2	0.3.1	crates.io	Zlib OR Apache-2.0 OR MIT	1e0e367e4e7da84520dedcac1901e4da967309406d1e51017ae1abfb97adbd38	editor
+dlib	0.5.3	crates.io	MIT	ab8ecd87370524b461f8557c119c405552c396ed91fc0a8eec68679eab26f94a	editor
+doc-codecs	0.1.0	crates/doc-codecs	MIT	-	editor,examples
+downcast-rs	1.2.1	crates.io	MIT/Apache-2.0	75b325c5dbd37f80359721ad39aca5a29fb04c89279657cffdda8736d0c0b9d2	editor
+dpi	0.1.2	crates.io	Apache-2.0 AND MIT	d8b14ccef22fc6f5a8f4d7d768562a182c04ce9a3b3157b91390b52ddfdf1a76	editor
+drin	0.1.0	crates/app	MIT	-	editor
+drin-android	0.1.0	crates/app-android	MIT	-	editor
+drin-base64	1.0.0	examples/extensions/base64	MIT	-	examples
+drin-ext	0.1.0	sdk/drin-ext	MIT	-	editor,examples
+drin-fuzz	0.0.0	fuzz	MIT	-	fuzz
+drin-ini-pilot	1.0.0	examples/extensions/ini-pilot	MIT	-	examples
+drin-mcp	0.1.0	crates/drin-mcp	MIT	-	editor
+drin-office	1.0.0	examples/extensions/office	MIT	-	examples
+drin-pdf	1.0.0	examples/extensions/pdf	MIT	-	examples
+drin-tasks	1.0.0	examples/extensions/tasks	MIT	-	examples
+drin-text-tools	1.0.0	examples/extensions/text-tools	MIT	-	examples
+drin-wordtools	1.0.0	examples/extensions/wordtools	MIT	-	examples
+dtor	0.8.1	crates.io	Apache-2.0 OR MIT	edf234dd1594d6dd434a8fb8cada51ddbbc593e40e4a01556a0b31c62da2775b	editor
+dunce	1.0.5	crates.io	CC0-1.0 OR MIT-0 OR Apache-2.0	92773504d58c093f6de2459af4af33faa518c13451eb8f2b5698ed3d36e7c813	editor
+ecolor	0.37.0	crates.io	MIT OR Apache-2.0	31bcbef0d4263a63eb32c4834e5d711613035ce1333468e107d928923e21e6e2	editor
+ed25519-compact	2.6.1	crates.io	MIT	9547879431a90e352a35863a54416d92898a787b9af09e6ae2e09a96bd78be80	editor,fuzz
+editor-core	0.1.0	crates/editor-core	MIT	-	editor,examples,fuzz
+egui	0.37.0	vendor/egui-0.37/crates/egui	MIT OR Apache-2.0	-	editor
+egui-winit	0.37.0	crates.io	MIT OR Apache-2.0	e4e449f4c4a2a60c7ccb4ba7fa4078417bfe1f9ddc03b5e05ce75748e33a70de	editor
+either	1.19.0	crates.io	MIT OR Apache-2.0	0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be	editor
+emath	0.37.0	crates.io	MIT OR Apache-2.0	e73ce90f54750be8672c02be0743fe47530e6f251e066f0ee2869b59eb297af5	editor
+epaint	0.37.0	vendor/egui-0.37/crates/epaint	MIT OR Apache-2.0	-	editor
+equivalent	1.0.3	crates.io	Apache-2.0 OR MIT	00d174d5400e5e8fd687ad1049e2f578285fa914201b1af7e8b112a4546bd826	editor,examples,fuzz
+errno	0.3.15	crates.io	MIT OR Apache-2.0	e35d6e78f4cebb90e51d543db8fe41528851d6deeef6ef21ebd4bfdc1e784776	editor,fuzz
+error-code	3.4.0	crates.io	BSL-1.0	0b5343afd4a8365a643ac588dab4cf234a190c7f6c88c9f6dd6ffe00837661b7	editor
+extensions	0.1.0	crates/extensions	MIT	-	editor,fuzz
+extkit	0.1.0	crates/extkit	MIT	-	editor
+fastrand	2.5.0	crates.io	Apache-2.0 OR MIT	da7c62ceae207dd37ea5b845da6a0696c799f85e97da1ab5b7910be3c1c80223	editor
+fdeflate	0.3.7	crates.io	MIT OR Apache-2.0	1e6853b52649d4ac5c0bd02320cddc5ba956bdb407c4b75a2c6b75bf51500f8c	editor
+find-msvc-tools	0.1.15	crates.io	MIT OR Apache-2.0	1c66915cc5391097de7a2b0b972e8505aa33c0df401fd3a6811dbdb32881ba48	editor,fuzz
+fixedbitset	0.5.9	crates.io	MIT OR Apache-2.0	5905ec755cc8386d7928353e4d356d2be3e89e81e5ca01fe630a1ca4d08dc175	editor
+flate2	1.1.11	crates.io	MIT OR Apache-2.0	626d4928326b646e70f65ed36fc7cf9f206bdb68a0019ee7c6b4709da4e084c4	editor
+foldhash	0.1.5	crates.io	Zlib	d9c4f5dac5e15c24eb999c26181a6ca40b39fe946cbe4c263c7209467bc83af2	editor,fuzz
+foldhash	0.2.0	crates.io	Zlib	77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb	editor,examples,fuzz
+font-types	0.12.7	crates.io	MIT OR Apache-2.0	835ae9d781464a79026cde387f9cbc650c9a4909d7cf7e658b127e3c35d2f35d	editor
+foreign-types	0.5.0	crates.io	MIT/Apache-2.0	d737d9aa519fb7b749cbc3b962edcf310a8dd1f4b67c91c4f83975dbdd17d965	editor
+foreign-types-macros	0.2.4	crates.io	MIT/Apache-2.0	ea5190182e6915eb873ddbc16e23b711b6eb1f9c00a0d0a3a91b5f6228475225	editor
+foreign-types-shared	0.3.1	crates.io	MIT/Apache-2.0	aa9a19cbb55df58761df49b23516a86d432839add4af60fc256da840f66ed35b	editor
+formats	0.1.0	crates/formats	MIT	-	editor,examples,fuzz
+formats-core	0.1.0	crates/formats-core	MIT	-	editor,examples,fuzz
+fs_extra	1.3.0	crates.io	MIT	42703706b716c37f96a77aea830392ad231f44c9e9a67872fa5548707e11b11c	editor
+futures-core	0.3.34	crates.io	MIT OR Apache-2.0	92d699e522242e69e3003b94ecc1f960f3a5e015aa7c5d7486e65ad01dd94f5e	editor
+futures-task	0.3.34	crates.io	MIT OR Apache-2.0	cd417de3d1d015fc3bfd2b1ea46dfc7bab72ef86f1cc7cc9c78e728b34a6d1fd	editor
+futures-util	0.3.34	crates.io	MIT OR Apache-2.0	0d50a92467f8ba5dd6e3ee5d4bd04d73ab2e4e1c44474a0674821dfce14b79bc	editor
+gethostname	1.1.0	crates.io	Apache-2.0	1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8	editor
+getrandom	0.2.17	crates.io	MIT OR Apache-2.0	ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0	editor
+getrandom	0.4.3	crates.io	MIT OR Apache-2.0	300e883d756b2e4ec94e02791f39b04b522276138852cfc41d9fb7e904106099	editor,fuzz
+git-companion	0.1.0	crates/git-companion	MIT	-	editor
+harfrust	0.12.0	crates.io	MIT	c03d949a14aa089bbb282f7dd76a498a7f684428e4257202efc119ec010376f9	editor
+hashbrown	0.15.5	crates.io	MIT OR Apache-2.0	9229cfe53dfd69f0609a49f65461bd93001ea1ef889cd5529dd176593f5338a1	editor,fuzz
+hashbrown	0.17.2	crates.io	MIT OR Apache-2.0	735eaa21a6a5ffb2e84362faaeb90c05ba8e19797ca30428478cb6ea3a4921bc	editor,examples,fuzz
+hermit-abi	0.5.3	crates.io	MIT OR Apache-2.0	e17592d60ebacc7d5e169f4663c5f84f9161cc90328abcfe8456f41e4dfcb284	editor
+http	1.6.0	crates.io	MIT OR Apache-2.0	a07dc2d082802d1782faa5b3c8ac252f3a4fc89f51e76c3f37dc2d1a5b857c05	editor
+httparse	1.10.1	crates.io	MIT OR Apache-2.0	6dbf3de79e51f3d586ab4cb9d5c3e2c14aa28ed23d180cf89b4df0454a69cc87	editor
+indexmap	2.14.2	crates.io	Apache-2.0 OR MIT	cc4e190f5d26ca7051642629da2c52fc03bde85a03197c99408dcd291734c855	editor,examples,fuzz
+itertools	0.15.0	crates.io	MIT OR Apache-2.0	8b4baf93f58d4425749ca49a51c50ebab072c5df6994d08fed93541c331481dc	editor
+itoa	1.0.19	crates.io	MIT OR Apache-2.0	3bd1574e617a9a6c1f8f8181bd7e841e1f20e4277607ef28945765188d6284d4	editor,examples,fuzz
+jni	0.22.4	crates.io	MIT OR Apache-2.0	5efd9a482cf3a427f00d6b35f14332adc7902ce91efb778580e180ff90fa3498	editor
+jni-macros	0.22.4	crates.io	MIT OR Apache-2.0	a00109accc170f0bdb141fed3e393c565b6f5e072365c3bd58f5b062591560a3	editor
+jni-sys	0.3.1	crates.io	MIT OR Apache-2.0	41a652e1f9b6e0275df1f15b32661cf0d4b78d4d87ddec5e0c3c20f097433258	editor
+jni-sys	0.4.1	crates.io	MIT OR Apache-2.0	c6377a88cb3910bee9b0fa88d4f42e1d2da8e79915598f65fb0c7ee14c878af2	editor
+jni-sys-macros	0.4.1	crates.io	MIT OR Apache-2.0	38c0b942f458fe50cdac086d2f946512305e5631e720728f2a61aabcd47a6264	editor
+jobserver	0.1.35	crates.io	MIT OR Apache-2.0	1c00acbd29eabad4a2392fa0e921c874934dbbf4194312ad20f04a0ed67a3cb3	editor,fuzz
+js-sys	0.3.107	crates.io	MIT OR Apache-2.0	8dc09d2154098bbf4ef54eab6b117a3c24cbbffe94046b16ee6d6d4510584d3a	editor
+leb128fmt	0.1.0	crates.io	MIT OR Apache-2.0	09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2	editor
+libc	0.2.191	crates.io	MIT OR Apache-2.0	65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a	editor,fuzz
+libfuzzer-sys	0.4.13	crates.io	(MIT OR Apache-2.0) AND NCSA	a9fd2f41a1cba099f79a0b6b6c35656cf7c03351a7bae8ff0f28f25270f929d2	fuzz
+libloading	0.8.9	crates.io	ISC	d7c4b02199fee7c5d21a5ae7d8cfa79a6ef5bb2fc834d6e9058e89c825efdc55	editor
+libm	0.2.16	crates.io	MIT	b6d2cec3eae94f9f509c767b45932f1ada8350c4bdb85af2fcab4a3c14807981	editor,fuzz
+libredox	0.1.25	crates.io	MIT	61ff90caf6077a803a240f62fdbe88645a890bbca49ef8174c3cb0404362171d	editor
+linux-raw-sys	0.12.1	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	32a66949e030da00e8c7d4434b251670a91556f4144941d37452769c25d58a53	editor,fuzz
+linux-raw-sys	0.4.15	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	d26c52dbd32dccf2d10cac7725f8eae5296885fb5703b261f7d0a0739ec807ab	editor
+lock_api	0.4.14	crates.io	MIT OR Apache-2.0	224399e74b87b5f3557511d98dff8b14089b3dadafcab6bb93eab67d3aace965	editor
+log	0.4.35	crates.io	MIT OR Apache-2.0	5d15f86d12da44cd8d4ec3c73984537eb7f4cadcb9776a575a0a8a05ca11005c	editor,examples,fuzz
+memchr	2.8.3	crates.io	Unlicense OR MIT	cf8baf1c55e62ffcace7a9f06f4bd9cd3f0c4beb022d3b367256b91b87513d98	editor,fuzz
+memchr	2.8.4	crates.io	Unlicense OR MIT	4566d79b1fa17cb1520b5ec00f8d8865b2121b8e2e27a6ebbac504f45d86eb36	examples
+memmap2	0.9.12	crates.io	MIT OR Apache-2.0	6b0ca1155a9ecc25aa12e8313a119f32edf0255fea2f44839c4ac0a12b2ac157	editor
+memtrim	0.1.0	crates/memtrim	MIT	-	editor,fuzz
+miniz_oxide	0.8.9	crates.io	MIT OR Zlib OR Apache-2.0	1fa76a2c86f704bdb222d66965fb3d63269ce38518b83cb0575fca855ebb6316	editor,examples
+miniz_oxide	0.9.1	crates.io	MIT OR Zlib OR Apache-2.0	b63fbc4a50860e98e7b2aa7804ded1db5cbc3aff9193adaff57a6931bf7c4b4c	editor
+native-dnd	0.1.0	crates/native-dnd	MIT	-	editor
+ndk	0.9.0	crates.io	MIT OR Apache-2.0	c3f42e7bbe13d351b6bead8286a43aac9534b82bd3cc43e47037f012ebfd62d4	editor
+ndk-context	0.1.1	crates.io	MIT OR Apache-2.0	27b02d87554356db9e9a873add8782d4ea6e3e58ea071a9adb9a2e8ddb884a8b	editor
+ndk-sys	0.6.0+11769913	crates.io	MIT OR Apache-2.0	ee6cda3051665f1fb8d9e08fc35c96d5a244fb1be711a03b71118828afc9a873	editor
+nohash-hasher	0.2.0	crates.io	Apache-2.0 OR MIT	2bf50223579dc7cdcfb3bfcacf7069ff68243f8c363f62ffa99cf000a6b9c451	editor
+nom	8.0.0	crates.io	MIT	df9761775871bdef83bee530e60050f7e54b1105350d6884eb0fb4f46c2f9405	editor
+num_enum	0.7.6	crates.io	BSD-3-Clause OR MIT OR Apache-2.0	5d0bca838442ec211fa11de3a8b0e0e8f3a4522575b5c4c06ed722e005036f26	editor
+num_enum_derive	0.7.6	crates.io	BSD-3-Clause OR MIT OR Apache-2.0	680998035259dcfcafe653688bf2aa6d3e2dc05e98be6ab46afb089dc84f1df8	editor
+objc-sys	0.3.5	crates.io	MIT	cdb91bdd390c7ce1a8607f35f3ca7151b65afc0ff5ff3b34fa350f7d7c7e4310	editor
+objc2	0.5.3	crates.io	MIT	19d5490aaf8f1d7cf7688dfa9b0ce07900e168852c45cd2c03f534dfd27cfd0b	editor
+objc2	0.6.5	crates.io	MIT	08849bbd4767dfae9457696856ae1c84fe4e0281bbe4a7abff2d0e06fb7981f8	editor
+objc2-app-kit	0.2.2	crates.io	MIT	e4e89ad9e3d7d297152b17d39ed92cd50ca8063a89a9fa569046d41568891eff	editor
+objc2-app-kit	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	d49e936b501e5c5bf01fda3a9452ff86dc3ea98ad5f283e1455153142d97518c	editor
+objc2-cloud-kit	0.2.2	crates.io	MIT	74dd3b56391c7a0596a295029734d3c1c5e7e510a4cb30245f8221ccea96b009	editor
+objc2-contacts	0.2.2	crates.io	MIT	a5ff520e9c33812fd374d8deecef01d4a840e7b41862d849513de77e44aa4889	editor
+objc2-core-data	0.2.2	crates.io	MIT	617fbf49e071c178c0b24c080767db52958f716d9eabdf0890523aeae54773ef	editor
+objc2-core-foundation	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	2a180dd8642fa45cdb7dd721cd4c11b1cadd4929ce112ebd8b9f5803cc79d536	editor
+objc2-core-graphics	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	e022c9d066895efa1345f8e33e584b9f958da2fd4cd116792e15e07e4720a807	editor
+objc2-core-image	0.2.2	crates.io	MIT	55260963a527c99f1819c4f8e3b47fe04f9650694ef348ffd2227e8196d34c80	editor
+objc2-core-location	0.2.2	crates.io	MIT	000cfee34e683244f284252ee206a27953279d370e309649dc3ee317b37e5781	editor
+objc2-encode	4.1.0	crates.io	MIT	ef25abbcd74fb2609453eb695bd2f860d389e457f67dc17cafc8b8cbc89d0c33	editor
+objc2-foundation	0.2.2	crates.io	MIT	0ee638a5da3799329310ad4cfa62fbf045d5f56e3ef5ba4149e7452dcf89d5a8	editor
+objc2-foundation	0.3.2	crates.io	MIT	e3e0adef53c21f888deb4fa59fc59f7eb17404926ee8a6f59f5df0fd7f9f3272	editor
+objc2-io-surface	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	180788110936d59bab6bd83b6060ffdfffb3b922ba1396b312ae795e1de9d81d	editor
+objc2-link-presentation	0.2.2	crates.io	MIT	a1a1ae721c5e35be65f01a03b6d2ac13a54cb4fa70d8a5da293d7b0020261398	editor
+objc2-metal	0.2.2	crates.io	MIT	dd0cba1276f6023976a406a14ffa85e1fdd19df6b0f737b063b95f6c8c7aadd6	editor
+objc2-quartz-core	0.2.2	crates.io	MIT	e42bee7bff906b14b167da2bac5efe6b6a07e6f7c0a21a7308d40c960242dc7a	editor
+objc2-quartz-core	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	96c1358452b371bf9f104e21ec536d37a650eb10f7ee379fff67d2e08d537f1f	editor
+objc2-symbols	0.2.2	crates.io	MIT	0a684efe3dec1b305badae1a28f6555f6ddd3bb2c2267896782858d5a78404dc	editor
+objc2-ui-kit	0.2.2	crates.io	MIT	b8bb46798b20cd6b91cbd113524c490f1686f4c4e8f49502431415f3512e2b6f	editor
+objc2-ui-kit	0.3.2	crates.io	Zlib OR Apache-2.0 OR MIT	d87d638e33c06f577498cbcc50491496a3ed4246998a7fbba7ccb98b1e7eab22	editor
+objc2-uniform-type-identifiers	0.2.2	crates.io	MIT	44fa5f9748dbfe1ca6c0b79ad20725a11eca7c2218bceb4b005cb1be26273bfe	editor
+objc2-user-notifications	0.2.2	crates.io	MIT	76cfcbf642358e8689af64cee815d139339f3ed8ad05103ed5eaf73db8d84cb3	editor
+once_cell	1.21.4	crates.io	MIT OR Apache-2.0	9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50	editor
+opsbench	0.1.0	crates/opsbench	MIT	-	editor
+orbclient	0.3.55	crates.io	MIT	5df339f526ea9a60e371768d50efc2f2508c7203290731565d1f7a6f71d21747	editor
+os_pipe	1.2.3	crates.io	MIT	7d8fae84b431384b68627d0f9b3b1245fcf9f46f6c0e3dc902e9dce64edd1967	editor
+parking_lot	0.12.5	crates.io	MIT OR Apache-2.0	93857453250e3077bd71ff98b6a65ea6621a19bb0f559a85248955ac12c45a1a	editor
+parking_lot_core	0.9.12	crates.io	MIT OR Apache-2.0	2621685985a2ebf1c516881c026032ac7deafcda1a2c9b7850dc81e3dfcb64c1	editor
+peak_alloc	0.3.0	crates.io	MIT	ccc90935a8dd139fdf341762773687a1e361d3f54b396a55d9dd1f7001e484bb	editor
+percent-encoding	2.3.2	crates.io	MIT OR Apache-2.0	9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220	editor
+perfkit	0.1.0	crates/perfkit	MIT	-	editor
+petgraph	0.8.3	crates.io	MIT OR Apache-2.0	8701b58ea97060d5e5b155d383a69952a60943f0e6dfe30b04c287beb0b27455	editor
+pin-project	1.2.0	crates.io	Apache-2.0 OR MIT	a6c2123f4708bbd422630a6dae7c03f678b1ce1f1c99e4c4b3beac69c8174cc9	editor
+pin-project-internal	1.2.0	crates.io	Apache-2.0 OR MIT	358938fd6df944c1e44bb328b60fb275f13c804aac47ba26a1165d45a3f87756	editor
+pin-project-lite	0.2.19	crates.io	Apache-2.0 OR MIT	f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe	editor
+pkg-config	0.3.34	crates.io	MIT OR Apache-2.0	f6b464fbc74e149a392436b17d523f769e057cb6877f6a5c4618bc6f11800548	editor
+plain	0.2.3	crates.io	MIT/Apache-2.0	b4596b6d070b27117e987119b4dac604f3c58cfb0b191112e24771b2faeac1a6	editor
+plugin-host	0.1.0	crates/plugin-host	MIT	-	editor,fuzz
+png	0.18.1	crates.io	MIT OR Apache-2.0	60769b8b31b2a9f263dae2776c37b1b28ae246943cf719eb6946a1db05128a61	editor
+policy	0.1.0	crates/policy	MIT	-	editor
+polling	3.11.0	crates.io	Apache-2.0 OR MIT	5d0e4f59085d47d8241c88ead0f274e8a0cb551f3625263c05eb8dd897c34218	editor
+proc-macro-crate	3.5.0	crates.io	MIT OR Apache-2.0	e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f	editor
+proc-macro2	1.0.107	crates.io	MIT OR Apache-2.0	985e7ec9bb745e6ce6535b544d84d6cd6f7ad8bd711c398938ae983b91a766d9	editor,examples,fuzz
+profiling	1.0.18	crates.io	MIT OR Apache-2.0	3d595e54a326bc53c1c197b32d295e14b169e3cfeaa8dc82b529f947fba6bcf5	editor
+pulldown-cmark	0.13.6	crates.io	MIT	3db2be46835f013dd3f4fa7f5f7402c537787b54ebb6fe2b94bbdd7e2669bb7b	editor,examples,fuzz
+pulldown-cmark-to-cmark	23.0.3	crates.io	Apache-2.0	ef139a0a16160cee73c204a22df32d6cd47cbfe7db9ae201d9554772291917ef	editor,examples,fuzz
+quick-xml	0.41.0	crates.io	MIT	e660451e55124f798a69a5af3f49ccfbefbd41910eefd25caf2393e1f3473ec1	editor
+quote	1.0.47	crates.io	MIT OR Apache-2.0	1fbf4db142a473a8d80c26bbf18454ed458bf8d26c8219c331daecfdbd079001	editor,examples,fuzz
+r-efi	6.0.0	crates.io	MIT OR Apache-2.0 OR LGPL-2.1-or-later	f8dcc9c7d52a811697d2151c701e0d08956f92b0e24136cf4cf27b57a6a0d9bf	editor,fuzz
+raw-window-handle	0.6.2	crates.io	MIT OR Apache-2.0 OR Zlib	20675572f6f24e9e76ef639bc5552774ed45f1c30e2951e1e99c59888861c539	editor
+read-fonts	0.41.0	crates.io	MIT OR Apache-2.0	046a7d674daf459825b32f5062056d6882db0d2f5a479fbd76ccfc870ac18709	editor
+redox_syscall	0.4.1	crates.io	MIT	4722d768eff46b75989dd134e5c353f0d6296e5aaa3132e776cbdb56be7731aa	editor
+redox_syscall	0.5.18	crates.io	MIT	ed2bf2547551a7053d6fdfafda3f938979645c44812fbfcda098faae3f1a362d	editor
+redox_syscall	0.9.5	crates.io	MIT	580c875845b41ecb1564ad1ae4703044cef774145e3d7a94dc2b3fa7c97868fd	editor
+regex	1.13.2	crates.io	MIT OR Apache-2.0	9807af0e638c12e753aa1b4e601791bf2a8f71274023c8bbeec12fc149950857	editor
+regex-automata	0.4.19	crates.io	MIT OR Apache-2.0	41d60ef07df457506a0a1a2073112eb4aae5733dbd2813c3da77d1b0fd441158	editor,examples,fuzz
+regex-cursor	0.1.5	crates.io	MIT OR Apache-2.0	0497c781d2f982ae8284d2932aee6a877e58a4541daa5e8fadc18cc75c23a61d	editor,examples,fuzz
+regex-syntax	0.8.12	crates.io	MIT OR Apache-2.0	d902046e6a28a1e4c3cab97258a0ce11e994903f01c2d97a9447a0b3df85f4f6	editor,examples,fuzz
+ring	0.17.14	crates.io	Apache-2.0 AND ISC	a4689e6c2294d81e88dc6261c768b63bc4fcdb852be6d1352498b114f61383b7	editor
+ropey	1.6.1	crates.io	MIT	93411e420bcd1a75ddd1dc3caf18c23155eda2c090631a85af21ba19e97093b5	editor,examples,fuzz
+rssbench	0.1.0	crates/rssbench	MIT	-	editor
+rustc_version	0.4.1	crates.io	MIT OR Apache-2.0	cfcb3a22ef46e85b45de6ee7e79d063319ebb6594faafcf1c225ea92ab6e9b92	editor
+rustix	0.38.44	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	fdb5bc1ae2baa591800df16c9ca78619bf65c0488b41b96ccec5d11220d8c154	editor
+rustix	1.1.6	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	e5e76742e5294153d4dde1207dbec5bdd81eef6fabdc0d2118babadabfd858aa	editor,fuzz
+rustls	0.23.48	crates.io	Apache-2.0 OR ISC OR MIT	86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8	editor
+rustls-pki-types	1.16.0	crates.io	MIT OR Apache-2.0	102f35f7de7b06d8c61f1cff6592f5253e0dea431c74867aad5dfd70f44663fb	editor
+rustls-webpki	0.103.17	crates.io	ISC	e3a0760a887c14823fca5a1c970b01d47c328c696c0c64829d1df50e8f853fd5	editor
+rustversion	1.0.23	crates.io	MIT OR Apache-2.0	cf54715a573b99ac80df0bc206da022bcd442c974952c7b9720069370852e21f	editor
+ryu	1.0.23	crates.io	Apache-2.0 OR BSL-1.0	9774ba4a74de5f7b1c1451ed6cd5285a32eddb5cccb8cc655a4e50009e06477f	editor
+same-file	1.0.6	crates.io	Unlicense/MIT	93fc1dc3aaa9bfed95e02e6eadabb4baf7e3078b0bd1b4d7b6b0b68378900502	editor
+saphyr-parser	0.4.0	crates.io	MIT OR Apache-2.0	9a425f8285f1321dd220c4d781a7f757eccd6639359f72bdeceec3cdaac8b3a7	editor
+saphyr-parser	0.4.1	crates.io	MIT OR Apache-2.0	8af5472a0fd13242ab1e30a2ae6290d5b875a095dd17b21c26d01d556cf766bd	examples,fuzz
+scoped-tls	1.0.1	crates.io	MIT/Apache-2.0	e1cf6437eb19a8f4a6cc0f7dca544973b0b78843adbfeb3683d1a94a0024a294	editor
+scopeguard	1.2.0	crates.io	MIT OR Apache-2.0	94143f37725109f92c262ed2cf5e59bce7498c01bcc1502d7b9afe439a4e9f49	editor
+self_cell	1.3.0	crates.io	Apache-2.0 OR GPL-2.0-only	2ab42ca02749e120097e328d91d415325bdf43b1c72c4c8badf37375fe40a813	editor
+semver	1.0.28	crates.io	MIT OR Apache-2.0	8a7852d02fc848982e0c167ef163aaff9cd91dc640ba85e263cb1ce46fae51cd	editor
+serde	1.0.230	crates.io	MIT OR Apache-2.0	8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9	editor,examples,fuzz
+serde_core	1.0.230	crates.io	MIT OR Apache-2.0	10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28	editor,examples,fuzz
+serde_derive	1.0.230	crates.io	MIT OR Apache-2.0	b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e	editor,examples,fuzz
+serde_json	1.0.157	crates.io	MIT OR Apache-2.0	debc07d7854b58dfc9e9b75c1ed833dbc8fa7e5a1458fc0c7e33d217567eb9cc	editor,examples,fuzz
+serde_spanned	1.1.3	crates.io	MIT OR Apache-2.0	9c187e0a369471c550af028cba56d4f4fa2a489ad28151ae95a4d340a2a8b782	editor,examples,fuzz
+shlex	2.0.1	crates.io	MIT OR Apache-2.0	f8fadd59c855ef2080decdef8ff161eb6661b86933c9d82e5ba29dc602a55aba	editor,fuzz
+simd-adler32	0.3.10	crates.io	MIT	3a219298ac11a56ea9a6d2120044824d6f01aeb034955e7af7bc16858527deea	editor
+simd_cesu8	1.2.0	crates.io	Apache-2.0 OR MIT	11031e251abf8611c80f460e19dbdeb54a66db918e49c65a7065b46ac7aec520	editor
+simdutf8	0.1.5	crates.io	MIT OR Apache-2.0	e3a9fe34e3e7a50316060351f37187a3f546bce95496156754b601a5fa71b76e	editor
+skrifa	0.44.0	crates.io	MIT OR Apache-2.0	819ab7d62b1d3e72d9d9dea5650bac30424f9111364bb94928dbf5ecad1baa68	editor
+slab	0.4.12	crates.io	MIT	0c790de23124f9ab44544d7ac05d60440adc586479ce501c1d6d7da3cd8c9cf5	editor
+smallvec	1.16.6	crates.io	MIT OR Apache-2.0	3244542535d5de959d90ec55d1b5ff0fd2bb7b1310223907d5f11932847f7b59	editor,examples,fuzz
+smithay-client-toolkit	0.19.2	crates.io	MIT	3457dea1f0eb631b4034d61d4d8c32074caa6cd1ab2d59f2327bd8461e2c0016	editor
+smol_str	0.2.2	crates.io	MIT OR Apache-2.0	dd538fb6910ac1099850255cf94a94df6551fbdd602454387d0adb2d1ca6dead	editor
+softbuffer	0.4.8	crates.io	MIT OR Apache-2.0	aac18da81ebbf05109ab275b157c22a653bb3c12cf884450179942f81bcbf6c3	editor
+softrender	0.1.0	crates/softrender	MIT OR Apache-2.0	-	editor
+spin	0.9.9	crates.io	MIT	3763264f6b73151db08c50ff20d7d8a0b8796e021cdea7ceedad07b80155fa0e	editor,fuzz
+str_indices	0.4.4	crates.io	MIT OR Apache-2.0	d08889ec5408683408db66ad89e0e1f93dff55c73a4ccc71c427d5b277ee47e6	editor,examples,fuzz
+strength_reduce	0.2.4	crates.io	MIT OR Apache-2.0	fe895eb47f22e2ddd4dabc02bce419d2e643c8e3b585c78158b349195bc24d82	editor
+string-interner	0.19.0	crates.io	MIT/Apache-2.0	23de088478b31c349c9ba67816fa55d9355232d63c3afea8bf513e31f0f1d2c0	editor,fuzz
+subtle	2.6.1	crates.io	BSD-3-Clause	13c2bddecc57b384dee18652358fb23172facb8a2c51ccc10d74c157bdea3292	editor
+syn	2.0.119	crates.io	MIT OR Apache-2.0	872831b642d1a07999a962a351ed35b955ea2cfc8f3862091e2a240a84f17297	editor
+syn	3.0.10	crates.io	MIT OR Apache-2.0	4ae9ccbea3a7b0b09443036490c8f34a8b1b760fd345e5c0dae0aac718faea79	editor,examples,fuzz
+sys-locale	0.3.2	crates.io	MIT OR Apache-2.0	8eab9a99a024a169fe8a903cf9d4a3b3601109bcc13bd9e3c6fff259138626c4	editor
+tempfile	3.27.0	crates.io	MIT OR Apache-2.0	32497e9a4c7b38532efcdebeef879707aa9f794296a4f0244f6f69e9bc8574bd	editor
+terminal	0.1.0	crates/terminal	MIT	-	editor
+thiserror	1.0.69	crates.io	MIT OR Apache-2.0	b6aaf5339b578ea85b50e080feb250a3e8ae8cfcdff9a461c9ec2904bc923f52	editor
+thiserror	2.0.21	crates.io	MIT OR Apache-2.0	09e52cb86a36cede5cb101bf8908837b3e4c6e5e59fe7fd85c23fb56200d189e	editor,examples,fuzz
+thiserror-impl	1.0.69	crates.io	MIT OR Apache-2.0	4fee6c4efc90059e10f81e6d42c60a18f76588c3d74cb83a0b242a2b6c7504c1	editor
+thiserror-impl	2.0.21	crates.io	MIT OR Apache-2.0	fe5197923287db20a58125f0bc85c062f7f2c892de97b18c356f9efb14b28524	editor,examples,fuzz
+tiny-xlib	0.2.5	crates.io	MIT OR Apache-2.0 OR Zlib	a90a0ca3ee6a69f2ad28fd11621a4c3f03b371f366be500b64df260c4ffbafb4	editor
+tokio	1.54.1	crates.io	MIT	b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3	editor
+toml	1.2.2+spec-1.1.0	crates.io	MIT OR Apache-2.0	5426cb1b964690d913f6c5c1a1ae0b42f428ec506bb4d452876d7a209c9bca3b	editor
+toml	1.2.3+spec-1.1.0	crates.io	MIT OR Apache-2.0	26b1f26e9485c1fa43ee89fe76e9f3fb9e2e52bb227f8594b4d687496b83d073	examples,fuzz
+toml_datetime	1.1.3+spec-1.1.0	crates.io	MIT OR Apache-2.0	173f25c883cd2176a2d8212155638c0a60d484a9d84546d270866f40f56b6e49	editor,examples,fuzz
+toml_edit	0.25.20+spec-1.1.0	crates.io	MIT OR Apache-2.0	e76360e201d6dbd6583e17795ba71a88f47365a9139c8450a7979c32303b8e73	editor
+toml_parser	1.1.6+spec-1.1.0	crates.io	MIT OR Apache-2.0	e6769c452d71ba30696c6b37770c439a9cc9110f47f7d5cdbeda79840ef5ea31	editor
+toml_parser	1.1.7+spec-1.1.0	crates.io	MIT OR Apache-2.0	0bb28d6e049a9766c3bd91a8326e6179f5b132dec87906bb97018ef7a2f3431a	examples,fuzz
+toml_writer	1.2.0+spec-1.1.0	crates.io	MIT OR Apache-2.0	009dbb7700f11c55ef83aebbe4c0e9cf1f1ac0844bd8d6f00dc38f302026e13a	editor,examples,fuzz
+tracing	0.1.44	crates.io	MIT	63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100	editor
+tracing-core	0.1.36	crates.io	MIT	db97caf9d906fbde555dd62fa95ddba9eecfd14cb388e4f491a66d74cd5fb79a	editor
+tree_magic_mini	3.2.2	crates.io	MIT	b8765b90061cba6c22b5831f675da109ae5561588290f9fa2317adab2714d5a6	editor
+unicase	2.10.0	crates.io	MIT OR Apache-2.0	357cc3acc6a036009fd6c973ed009037c732d60d0b4f6c673e9041497482a28f	editor,examples,fuzz
+unicode-bidi	0.3.18	crates.io	MIT OR Apache-2.0	5c1cb5db39152898a79168971543b1cb5020dff7fe43c8dc468b0885f5e29df5	editor
+unicode-general-category	1.1.0	crates.io	Apache-2.0	0b993bddc193ae5bd0d623b49ec06ac3e9312875fdae725a975c51db1cc1677f	editor
+unicode-ident	1.0.27	crates.io	(MIT OR Apache-2.0) AND Unicode-3.0	a2c754d6c33795a1c324727428e5a7dedb5b06195f9890bdbcba760d3e246563	editor,examples,fuzz
+unicode-properties	0.1.5	crates.io	(MIT OR Apache-2.0) AND Unicode-3.0	993ad287eb20e8ba755312801cfe1413e0f25d604075863acaddca10b04c1833	editor
+unicode-segmentation	1.13.3	crates.io	MIT OR Apache-2.0	c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8	editor
+unicode-width	0.2.3	crates.io	MIT OR Apache-2.0	ca718471876992059f251e33aafc334346ada08042b7661dd1fe313a9bced557	editor
+untrusted	0.9.0	crates.io	ISC	8ecb6da28b8a351d773b68d5825ac39017e680750f980f3a1a85cd8dd28a47c1	editor
+ureq	3.6.0	crates.io	MIT OR Apache-2.0	d14ef2a0a9a4a8ae4425f87bf7e33a29dcbb7ccfa382d5becaae62dca7e588a4	editor
+ureq-proto	0.7.2	crates.io	MIT OR Apache-2.0	cab9375d563e483ef4fa1268fbd7c0fefc0e39598920872e1e7eff4f05210b57	editor
+utf8-zero	0.8.1	crates.io	MIT OR Apache-2.0	b8c0a043c9540bae7c578c88f91dda8bd82e59ae27c21baca69c8b191aaf5a6e	editor
+uuid	1.29.3	crates.io	Apache-2.0 OR MIT	3c14b15dffa2f4bd712103e857140aa04a4f2ff6e955c77d7eb8e53ee02a3b64	editor
+version_check	0.9.5	crates.io	MIT/Apache-2.0	0b928f33d975fc6ad9f86c8f283853ad26bdd5b10b7f1542aa2fa15e2289105a	editor
+walkdir	2.5.1	crates.io	Unlicense/MIT	b42e295b7452c4604982280d8586001fcad9b8b201cac67bca9771e7a7475403	editor
+wasi	0.11.1+wasi-snapshot-preview1	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	ccf3ec651a847eb01de73ccad15eb7d99f80485de043efb2f370cd654f4ea44b	editor
+wasm-bindgen	0.2.130	crates.io	MIT OR Apache-2.0	a0181c14ddd6c7b8b0b0132a5f1ea2f32be0d893cd3ea97b6e3b28886b8a3d1c	editor
+wasm-bindgen-futures	0.4.80	crates.io	MIT OR Apache-2.0	5e14e0327cb5368ad60ccb22d04a9827a693c95a926d8d125e9fa39e0baec501	editor
+wasm-bindgen-macro	0.2.130	crates.io	MIT OR Apache-2.0	6e931a02a39abdbf66966fc35902b5ed58344750a70885bed4ebb3d8eaf28ed9	editor
+wasm-bindgen-macro-support	0.2.130	crates.io	MIT OR Apache-2.0	2ca4b54280e455bd831e33a6b8e734baf432fe63fbc35c42ac14ce67a043a53a	editor
+wasm-bindgen-shared	0.2.130	crates.io	MIT OR Apache-2.0	3b1f9c3798725016c6ee5f2f57869ec0831e8bbc0ab0310a86e787e97f41389e	editor
+wasm-encoder	0.263.0	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	0b883a26aea02eaabe2d2c3fba7eb039ef5cdcb5d5201ae5551e73d5e251a81f	editor
+wasmi	2.0.3	crates.io	MIT/Apache-2.0	36dcb6cbd722c1575daf8c3063dd7ba1883fcd35b51fcbd377ae4f3371ac4dba	editor,fuzz
+wasmi_collections	2.0.3	crates.io	MIT/Apache-2.0	b62dc4c1a17f3294aa2b23ac39979e3b38f3ee6afe5673eea76b76902d11103b	editor,fuzz
+wasmi_core	2.0.3	crates.io	MIT/Apache-2.0	c19f6f7fcf32b9e12cebc8fec606fefac71af3d386bae1472e35d620b5471754	editor,fuzz
+wasmi_ir	2.0.3	crates.io	MIT/Apache-2.0	14f9c115dfd2397700880a64d14161db3a4da0a11059fac39c6a7935eb8f6b36	editor,fuzz
+wasmparser	0.228.0	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	4abf1132c1fdf747d56bbc1bb52152400c70f336870f968b85e89ea422198ae3	editor,fuzz
+wasmparser	0.263.0	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	4f5fa0a054ae153606df820eb0a84213e28cda41bbe04ba2628e71b6ba100fcb	editor
+wast	263.0.0	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	69d90bcf581b501aa1c358bc5dc0faa979cd375796908860ebcb6d1d70b907c7	editor
+wat	1.263.0	crates.io	Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT	bbc9c5aca783b3f1838be89f3f9937c528b90ec5faa6fb62d809726c16a7d8f7	editor
+wayland-backend	0.3.17	crates.io	MIT	38a91b4eaddff87b1cd1074985e3713da4af2c49742d1b356b2c01670a67a078	editor
+wayland-client	0.31.15	crates.io	MIT	e3c36a0f861ad76d0901f2800b46321410d9f73f2ea88aac0650d86c32688073	editor
+wayland-csd-frame	0.3.0	crates.io	MIT	625c5029dbd43d25e6aa9615e88b829a5cad13b2819c4ae129fdbb7c31ab4c7e	editor
+wayland-cursor	0.31.14	crates.io	MIT	4a52d18780be9b1314328a3de5f930b73d2200112e3849ca6cb11822793fb34d	editor
+wayland-protocols	0.32.13	crates.io	MIT	23d0c813de3daa2ed6520af85a3bd49b0e722a3078506899aa9686fea58dc4b6	editor
+wayland-protocols-plasma	0.3.12	crates.io	MIT	2b6d8cf1eb2c1c31ed1f5643c88a6e53538129d4af80030c8cabd1f9fa884d91	editor
+wayland-protocols-wlr	0.3.12	crates.io	MIT	eb04e52f7836d7c7976c78ca0250d61e33873c34156a2a1fc9474828ec268234	editor
+wayland-scanner	0.31.11	crates.io	MIT	338e30461b3a2b67d70eb30a6d89f8e0c93a833e07d2ae89085cd070c4a00ac0	editor
+wayland-sys	0.31.11	crates.io	MIT	d8eab23fefc9e41f8e841df4a9c707e8a8c4ed26e944ef69297184de2785e3be	editor
+web-sys	0.3.107	crates.io	MIT OR Apache-2.0	d7d179596ff5ec0f6de4db64d54011bde6289cc49603d3a6e4ce3f329207ab88	editor
+web-time	1.1.0	crates.io	MIT OR Apache-2.0	5a6580f308b1fad9207618087a65c04e7a10bc77e02c8e84e9b00dd4b12fa0bb	editor
+webpki-roots	1.0.12	crates.io	CDLA-Permissive-2.0	7265c9301c16a8711c992c2d8da90ee77ef54b1ed51482d6dfeb00dc756b1297	editor
+winapi-util	0.1.11	crates.io	Unlicense OR MIT	c2a7b1c03c876122aa43f3020e6c3c3ee5c05081c9a00739faf7503aeba10d22	editor
+windows-link	0.2.1	crates.io	MIT OR Apache-2.0	f0805222e57f7521d6a62e36fa9163bc891acd422f971defe97d64e70d0a4fe5	editor,fuzz
+windows-sys	0.52.0	crates.io	MIT OR Apache-2.0	282be5f36a8ce781fad8c8ae18fa3f9beff57ec1b52cb3de0789201425d9a33d	editor
+windows-sys	0.59.0	crates.io	MIT OR Apache-2.0	1e38bc4d79ed67fd075bcc251a1c39b32a1776bbe92e5bef1f0bf1f8c531853b	editor
+windows-sys	0.61.2	crates.io	MIT OR Apache-2.0	ae137229bcbd6cdf0f7b80a31df61766145077ddf49416a728b02cb3921ff3fc	editor,fuzz
+windows-targets	0.52.6	crates.io	MIT OR Apache-2.0	9b724f72796e036ab90c1021d4780d4d3d648aca59e491e6b98e725b84e99973	editor
+windows_aarch64_gnullvm	0.52.6	crates.io	MIT OR Apache-2.0	32a4622180e7a0ec044bb555404c800bc9fd9ec262ec147edd5989ccd0c02cd3	editor
+windows_aarch64_msvc	0.52.6	crates.io	MIT OR Apache-2.0	09ec2a7bb152e2252b53fa7803150007879548bc709c039df7627cabbd05d469	editor
+windows_i686_gnu	0.52.6	crates.io	MIT OR Apache-2.0	8e9b5ad5ab802e97eb8e295ac6720e509ee4c243f69d781394014ebfe8bbfa0b	editor
+windows_i686_gnullvm	0.52.6	crates.io	MIT OR Apache-2.0	0eee52d38c090b3caa76c563b86c3a4bd71ef1a819287c19d586d7334ae8ed66	editor
+windows_i686_msvc	0.52.6	crates.io	MIT OR Apache-2.0	240948bc05c5e7c6dabba28bf89d89ffce3e303022809e73deaefe4f6ec56c66	editor
+windows_x86_64_gnu	0.52.6	crates.io	MIT OR Apache-2.0	147a5c80aabfbf0c7d901cb5895d1de30ef2907eb21fbbab29ca94c5b08b1a78	editor
+windows_x86_64_gnullvm	0.52.6	crates.io	MIT OR Apache-2.0	24d5b23dc417412679681396f2b49f3de8c1473deb516bd34410872eff51ed0d	editor
+windows_x86_64_msvc	0.52.6	crates.io	MIT OR Apache-2.0	589f6da84c646204747d1270a2a5661ea66ed1cced2631d546fdfb155959f9ec	editor
+winit	0.30.13	crates.io	Apache-2.0	a6755fa58a9f8350bd1e472d4c3fcc25f824ec358933bba33306d0b63df5978d	editor
+winnow	1.0.5	crates.io	MIT	8c3b93199df0ab874cdf0c6a94f0a0dc3423fe41f1cafb62b8bd7b1deb277aef	editor,examples,fuzz
+wl-clipboard-rs	0.9.5	crates.io	MIT OR Apache-2.0	959c7ac3b8afde864f7a7448ac16f29b2b83350b7eccbf77fb781c3999aa6848	editor
+workspace	0.1.0	crates/workspace	MIT	-	editor
+x11-dl	2.21.0	crates.io	MIT	38735924fedd5314a6e548792904ed8c6de6636285cb9fec04d5b1db85c1516f	editor
+x11rb	0.13.2	crates.io	MIT OR Apache-2.0	9993aa5be5a26815fe2c3eacfc1fde061fc1a1f094bf1ad2a18bf9c495dd7414	editor
+x11rb-protocol	0.13.2	crates.io	MIT OR Apache-2.0	ea6fc2961e4ef194dcbfe56bb845534d0dc8098940c7e5c012a258bfec6701bd	editor
+xcursor	0.3.11	crates.io	MIT	163b33ed8786455e2fa5d72f554057ce3f3182425434f756cd39c99839d88e23	editor
+xkbcommon-dl	0.4.2	crates.io	MIT	d039de8032a9a8856a6be89cea3e5d12fdd82306ab7c94d74e6deab2460651c5	editor
+xkeysym	0.2.1	crates.io	MIT OR Apache-2.0 OR Zlib	b9cc00251562a284751c9973bace760d86c0276c471b4be569fe6b068ee97a56	editor
+zerocopy	0.8.64	crates.io	BSD-2-Clause OR Apache-2.0 OR MIT	ed43f3060383c64b000f3c630550aebdfa9d3b76d48de32390483dd2cc7e0865	editor
+zerocopy-derive	0.8.64	crates.io	BSD-2-Clause OR Apache-2.0 OR MIT	a5cbd820fe3e35fb38c83b6dc7e6b1618bc46e0cd10073ae94e8d52dc468d8b9	editor
+zeroize	1.9.2	crates.io	Apache-2.0 OR MIT	85ccff8a4805aba1eaa4cd4afcd49f7557dd2cf5fd79ffc37f8959466effc5aa	editor
+zlib-rs	0.6.9	crates.io	Zlib	aa76918995d776d9dd34d371030be228d021137449771493d56e29f77e4148ac	editor
+zmij	1.0.23	crates.io	MIT	29666d0abbfad1e3dc4dcf6144730dd3a3ab225bbbdac83319345b1b44ccfc1b	editor,examples,fuzz
+zune-core	0.5.3	crates.io	MIT OR Apache-2.0 OR Zlib	d56377fd46368984a170bc5aac5567e52ca5da874caa60bea39fcbca78fb658b	editor
+zune-jpeg	0.5.15	crates.io	MIT OR Apache-2.0 OR Zlib	27bc9d5b815bc103f142aa054f561d9187d191692ec7c2d1e2b4737f8dbd7296	editor
+Inter-Regular	-	crates/app-ui/assets/fonts/Inter-Regular.ttf	OFL-1.1	64f8be6e55c37e32ef03da99714bf3aa58b8f2099bfe4f759a7578e3b8291123	assets
+JetBrainsMono-Regular	-	crates/app-ui/assets/fonts/JetBrainsMono-Regular.ttf	OFL-1.1	bb03b32b13f66bb799975d478d3725fbed9101728d46ffda995e87d7847fda2d	assets
+ui	-	examples/extensions/locale-ar/ui.ttf	OFL-1.1	857b4ceb1146b6074c7594519bdf91707c0e882d1bc5d2f0263378aed4467c06	assets
+ui	-	examples/extensions/locale-ja/ui.otf	OFL-1.1	faf12e65dfcd023160b673d2f1de3184b76fe344d504ccb30216a7e74b6a7454	assets
+ui	-	examples/extensions/locale-zh-hans/ui.otf	OFL-1.1	8fbc47fc642bb53c730e134ac10e2e4b329e08e1d709401d5fbad32ac80f3245	assets
+drin-examples.base64	1.1.0	examples/extensions/base64/extension.json	MIT	3f576ac003a519d28cc66c04145004a1ad4352852eff580565894c24708e913e	manifests
+drin.git	1.0.0	examples/extensions/git/extension.json	MIT	a52368cfbc0ef9946897beca1f37073f6cca4f78e2741fdde36cc0887e6097ba	manifests
+drin-examples.ini-pilot	1.1.0	examples/extensions/ini-pilot/extension.json	MIT	b09d58c1ad713b8e59567ae753e6c34424b96d3bf4802f61635d73e13a028ca4	manifests
+drin.locale-ar	1.0.0	examples/extensions/locale-ar/extension.json	MIT	efbee5a6a8805af896510920039c4b317e629865d7cf1a138b727a73b507b79c	manifests
+drin.locale-ja	1.0.0	examples/extensions/locale-ja/extension.json	MIT	796376ff1a7f9c0e9a0cd686e013ec84720d3b380c2010653447ae2136f91fd5	manifests
+drin.locale-zh-hans	1.0.0	examples/extensions/locale-zh-hans/extension.json	MIT	4e802969f70f919790358bd8352f426f89467bc84add5179ea7ff4ba362e8082	manifests
+drin.office	1.1.0	examples/extensions/office/extension.json	MIT	5094cf5cbbf547a3da61f7cdb22858020f01b2d0e431694f4eaca6444db7fb02	manifests
+drin-examples.paper-theme	1.1.0	examples/extensions/paper-theme/extension.json	MIT	3cd46a30bdee84d1c8b30002fba9f31b71eb90eda5dbb3959ca0f77e342a3411	manifests
+drin.pdf	1.1.0	examples/extensions/pdf/extension.json	MIT	b23515e7abbb3a3ac146799f099ae137c9e4467979471b6c4995c27bbfbdd906	manifests
+drin-examples.sql-language	1.1.0	examples/extensions/sql-language/extension.json	MIT	339e0a0c1d02f4fa6c5e1310799c900e11b1249957d4833ff8c56e4f64d813a4	manifests
+drin-examples.tasks	1.1.0	examples/extensions/tasks/extension.json	MIT	122a0209f1fa5be6bedfc4c39ae1194d3d4c2d92798f6e1922341935a6ac2da8	manifests
+drin-examples.text-tools	1.1.0	examples/extensions/text-tools/extension.json	MIT	5b75bc45c4c305245de5953dae7b6ff67c928e612ca636f7ff53614ed8c4364b	manifests
+drin-examples.wordtools	1.1.0	examples/extensions/wordtools/extension.json	MIT	4a9895930bc8432c9259b801e61001cb94480a98e64d71da57c5b5d0da4ab4e1	manifests

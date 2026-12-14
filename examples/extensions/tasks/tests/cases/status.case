@@ -1,0 +1,7 @@
+kind: status todo-status
+--- input
+# Sprint
+[x] done
+[ ] open
+--- expected
+1/2 tasks (50%)

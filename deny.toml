@@ -1,0 +1,56 @@
+# cargo-deny policy. CI runs `cargo deny check`; the offline-checkable parts (banned network crates, crates.io only,
+# dependency budget) are also enforced by `crates/policy` tests.
+
+[graph]
+targets = ["x86_64-unknown-linux-gnu", "x86_64-pc-windows-msvc", "aarch64-apple-darwin", "aarch64-linux-android", "x86_64-linux-android", "wasm32-unknown-unknown"]
+
+[advisories]
+version = 2
+yanked = "deny"
+
+[licenses]
+version = 2
+confidence-threshold = 0.8
+allow = [
+    "MIT",
+    "Apache-2.0",
+    "Apache-2.0 WITH LLVM-exception",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "ISC",
+    "Zlib",
+    "0BSD",
+    "Unlicense",
+    "BSL-1.0",
+    "Unicode-3.0",
+]
+
+# Keep data and tool licenses specific to the reviewed packages.
+exceptions = [
+    { crate = "webpki-roots", allow = ["CDLA-Permissive-2.0"] },
+    { crate = "libfuzzer-sys", allow = ["NCSA"] },
+]
+
+[bans]
+multiple-versions = "warn"
+wildcards = "allow"
+deny = [
+    # Network stack / telemetry (zero trust: only isolated `crates/agent` may use `ureq` + `rustls`, enforced by `crates/policy`).
+    { crate = "reqwest" },
+    { crate = "hyper" },
+    { crate = "openssl" },
+    { crate = "native-tls" },
+    { crate = "h2" },
+    { crate = "tungstenite" },
+    { crate = "sentry" },
+    { crate = "opentelemetry" },
+    # Would launch a browser/opener process.
+    { crate = "webbrowser" },
+    { crate = "open" },
+]
+
+[sources]
+unknown-registry = "deny"
+unknown-git = "deny"
+allow-registry = ["https://github.com/rust-lang/crates.io-index"]
+allow-git = []

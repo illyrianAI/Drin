@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "drin-examples.base64",
+  "version": "1.1.0",
+  "name": "Base64",
+  "description": "Encode and decode Base64 (standard, URL-safe, and JWT inspection) with editor context menu actions and binary hex summaries.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace"],
+  "contributes": {
+    "commands": [
+      { "id": "encode", "title": "Base64: Encode", "menu": "edit", "key": "Ctrl+Alt+B", "context_menu": ["editor"] },
+      { "id": "decode", "title": "Base64: Decode", "menu": "edit", "key": "Ctrl+Alt+Shift+B", "context_menu": ["editor"] },
+      { "id": "encode-url", "title": "Base64: Encode (URL-safe)", "menu": "edit" },
+      { "id": "decode-url", "title": "Base64: Decode (URL-safe)", "menu": "edit" },
+      { "id": "decode-jwt", "title": "Base64: Decode JWT", "menu": "edit", "context_menu": ["editor"] }
+    ],
+    "settings": [
+      { "id": "wrap", "title": "Wrap encoded lines at column (0 = never)", "type": "int", "default": 0, "min": 0, "max": 1000 },
+      { "id": "url_pad", "title": "Pad URL-safe Base64 with '='", "type": "bool", "default": false }
+    ]
+  },
+  "limits": { "memory_mib": 16 }
+}

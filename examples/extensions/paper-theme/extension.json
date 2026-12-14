@@ -1,0 +1,40 @@
+{
+  "schema": 1,
+  "id": "drin-examples.paper-theme",
+  "version": "1.1.0",
+  "name": "Paper Theme",
+  "description": "Warm light (Paper) and warm dark (Ink) themes with matching WCAG-checked syntax colours. Data only: no code.",
+  "api": 1,
+  "contributes": {
+    "themes": [
+      {
+        "id": "paper",
+        "name": "Paper",
+        "dark": false,
+        "colors": {
+          "bg": "#f4ecd8", "surface": "#fbf6ea", "row": "#ebe2cc", "line": "#cfc3a6",
+          "fg": "#2b2622", "dim": "#5f5548", "faint": "#665c4e", "accent": "#c2541b", "accent_text": "#9a3f10"
+        },
+        "syntax": {
+          "comment": "#655b4c", "string": "#2f6b3a", "number": "#944708", "keyword": "#8a2f62",
+          "key": "#9a3f10", "heading": "#1f5f8b", "tag": "#1d6169", "attr": "#68488a",
+          "punct": "#665c4e", "emphasis": "#7a3b2e", "code": "#2b5e4e"
+        }
+      },
+      {
+        "id": "ink",
+        "name": "Ink",
+        "dark": true,
+        "colors": {
+          "bg": "#1b1815", "surface": "#231f1b", "row": "#2c2722", "line": "#443d35",
+          "fg": "#efe7d6", "dim": "#bfb4a0", "faint": "#9c907c", "accent": "#e07a3c", "accent_text": "#f09a60"
+        },
+        "syntax": {
+          "comment": "#9c907c", "string": "#8ec07c", "number": "#e69f5c", "keyword": "#d88cb8",
+          "key": "#f09a60", "heading": "#83b8d9", "tag": "#7ec4b8", "attr": "#b99ee0",
+          "punct": "#a89d8a", "emphasis": "#e5a392", "code": "#89c4a8"
+        }
+      }
+    ]
+  }
+}

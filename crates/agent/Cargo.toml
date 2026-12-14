@@ -1,0 +1,22 @@
+[package]
+name = "agent"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+app-io = { version = "0.1.0", path = "../app-io" }
+doc-codecs = { version = "0.1.0", path = "../doc-codecs" }
+editor-core = { version = "0.1.0", path = "../editor-core" }
+git-companion = { version = "0.1.0", path = "../git-companion" }
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+thiserror = "2.0.21"
+ureq = { version = "3", default-features = false, features = ["rustls", "gzip"] }
+workspace = { version = "0.1.0", path = "../workspace" }
+
+[dev-dependencies]
+tempfile = "3.27.0"

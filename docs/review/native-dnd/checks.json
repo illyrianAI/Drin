@@ -1,0 +1,107 @@
+[
+  {
+    "check": "fmt",
+    "exit_code": 0,
+    "seconds": 1.18
+  },
+  {
+    "check": "clippy",
+    "exit_code": 0,
+    "seconds": 3.31
+  },
+  {
+    "check": "release-ignored",
+    "exit_code": 0,
+    "seconds": 162.36
+  },
+  {
+    "check": "release-build",
+    "exit_code": 0,
+    "seconds": 140.59
+  },
+  {
+    "check": "install",
+    "exit_code": 0,
+    "seconds": 0.01
+  },
+  {
+    "check": "opsbench",
+    "exit_code": 0,
+    "seconds": 4.47
+  },
+  {
+    "check": "rssbench",
+    "exit_code": 0,
+    "seconds": 1.1
+  },
+  {
+    "check": "sdk-tests",
+    "exit_code": 0,
+    "seconds": 0.05
+  },
+  {
+    "check": "sdk-wasm",
+    "exit_code": 0,
+    "seconds": 0.03
+  },
+  {
+    "check": "reinstall",
+    "exit_code": 0,
+    "seconds": 0.01
+  },
+  {
+    "check": "native-x11",
+    "exit_code": 0,
+    "seconds": 9.12
+  },
+  {
+    "check": "native-wayland",
+    "exit_code": 0,
+    "seconds": 14.17
+  },
+  {
+    "check": "native-gnome",
+    "exit_code": 0,
+    "seconds": 25.19
+  },
+  {
+    "check": "windows",
+    "exit_code": 0,
+    "seconds": 2.34
+  },
+  {
+    "check": "macos",
+    "exit_code": 0,
+    "seconds": 2.39
+  },
+  {
+    "check": "without-plugins",
+    "exit_code": 0,
+    "seconds": 1.79
+  },
+  {
+    "check": "footprint",
+    "exit_code": 0,
+    "seconds": 16.07
+  },
+  {
+    "check": "workspace-rerun",
+    "exit_code": 0
+  },
+  {
+    "check": "release-build-final",
+    "exit_code": 0
+  },
+  {
+    "check": "clippy-final",
+    "exit_code": 0
+  },
+  {
+    "check": "native-final",
+    "exit_code": 0
+  },
+  {
+    "check": "fmt-final",
+    "exit_code": 0
+  }
+]

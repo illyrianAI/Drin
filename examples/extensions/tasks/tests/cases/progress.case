@@ -1,0 +1,6 @@
+kind: command progress
+--- input
+[x] a
+[ ] b
+--- expected
+message: 1 of 2 tasks done (50%, best so far 50%)

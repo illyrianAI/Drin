@@ -1,0 +1,18 @@
+[package]
+name = "softrender"
+version.workspace = true
+edition.workspace = true
+license = "MIT OR Apache-2.0"
+description = "CPU rasteriser for egui, vendored and ported from egui_software_backend 0.0.3 (MIT/Apache-2.0)"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[dependencies]
+egui = "0.37"
+strength_reduce = "0.2.4"
+
+# Vendored third-party code: keep its upstream style; our own crates stay under the strict workspace lints.
+[lints.clippy]
+all = { level = "allow", priority = -1 }
+pedantic = "allow"

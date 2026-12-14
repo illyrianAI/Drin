@@ -1,0 +1,475 @@
+info: cargo-llvm-cov currently setting cfg(coverage) and cfg(coverage_nightly); you can opt-out it by passing --no-cfg-coverage and --no-cfg-coverage-nightly
+   Compiling editor-core v0.1.0 (/home/et/Desktop/drin/crates/editor-core)
+   Compiling app-io v0.1.0 (/home/et/Desktop/drin/crates/app-io)
+   Compiling formats v0.1.0 (/home/et/Desktop/drin/crates/formats)
+   Compiling workspace v0.1.0 (/home/et/Desktop/drin/crates/workspace)
+    Finished `test` profile [unoptimized] target(s) in 18.73s
+     Running unittests src/lib.rs (target/review-tools/coverage/llvm-cov-target/debug/build/app-io/ce25cfff01cb11e3/out/app_io-ce25cfff01cb11e3)
+
+running 54 tests
+test files::tests::a_failing_writer_leaves_the_original_and_no_temp_file ... ok
+test files::tests::byte_pages_are_bounded_aligned_and_checked_against_the_opened_file ... ok
+test files::tests::checked_save_does_not_overwrite_a_new_external_edit ... ok
+test files::tests::create_temp_dir_makes_unique_accessible_subdirectories ... ok
+test files::tests::devices_and_fifos_are_refused_without_hanging ... ok
+test files::tests::directories_are_not_regular_files ... ok
+test files::tests::empty_files_read_as_empty ... ok
+test files::tests::files_over_the_limit_are_refused_and_at_the_limit_are_read ... ok
+test files::tests::injected_failures_are_local_to_the_test_thread ... ok
+test files::tests::injected_flush_sync_and_rename_failures_preserve_the_original_and_clean_temp_files ... ok
+test files::tests::new_files_follow_umask_like_normal_files ... ok
+test files::tests::read_limited_with_the_largest_limit_does_not_overflow ... ok
+test files::tests::read_missing_is_error ... ok
+test files::tests::reads_the_end_of_a_five_gib_sparse_file_without_loading_the_rest ... ok
+test files::tests::tail_only_reads_the_current_end_when_a_file_changes ... ok
+test files::tests::unix::an_unwritable_directory_fails_without_touching_the_original ... ok
+test files::tests::unix::ensure_private_dir_tightens_an_existing_directory ... ok
+test files::tests::unix::private_writes_are_owner_only ... ok
+test files::tests::unix::saving_a_symlinked_document_writes_through_the_link ... ok
+test files::tests::unix::the_temp_file_is_never_more_readable_than_the_file_it_replaces ... ok
+test files::tests::write_then_read_roundtrip_and_overwrite ... ok
+test paths::tests::mac_uses_application_support ... ok
+test paths::tests::relative_and_empty_values_are_ignored ... ok
+test paths::tests::the_real_environment_yields_a_drin_directory_when_home_is_set ... ok
+test paths::tests::unix_prefers_xdg_then_home_dot_config ... ok
+test paths::tests::windows_uses_appdata_only ... ok
+test recovery::tests::corrupt_truncated_and_foreign_files_are_preserved_not_trusted ... ok
+test recovery::tests::ids_cannot_escape_the_directory_and_big_entries_are_refused ... ok
+test recovery::tests::listing_a_missing_directory_is_empty ... ok
+test recovery::tests::live_runs_are_isolated_and_abandoned_runs_can_be_recovered ... ok
+test recovery::tests::newlines_in_the_original_path_cannot_forge_the_format ... ok
+test recovery::tests::roundtrip_with_and_without_original_path ... ok
+test recovery::tests::save_replaces_and_discard_and_retain_remove ... ok
+test recovery::tests::startup_reclaims_only_empty_completed_run_directories ... ok
+test recovery::tests::streaming_and_legacy_records_are_read_and_failed_writes_preserve_previous_text ... ok
+test recovery::tests::the_journal_directory_and_entries_are_owner_only ... ok
+test session::tests::a_window_state_is_made_safe ... ok
+test session::tests::corrupt_file_gives_default ... ok
+test session::tests::hostile_counts_are_capped_and_bad_windows_dropped_without_losing_the_rest ... ok
+test session::tests::non_object_and_missing_windows_give_an_empty_session ... ok
+test session::tests::session_round_trips_through_a_store_and_prunes_missing_files ... ok
+test session::tests::store_roundtrip_and_prune ... ok
+test settings::tests::a_missing_file_gives_defaults_and_each_field_has_a_distinct_default ... ok
+test settings::tests::a_wrong_typed_field_loses_only_itself ... ok
+test settings::tests::every_field_round_trips_through_a_store ... ok
+test settings::tests::hostile_builtin_and_suggestion_lists_are_sanitized_deduped_and_capped ... ok
+test settings::tests::hostile_values_are_sanitised ... ok
+test settings::tests::non_object_documents_give_defaults ... ok
+test settings::tests::oversized_deeply_nested_and_garbage_files_give_defaults_without_crashing ... ok
+test settings::tests::partial_json_fills_defaults ... ok
+test settings::tests::recent_is_deduped_and_capped ... ok
+test settings::tests::relative_empty_and_duplicate_recent_files_are_dropped ... ok
+test stamp::tests::detects_modify_and_delete ... ok
+test store::tests::saving_private_json_tightens_the_containing_directory ... ok
+
+test result: ok. 54 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.07s
+
+     Running tests/no_replace.rs (target/review-tools/coverage/llvm-cov-target/debug/build/app-io/26cce74a774cc816/out/no_replace-26cce74a774cc816)
+
+running 3 tests
+test no_replace_preserves_existing_destination_and_cleans_temp_file ... ok
+test no_replace_refuses_dangling_symlink_without_creating_target ... ok
+test private_no_replace_claims_owner_only_file_and_preserves_it ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/9bcfe5b6d623b6f7/out/editor_core-9bcfe5b6d623b6f7)
+
+running 120 tests
+test buffer::tests::common_prefix_len_handles_unaligned_chunks_and_utf8 ... ok
+test buffer::tests::diff_across_many_chunks ... ok
+test buffer::tests::diff_matches_string_diff ... ok
+test buffer::tests::edits_and_lines ... ok
+test buffer::tests::helpers_on_a_huge_line_do_not_copy_it ... ok
+test buffer::tests::line_aligned_prefix_stops_at_a_line_boundary ... ok
+test buffer::tests::line_col_matches_position_module ... ok
+test buffer::tests::line_len_and_line_prefix_agree_with_line_text ... ok
+test buffer::tests::normalizing_build_equals_replace_then_build ... ok
+test buffer::tests::offset_of_clamps_to_the_end_of_the_line_without_scanning_it ... ok
+test buffer::tests::ranges_are_ordered_clamped_and_aligned_so_the_rope_can_never_panic ... ok
+test buffer::tests::replace_normalizing_streams_crlf_without_intermediate_string_copy ... ok
+test buffer::tests::sequential_line_chunks_preserve_unicode_empty_and_long_lines ... ok
+test buffer::tests::sink_builds_a_buffer_from_pieces_and_write_into_reuses_capacity ... ok
+test buffer::tests::snapshots_are_independent ... ok
+test buffer::tests::word_count_and_indent_columns_stream_with_zero_heap_allocation ... ok
+test decoded::tests::crlf_and_utf16_are_normalised ... ok
+test decoded::tests::plain_utf8_lf_is_zero_copy ... ok
+test diff::tests::a_missing_final_newline_is_a_changed_line ... ok
+test diff::tests::a_one_line_change_in_a_big_file_is_fast_and_small ... ok
+test diff::tests::identical_and_empty_documents_have_no_hunks ... ok
+test diff::tests::many_changes_within_the_cap_still_work ... ok
+test diff::tests::random_small_inputs_always_reconstruct_the_new_text ... ok
+test diff::tests::simple_edits_are_minimal ... ok
+test diff::tests::the_report_is_capped ... ok
+test diff::tests::totally_different_documents_stop_with_an_error_instead_of_hanging ... ok
+test diff::tests::unified_output_has_headers_context_and_merges_close_hunks ... ok
+test diff::tests::very_long_lines_are_hashed_not_copied_into_the_report ... ok
+test document::metadata_tests::changing_encoding_or_line_endings_marks_the_document_modified_and_saving_clears_it ... ok
+test document::tests::a_reversed_or_out_of_range_edit_never_panics_and_undoes_cleanly ... ok
+test document::tests::crlf_file_roundtrips_byte_for_byte ... ok
+test document::tests::dirty_flag_agrees_with_text_comparison_over_random_edit_sequences ... ok
+test document::tests::dirty_tracking_and_undo ... ok
+test document::tests::invalid_bytes_mark_the_document_lossy_and_reload_updates_the_flag ... ok
+test document::tests::large_document_stays_fast ... ok
+test document::tests::many_separate_edits_cost_a_constant_each_not_the_length_of_the_history ... ok
+test document::tests::replace_all_text_is_a_small_splice_for_small_changes_and_a_snapshot_for_large_ones ... ok
+test document::tests::set_text_edits_in_place ... ok
+test document::tests::streaming_write_matches_naive_encoder_for_every_encoding_and_line_ending ... ok
+test edit::tests::diff_apply_roundtrip ... ok
+test edit::tests::identical_is_none ... ok
+test edit::tests::multibyte_boundaries ... ok
+test editing::tests::horizontal_and_line_motions ... ok
+test editing::tests::selection_replace_delete_newline ... ok
+test editing::tests::typing_coalesces_and_undoes ... ok
+test editing::tests::vertical_keeps_goal_column ... ok
+test editing::tests::word_motions ... ok
+test encoding::tests::decode_matches_decode_checked ... ok
+test encoding::tests::invalid_utf8_is_replaced_and_reported ... ok
+test encoding::tests::piecewise_writing_equals_one_shot ... ok
+test encoding::tests::roundtrip_all ... ok
+test encoding::tests::utf16_edge_cases_never_panic_and_are_reported ... ok
+test encoding::tests::utf16_matches_std_encoder ... ok
+test encoding::tests::utf8_decoding_borrows_instead_of_copying ... ok
+test encoding::tests::valid_input_of_every_encoding_is_not_lossy ... ok
+test history::tests::a_huge_snapshot_survives_later_small_edits_and_can_still_be_undone ... ok
+test history::tests::abandoning_snapshot_redo_releases_its_budget ... ok
+test history::tests::backspace_coalesces ... ok
+test history::tests::break_group_splits ... ok
+test history::tests::budget_evicts_oldest_entries_and_invalidates_an_evicted_save_point ... ok
+test history::tests::forget_drops_steps_and_keeps_the_dirty_state ... ok
+test history::tests::new_edit_clears_redo ... ok
+test history::tests::only_the_newest_of_two_huge_snapshots_is_kept ... ok
+test history::tests::pinned_bytes_counts_snapshots_and_splices_in_undo_and_redo ... ok
+test history::tests::save_point_tracks_dirtiness_through_undo_redo_and_branching ... ok
+test history::tests::snapshot_count_is_capped ... ok
+test history::tests::snapshot_undo_redo_restores_exact_text_and_caret ... ok
+test history::tests::typing_coalesces_into_one_step ... ok
+test history::tests::unshared_snapshots_are_charged_against_the_budget ... ok
+test line_ending::tests::detect_and_convert ... ok
+test line_ending::tests::normalize_only_allocates_when_needed ... ok
+test lines::tests::case_transforms_act_on_selection_or_current_line ... ok
+test lines::tests::comments_toggle_both_ways_and_ignore_blank_lines ... ok
+test lines::tests::delete_lines ... ok
+test lines::tests::duplicate_a_line_with_and_without_a_final_newline ... ok
+test lines::tests::hostile_offsets_never_panic ... ok
+test lines::tests::indent_and_unindent ... ok
+test lines::tests::join_lines_collapses_indentation ... ok
+test lines::tests::move_down_a_multi_line_block ... ok
+test lines::tests::move_up_and_down_keep_the_caret_on_the_moved_line ... ok
+test lines::tests::parallel_sort_lines_matches_standard_sort_on_25k_lines ... ok
+test lines::tests::selection_ending_at_a_line_start_excludes_that_line ... ok
+test lines::tests::whole_text_operations_keep_the_final_newline ... ok
+test position::char_tests::byte_char_conversion ... ok
+test position::tests::roundtrip ... ok
+test search::tests::bad_regex_errors_at_compile_time ... ok
+test search::tests::bounded_navigation_handles_unicode_and_multiline_anchors ... ok
+test search::tests::bounded_navigation_never_returns_crossing_matches_or_leaves_scope ... ok
+test search::tests::bounded_navigation_wraps_to_a_match_containing_the_caret ... ok
+test search::tests::count_caps_and_cancels ... ok
+test search::tests::empty_pattern_and_empty_matches_are_ignored ... ok
+test search::tests::escaping_matches_the_regex_crate_for_every_ascii_character_and_some_unicode ... ok
+test search::tests::find_in_range_respects_bounds_and_limit ... ok
+test search::tests::hostile_patterns_are_refused_or_stay_cheap ... ok
+test search::tests::multiline_anchors_and_unicode ... ok
+test search::tests::named_groups_and_literal_dollars ... ok
+test search::tests::parallel_replace_all_triggered_above_4mib_matches_naive_oracle ... ok
+test search::tests::plain_case_insensitive ... ok
+test search::tests::plain_replace_is_literal ... ok
+test search::tests::regex_groups ... ok
+test search::tests::replace_all_streaming_switch_and_scoped_replace_match_naive_oracle ... ok
+test search::tests::replace_budget_failure_leaves_document_and_history_untouched ... ok
+test search::tests::whole_word_and_case ... ok
+test search::tests::wraps_around ... ok
+test search_parallel::tests::forced_multi_slice_count_and_replace_match_naive_oracle_and_edge_cases ... ok
+test search_parallel::tests::string_partitions_handle_lines_spanning_multiple_targets ... ok
+test smart::tests::a_selection_is_surrounded_and_stays_selected ... ok
+test smart::tests::apostrophes_and_words_are_left_alone ... ok
+test smart::tests::backspace_inside_an_empty_pair_removes_both ... ok
+test smart::tests::enter_keeps_indent_adds_a_level_after_an_opener_and_splits_pairs ... ok
+test smart::tests::matching_brackets_nest_and_ignore_other_kinds ... ok
+test smart::tests::matching_is_bounded_on_a_huge_document ... ok
+test smart::tests::never_panics_at_any_offset_of_hostile_text ... ok
+test smart::tests::typing_an_opener_closes_it_and_a_closer_steps_over ... ok
+test snippet::tests::placeholders_stops_escapes_and_indent ... ok
+test streaming::tests::decoded_budget_is_checked_independently_of_encoded_size ... ok
+test streaming::tests::streaming_matches_the_existing_decoder_across_every_small_chunk_size ... ok
+test streaming::tests::truncated_encoded_text_retains_the_same_lossy_decoding ... ok
+test words::tests::plain_words_pass_and_identifiers_acronyms_and_noise_do_not ... ok
+test words::tests::ranges_are_exact_on_multibyte_text_and_occurrences_filter ... ok
+
+test result: ok. 120 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 19.34s
+
+     Running tests/memory_history.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/cfc15ddb4ac6e89b/out/memory_history-cfc15ddb4ac6e89b)
+
+running 4 tests
+test bulk_replace_keeps_one_new_copy_and_undo_redo_copy_nothing ... ok
+test deleting_or_replacing_a_huge_range_does_not_keep_a_copy_of_it_in_history ... ok
+test many_bulk_operations_do_not_grow_history_without_bound ... ok
+test typing_in_a_big_document_allocates_a_constant_amount ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.59s
+
+     Running tests/memory_io.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/48d5f61c8bca06de/out/memory_io-48d5f61c8bca06de)
+
+running 3 tests
+test open_crlf_file_builds_the_rope_without_an_intermediate_copy ... ok
+test open_holds_about_one_copy_of_the_file ... ok
+test save_streams_with_only_a_small_buffer ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.36s
+
+     Running tests/memory_search.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/4ae2b33c3ad698d7/out/memory_search-4ae2b33c3ad698d7)
+
+running 5 tests
+test bounded_navigation_does_not_collect_high_match_scopes ... ok
+test compiling_and_matching_repeatedly_does_not_leak ... ok
+test next_prev_count_and_range_searches_allocate_almost_nothing_on_a_large_buffer ... ok
+test replacing_a_rare_match_in_a_large_document_rebuilds_only_the_touched_chunks ... ok
+test replacing_in_every_line_stays_near_one_new_copy_of_the_text ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.96s
+
+     Running tests/perf_guards.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/b9978cc3e14226c2/out/perf_guards-b9978cc3e14226c2)
+
+running 1 test
+test large_document_operations_stay_fast ... ignored, timing guard: cargo test --release -- --ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/search_differential.rs (target/review-tools/coverage/llvm-cov-target/debug/build/editor-core/dc279d292a76bbac/out/search_differential-dc279d292a76bbac)
+
+running 8 tests
+test count_agrees_with_find_all ... ok
+test literal_mode_never_expands_dollar_templates ... ok
+test matches_that_straddle_rope_chunk_boundaries_are_found ... ok
+test next_and_previous_match_a_brute_force_model_including_wraparound ... ok
+test ranged_search_uses_the_same_match_sequence_as_whole_document_search ... ok
+test replace_all_in_matches_the_regex_crate_and_is_one_undo_step ... ok
+test replacement_at_expands_captures_only_for_the_exact_match ... ok
+test rope_str_and_regex_crate_agree_on_every_query ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 3.73s
+
+     Running unittests src/lib.rs (target/review-tools/coverage/llvm-cov-target/debug/build/formats/275ae57b05d21db9/out/formats-275ae57b05d21db9)
+
+running 122 tests
+test csv_format::read::tests::empty_fields_and_trailing_delimiters ... ok
+test csv_format::read::tests::every_line_ending_and_blank_lines_and_a_missing_final_newline ... ok
+test csv_format::read::tests::lenient_quotes_never_fail ... ok
+test csv_format::read::tests::plain_quoted_escaped_and_multiline_fields ... ok
+test csv_format::read::tests::record_accessors_are_safe_out_of_range ... ok
+test csv_format::tests::a_wide_table_preview_keeps_a_bounded_number_of_complete_rows ... ok
+test csv_format::tests::chunk_streaming_matches_string_streaming_across_boundaries ... ok
+test csv_format::tests::formatting_is_idempotent_and_streams_in_large_pieces ... ok
+test csv_format::tests::identity_and_limits ... ok
+test csv_format::tests::matches_the_csv_crate_on_realistic_files ... ok
+test csv_format::tests::matches_the_csv_crate_on_thousands_of_random_hostile_inputs ... ok
+test csv_format::tests::nothing_is_invalid_and_hostile_input_never_panics ... ok
+test csv_format::tests::preview_of_an_empty_document_is_an_empty_table_and_ragged_columns_are_counted ... ok
+test csv_format::tests::preview_stops_at_the_row_cap ... ok
+test csv_format::tests::quoting_is_normalised_and_unicode_survives ... ok
+test csv_format::tests::ragged_rows_are_kept_as_they_are ... ok
+test csv_format::tests::table_and_format ... ok
+test csv_format::tests::tsv_uses_the_same_bounded_table_engine_with_tab_delimiters ... ok
+test csv_format::write::tests::minimal_quoting ... ok
+test grammar::tests::empty_matches_and_crlf_never_stall_or_leak_into_spans ... ok
+test grammar::tests::highlights_comments_strings_words_and_numbers ... ok
+test grammar::tests::hostile_grammars_are_refused_with_reasons ... ok
+test grammar::tests::long_lines_and_span_counts_are_capped ... ok
+test grammar::tests::regions_span_lines_through_the_carried_state ... ok
+test grammar::tests::words_with_regex_characters_are_literal ... ok
+test html::lex::tests::multibyte_text_and_attributes_keep_valid_boundaries ... ok
+test html::lex::tests::script_style_textarea_and_title_content_is_raw_until_their_end_tag ... ok
+test html::lex::tests::self_closing_and_stray_angle_brackets_are_text ... ok
+test html::lex::tests::spans_outside_the_text_read_as_empty ... ok
+test html::lex::tests::tags_attributes_text_comments_and_doctype ... ok
+test html::lex::tests::unterminated_constructs_run_to_the_end_without_panicking ... ok
+test html::tests::comments_and_blank_text_are_handled ... ok
+test html::tests::deep_nesting_is_an_error_not_a_crash_even_on_a_tiny_stack ... ok
+test html::tests::entities_are_kept_in_the_formatted_text_and_decoded_in_the_preview ... ok
+test html::tests::entity_decoding_edge_cases ... ok
+test html::tests::formats_document_and_previews ... ok
+test html::tests::formats_fragment ... ok
+test html::tests::formatting_is_idempotent_and_keeps_raw_elements_verbatim ... ok
+test html::tests::hostile_markup_never_panics ... ok
+test html::tests::identity_and_limits ... ok
+test html::tests::legitimate_deep_documents_format_within_a_small_stack_and_linear_output ... ok
+test html::tests::names_are_lowercased_attributes_quoted_and_valueless_ones_kept ... ok
+test html::tests::optional_end_tags_produce_a_sane_tree ... ok
+test html::tree::tests::a_hundred_thousand_flat_siblings_build_in_linear_memory_and_time ... ok
+test html::tree::tests::attributes_are_stored_per_element ... ok
+test html::tree::tests::comments_doctype_and_self_closing_tags ... ok
+test html::tree::tests::nesting_beyond_the_cap_is_an_error_not_a_stack_overflow ... ok
+test html::tree::tests::nesting_void_elements_and_stray_end_tags ... ok
+test html::tree::tests::optional_end_tags_close_elements_implicitly ... ok
+test html::tree::tests::raw_ranges_cover_the_source_between_the_tags ... ok
+test ini::tests::errors_have_lines ... ok
+test ini::tests::format_keeps_comments_and_trims ... ok
+test ini::tests::sections_keys_and_comments ... ok
+test json::tests::error_has_position ... ok
+test json::tests::format_and_minify ... ok
+test json::tests::formatting_never_changes_numbers ... ok
+test json::tests::json_has_no_format_limit_but_previews_are_capped ... ok
+test json_sort::tests::duplicate_decoded_keys_invalid_documents_and_budgets_are_rejected_before_output ... ok
+test json_sort::tests::recursively_sorts_keys_without_changing_numbers_escapes_or_array_order ... ok
+test json_stream::tests::buffer_streaming_matches_string_streaming_across_tiny_chunk_boundaries ... ok
+test json_stream::tests::deeply_nested_documents_work_within_serde_limits ... ok
+test json_stream::tests::empty_containers_and_scalars ... ok
+test json_stream::tests::errors_report_line_and_column_and_leave_the_sink_untouched ... ok
+test json_stream::tests::matches_serde_json_exactly_on_random_documents ... ok
+test json_stream::tests::output_is_staged_in_large_pieces_not_per_token ... ok
+test json_stream::tests::preserves_numbers_escapes_key_order_and_duplicates_exactly ... ok
+test json_stream::tests::strings_containing_structural_characters_are_untouched ... ok
+test jsonc::tests::blanking_preserves_length_and_lines ... ok
+test jsonc::tests::comments_and_trailing_commas_are_accepted_and_kept ... ok
+test jsonc::tests::errors_keep_their_line_and_unterminated_comments_are_reported ... ok
+test languages::tests::register_find_and_unregister_by_extension_prefix ... ok
+test markdown::tests::format_normalises_and_is_stable ... ok
+test markdown::tests::front_matter_survives ... ok
+test markdown::tests::tables_survive ... ok
+test ndjson::tests::records_validate_format_and_preview ... ok
+test ndjson::tests::the_bad_line_is_reported ... ok
+test registry::tests::detects_by_extension_then_content ... ok
+test registry::tests::disabled_formats_fall_back_to_plain_and_never_disable_plain ... ok
+test registry::tests::ids_are_unique ... ok
+test syntax::tests::a_list_marker_never_overlaps_the_emphasis_that_follows_it ... ok
+test syntax::tests::code_comments_strings_numbers_keywords ... ok
+test syntax::tests::html_tags_attributes_values_and_comments ... ok
+test syntax::tests::json_escaped_quote_does_not_end_the_string ... ok
+test syntax::tests::json_keys_strings_numbers_keywords ... ok
+test syntax::tests::markdown_headings_fences_lists_and_inline ... ok
+test syntax::tests::normalize_sorts_clips_overlaps_and_snaps_to_character_boundaries ... ok
+test syntax::tests::random_hostile_text_never_breaks_the_span_contract_or_panics ... ok
+test syntax::tests::spans_are_sorted_non_overlapping_and_on_char_boundaries_even_for_hostile_text ... ok
+test syntax::tests::toml_tables_keys_values_and_comments ... ok
+test syntax::tests::unknown_language_and_empty_text_give_no_spans ... ok
+test syntax::tests::yaml_keys_lists_and_values ... ok
+test tests::built_in_formats_are_native_and_always_available ... ok
+test tests::every_format_limit_is_sane ... ok
+test tests::format_to_and_format_agree_for_every_format ... ok
+test tests::streaming_formats_have_no_format_limit ... ok
+test tests::tree_building_formats_refuse_oversized_documents_with_a_clear_message ... ok
+test text_util::tests::allocates_only_the_output ... ok
+test text_util::tests::normalizes ... ok
+test text_util::tests::single_pass_equals_the_reference_on_random_text ... ok
+test toml_format::tests::format_keeps_comments_and_validates_without_a_tree ... ok
+test toml_format::tests::multiline_string_whitespace_survives_formatting ... ok
+test toml_format::tests::preview_and_errors ... ok
+test yaml::build::tests::estimated_tree_cost_includes_payload_and_nested_values ... ok
+test yaml::scalar::tests::plain_scalars_are_typed ... ok
+test yaml::scalar::tests::quoted_block_and_str_tagged_scalars_are_strings ... ok
+test yaml::scalar::tests::things_that_only_look_numeric_stay_text ... ok
+test yaml::tests::a_big_flat_document_is_checked_in_linear_time ... ok
+test yaml::tests::a_realistic_document_becomes_the_expected_tree ... ok
+test yaml::tests::alias_amplification_is_stopped_by_the_node_budget ... ok
+test yaml::tests::anchors_and_aliases_expand_and_merge_keys_stay_visible ... ok
+test yaml::tests::deep_nesting_is_an_error_not_a_stack_overflow_even_on_a_tiny_stack ... ok
+test yaml::tests::duplicate_keys_are_reported_by_both_validate_and_preview ... ok
+test yaml::tests::errors_carry_a_one_based_line_and_column ... ok
+test yaml::tests::format_keeps_comments ... ok
+test yaml::tests::format_preserves_block_scalar_content ... ok
+test yaml::tests::hostile_inputs_never_panic ... ok
+test yaml::tests::identity_and_limits ... ok
+test yaml::tests::key_order_is_preserved_and_non_string_keys_become_text ... ok
+test yaml::tests::preview_and_errors ... ok
+test yaml::tests::several_documents_become_an_array_and_empty_input_is_null ... ok
+test yaml::tests::the_classic_billion_laughs_is_refused_quickly ... ok
+test yaml::tests::unknown_aliases_are_errors ... ok
+
+test result: ok. 122 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.47s
+
+     Running tests/memory_format.rs (target/review-tools/coverage/llvm-cov-target/debug/build/formats/98755c9d0f698e5c/out/memory_format-98755c9d0f698e5c)
+
+running 8 tests
+test a_failed_format_allocates_nothing_lasting ... ok
+test csv_preview_memory_is_bounded_by_the_row_cap_not_the_file_size ... ok
+test dom_formats_stay_bounded_by_limit_times_ratio ... ok
+test formatting_into_the_document_costs_about_one_copy_of_the_output ... ok
+test minifying_into_the_document_costs_about_one_copy_of_the_output ... ok
+test streaming_formats_write_into_a_sink_with_almost_no_memory ... ok
+test tree_building_validation_stays_within_its_measured_ratio ... ok
+test undoing_and_redoing_a_format_copies_nothing ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 14.07s
+
+     Running tests/memory_ndjson.rs (target/review-tools/coverage/llvm-cov-target/debug/build/formats/8053a972f025ea2d/out/memory_ndjson-8053a972f025ea2d)
+
+running 4 tests
+test malformed_later_record_is_reported_without_mutating_the_document ... ok
+test ndjson_buffer_format_does_not_copy_the_whole_document ... ok
+test one_huge_record_is_streamed_without_record_sized_copy ... ok
+test paired_resource_measurements ... ignored, resource measurement campaign; run on a quiet host
+
+test result: ok. 3 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 3.28s
+
+     Running tests/perf_guards.rs (target/review-tools/coverage/llvm-cov-target/debug/build/formats/189bd59e1558dfd7/out/perf_guards-189bd59e1558dfd7)
+
+running 2 tests
+test an_extension_grammar_highlights_the_largest_highlighted_document_quickly ... ignored, timing guard: cargo test --release -- --ignored
+test streaming_formatters_process_large_files_quickly ... ignored, timing guard: cargo test --release -- --ignored
+
+test result: ok. 0 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/review_contracts.rs (target/review-tools/coverage/llvm-cov-target/debug/build/formats/a8b4069b67aa2dbe/out/review_contracts-a8b4069b67aa2dbe)
+
+running 3 tests
+test all_builtin_formatters_propagate_sink_failures_without_document_mutation ... ok
+test lenient_delimited_formats_still_reject_over_budget_records_atomically ... ok
+test malformed_structured_input_leaves_document_and_history_unchanged ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+     Running unittests src/lib.rs (target/review-tools/coverage/llvm-cov-target/debug/build/workspace/8958ebc0fada8d65/out/workspace-8958ebc0fada8d65)
+
+running 22 tests
+test search::tests::a_fifo_in_the_folder_never_blocks_search_or_replace ... ok
+test search::tests::confirmed_replacement_uses_only_shown_matches_and_skips_changed_or_dirty_files ... ok
+test search::tests::every_hit_in_a_large_file_has_the_right_position_and_the_search_stays_linear ... ok
+test search::tests::excerpts_are_the_whole_short_line_and_a_window_around_the_hit_for_long_ones ... ok
+test search::tests::finds_text_files_only_with_positions ... ok
+test search::tests::line_locator_matches_a_naive_computation_including_multibyte_columns ... ok
+test search::tests::parallel_replace_in_folder_preserves_order_and_updates_all_files ... ok
+test search::tests::read_is_bounded_by_the_configured_limit ... ok
+test search::tests::regex_templates_and_empty_or_invalid_queries ... ok
+test search::tests::replace_leaves_files_with_invalid_utf8_alone_but_search_still_finds_in_them ... ok
+test search::tests::replace_preserves_crlf_and_skips_binary ... ok
+test search::tests::replace_preserves_utf16_bom_and_crlf ... ok
+test search::tests::replace_refuses_links_devices_and_sockets_even_when_named_directly ... ok
+test search::tests::respects_limits_extensions_and_cancel ... ok
+test search::tests::search_ignores_sockets_and_links_to_devices_and_never_blocks ... ok
+test search::tests::thousands_of_hits_on_one_huge_line_stay_linear_and_keep_their_columns ... ok
+test search::tests::unchanged_files_are_not_rewritten ... ok
+test search_read::tests::changed_file_after_metadata_is_rejected ... ok
+test search_read::tests::substituted_fifo_after_metadata_never_blocks ... ok
+test search_read::tests::substituted_symlink_to_original_file_is_still_rejected ... ok
+test tree::tests::an_overdeep_branch_does_not_hide_shallow_siblings ... ok
+test tree::tests::sorted_filtered_listing ... ok
+
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.93s
+
+     Running tests/memory_workspace.rs (target/review-tools/coverage/llvm-cov-target/debug/build/workspace/7e6e7d17e5be4e1a/out/memory_workspace-7e6e7d17e5be4e1a)
+
+running 4 tests
+test a_huge_binary_file_is_rejected_without_being_read ... ok
+test many_small_files_do_not_accumulate_memory ... ok
+test replacing_in_a_file_needs_the_bytes_plus_one_new_text_and_nothing_else ... ok
+test searching_a_file_costs_about_one_copy_of_it ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.05s
+
+     Running tests/perf_guards.rs (target/review-tools/coverage/llvm-cov-target/debug/build/workspace/8fc666db1cc635e9/out/perf_guards-8fc666db1cc635e9)
+
+running 1 test
+test folder_search_over_many_hits_is_linear ... ignored, timing guard: cargo test --release -- --ignored
+
+test result: ok. 0 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/review_workspaces.rs (target/review-tools/coverage/llvm-cov-target/debug/build/workspace/6bae3027d5b8ce21/out/review_workspaces-6bae3027d5b8ce21)
+
+running 1 test
+test wide_workspaces_preserve_exact_results_and_global_caps ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+
+    Finished report saved to /tmp/drin-engineering-review/foundational-coverage.lcov

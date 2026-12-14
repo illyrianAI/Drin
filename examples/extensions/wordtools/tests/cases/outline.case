@@ -1,0 +1,8 @@
+kind: outline headings
+--- input
+# Title
+text
+## Part
+--- expected
+1 1 Title
+3 2 Part

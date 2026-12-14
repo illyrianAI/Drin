@@ -1,0 +1,9 @@
+kind: outline todo-outline
+--- input
+# Sprint
+[x] done
+## Backlog
+[ ] later
+--- expected
+1 1 Sprint
+3 2 Backlog

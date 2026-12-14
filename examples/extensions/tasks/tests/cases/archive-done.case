@@ -1,0 +1,11 @@
+kind: command archive-done
+--- input
+# Sprint
+[x] done
+[ ] open
+--- expected
+# Sprint
+[ ] open
+
+# Archive
+[x] done

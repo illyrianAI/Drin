@@ -1,0 +1,22 @@
+[package]
+name = "extkit"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Developer tool for Drin extensions: scaffold, pack, sign, check, run and test packages offline."
+
+[lints]
+workspace = true
+
+[dependencies]
+app-io = { version = "0.1.0", path = "../app-io" }
+ed25519-compact = { version = "2.6.1", default-features = false }
+extensions = { version = "0.1.0", path = "../extensions" }
+# Only for `extkit keygen` (the operating system's random source); the editor itself never needs randomness.
+getrandom = "0.4.3"
+plugin-host = { version = "0.1.0", path = "../plugin-host" }
+serde_json = "1.0.157"
+
+[dev-dependencies]
+plugin-host = { version = "0.1.0", path = "../plugin-host", features = ["testkit"] }
+tempfile = "3.27.0"

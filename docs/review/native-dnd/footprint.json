@@ -1,0 +1,20 @@
+[
+  {
+    "binary": "before",
+    "bytes": 12427240,
+    "two_files_one_window_rss_kib": 20296,
+    "idle_cpu_ticks_per_3s": 1,
+    "held_rss_kib": 24576,
+    "held_visible_windows": 2,
+    "two_files_two_windows_rss_kib": 24576
+  },
+  {
+    "binary": "after",
+    "bytes": 12426848,
+    "two_files_one_window_rss_kib": 20776,
+    "idle_cpu_ticks_per_3s": 2,
+    "held_rss_kib": 20888,
+    "held_visible_windows": 1,
+    "two_files_two_windows_rss_kib": 25152
+  }
+]

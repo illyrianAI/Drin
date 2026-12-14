@@ -1,0 +1,151 @@
+{
+  "generator_source_sha256": "c51e27545f42123b2fb490c7f4b793439319ec200018237353369097095820b2",
+  "method": "Actual Rust perfkit data module compiled into an isolated helper; output bytes hashed outside measurement.",
+  "inputs": [
+    {
+      "generator": "text",
+      "requested_mib": 1,
+      "actual_bytes": 1048606,
+      "sha256": "e00ed9dcdef8e30ae354afcc6f463900891f4e566706d8fe9a6210edd3209e64"
+    },
+    {
+      "generator": "json",
+      "requested_mib": 1,
+      "actual_bytes": 1048602,
+      "sha256": "2bd054ac1e0d87dbcc6845dbcff5ef456049dc09d537adf61728c22dee190169"
+    },
+    {
+      "generator": "csv",
+      "requested_mib": 1,
+      "actual_bytes": 1048584,
+      "sha256": "6e2e7c148537bc9577193246bf9e0d1ad14ddf1130e708a974e51224a9ea0b61"
+    },
+    {
+      "generator": "markdown",
+      "requested_mib": 1,
+      "actual_bytes": 1048627,
+      "sha256": "668fe33b3d5ee5775e3ea05bed59424273caec578836d77b9a8d457707fe2ca0"
+    },
+    {
+      "generator": "html",
+      "requested_mib": 1,
+      "actual_bytes": 1048657,
+      "sha256": "48f285e6fa101877429468b143f38d517ca70dfbea9a1b3a2dac1c1de702df2d"
+    },
+    {
+      "generator": "toml",
+      "requested_mib": 1,
+      "actual_bytes": 1048581,
+      "sha256": "81f3bb0bab8fa55bc811975d7657937ca265974ce4ab99c4def61c0abd084cdb"
+    },
+    {
+      "generator": "yaml",
+      "requested_mib": 1,
+      "actual_bytes": 1048581,
+      "sha256": "af61f4bf88a7994d9a022e98f89a7a3abb1f857c4b650b910a0f7b19b254afff"
+    },
+    {
+      "generator": "text",
+      "requested_mib": 10,
+      "actual_bytes": 10485788,
+      "sha256": "0920300799ce4cbf4bc8f1024bdd12c8e888a65fa7a91ac57fe5f86573df42b9"
+    },
+    {
+      "generator": "json",
+      "requested_mib": 10,
+      "actual_bytes": 10485801,
+      "sha256": "a8fab78802d5a7fe3074cfdbdd2afa00492ea8afe8764ffbdd142e1833ca1166"
+    },
+    {
+      "generator": "csv",
+      "requested_mib": 10,
+      "actual_bytes": 10485770,
+      "sha256": "4673d666e54234977722fa69efb45a915539a85796e18a118b0674a320310d31"
+    },
+    {
+      "generator": "markdown",
+      "requested_mib": 10,
+      "actual_bytes": 10485808,
+      "sha256": "31fd4156712a9b5057685e5fe8683ffbb781cb020a2cfb27b2078e7e1f236fb8"
+    },
+    {
+      "generator": "html",
+      "requested_mib": 10,
+      "actual_bytes": 10485787,
+      "sha256": "c1c92d4e96a47ba1f4faa67f61a8cf62c85bd7648a060f79e0e77d4935cb04f2"
+    },
+    {
+      "generator": "toml",
+      "requested_mib": 10,
+      "actual_bytes": 10485778,
+      "sha256": "a7f698fecbfe5971992b6eba85b19bdc552a524eb20823e7c4c2eb3363d14bb3"
+    },
+    {
+      "generator": "yaml",
+      "requested_mib": 10,
+      "actual_bytes": 10485789,
+      "sha256": "fb9f84ef8f8e7294421133c7570b2b9afc97717f075adc256a882f7e870f625f"
+    },
+    {
+      "generator": "text",
+      "requested_mib": 50,
+      "actual_bytes": 52428839,
+      "sha256": "d8ce5f4c0a26027e161bc842512c8652ac0d08ac41ef636b2a49da3fc7420c32"
+    },
+    {
+      "generator": "json",
+      "requested_mib": 50,
+      "actual_bytes": 52428861,
+      "sha256": "ee36a0ca154d748f90a0047b6c4249030d339da7f4bc0c53954927bb23c628ee"
+    },
+    {
+      "generator": "csv",
+      "requested_mib": 50,
+      "actual_bytes": 52428829,
+      "sha256": "370afd8964afd2a5d27a362e54048ee22ca09f35263fc6607445fc47f888cc54"
+    },
+    {
+      "generator": "markdown",
+      "requested_mib": 50,
+      "actual_bytes": 52428850,
+      "sha256": "3ef6be8f2e34af5f8cf14f39ef39263310afb3863c890fa2555d1dc3b2454e09"
+    },
+    {
+      "generator": "html",
+      "requested_mib": 50,
+      "actual_bytes": 52428835,
+      "sha256": "e56002ddde9ebd61e18a30ba1ac7c278a7bf30e2c5d99a7ad6df5c6ee1c42117"
+    },
+    {
+      "generator": "toml",
+      "requested_mib": 50,
+      "actual_bytes": 52428845,
+      "sha256": "a1569d42160f00674ca8b7aac30d4375948102db35821cee600bebef4d1e6b3a"
+    },
+    {
+      "generator": "yaml",
+      "requested_mib": 50,
+      "actual_bytes": 52428840,
+      "sha256": "176fee918576263290953067ccb3661c4dbc8ef8b57ccd8a5554eb749ea43fde"
+    },
+    {
+      "generator": "text",
+      "requested_mib": 40,
+      "actual_bytes": 41943062,
+      "sha256": "cedfa6da4af264548026c1a171cde0ba3fab7ceb1aff545ffb4f321e7fc35ca4"
+    },
+    {
+      "generator": "json",
+      "requested_mib": 40,
+      "actual_bytes": 41943096,
+      "sha256": "80224944a3aea543a469f984d634c65f01b5d21e1eabd7a21a4023ad1199204e"
+    },
+    {
+      "generator": "json",
+      "purpose": "corrected rssbench preview within UI cap",
+      "requested_bytes": 262144,
+      "actual_bytes": 262176,
+      "sha256": "d6c08303d0edb7303801a718032d7688203e6f06cc8834791241051644cfda58"
+    }
+  ]
+}

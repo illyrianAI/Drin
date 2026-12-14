@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "id": "drin-examples.text-tools",
+  "version": "1.1.0",
+  "name": "Text Tools",
+  "description": "22 text and line transforms: sort, dedupe, reverse, trim, number lines, case styles (camel/Pascal/snake/kebab/CONSTANT/slug), JSON escape/unescape, and URL encode/decode.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace"],
+  "contributes": {
+    "commands": [
+      { "id": "sort-asc", "title": "Text Tools: Sort Lines Ascending", "menu": "format", "context_menu": ["editor"] },
+      { "id": "sort-desc", "title": "Text Tools: Sort Lines Descending", "menu": "format" },
+      { "id": "dedupe", "title": "Text Tools: Remove Duplicate Lines", "menu": "format", "context_menu": ["editor"] },
+      { "id": "reverse", "title": "Text Tools: Reverse Lines", "menu": "format" },
+      { "id": "trim", "title": "Text Tools: Trim Trailing Whitespace", "menu": "format" },
+      { "id": "upper", "title": "Text Tools: Transform to Uppercase", "menu": "format" },
+      { "id": "lower", "title": "Text Tools: Transform to Lowercase", "menu": "format" },
+      { "id": "title", "title": "Text Tools: Transform to Title Case", "menu": "format" },
+      { "id": "snake-case", "title": "Text Tools: Transform to snake_case", "menu": "format" },
+      { "id": "kebab-case", "title": "Text Tools: Transform to kebab-case", "menu": "format" },
+      { "id": "camel-case", "title": "Text Tools: Transform to camelCase", "menu": "format" },
+      { "id": "pascal-case", "title": "Text Tools: Transform to PascalCase", "menu": "format" },
+      { "id": "constant-case", "title": "Text Tools: Transform to CONSTANT_CASE", "menu": "format" },
+      { "id": "slugify", "title": "Text Tools: Slugify", "menu": "format" },
+      { "id": "trim-lines", "title": "Text Tools: Trim Leading & Trailing Whitespace", "menu": "format" },
+      { "id": "remove-empty-lines", "title": "Text Tools: Remove Empty Lines", "menu": "format" },
+      { "id": "number-lines", "title": "Text Tools: Number Lines", "menu": "format" },
+      { "id": "join-lines", "title": "Text Tools: Join Lines with Spaces", "menu": "format" },
+      { "id": "escape-json", "title": "Text Tools: Escape JSON String", "menu": "format" },
+      { "id": "unescape-json", "title": "Text Tools: Unescape JSON String", "menu": "format" },
+      { "id": "url-encode", "title": "Text Tools: URL Encode", "menu": "format", "context_menu": ["editor"] },
+      { "id": "url-decode", "title": "Text Tools: URL Decode", "menu": "format" }
+    ]
+  },
+  "limits": { "memory_mib": 16 }
+}

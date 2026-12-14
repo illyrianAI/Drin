@@ -1,0 +1,12 @@
+{
+  "schema": 1,
+  "id": "drin.git",
+  "version": "1.0.0",
+  "name": "Drin Git",
+  "description": "Review Git changes, stage files, and create local commits in Drin.",
+  "api": 1,
+  "permissions": ["internet"],
+  "contributes": {
+    "source_control": { "version": 1, "backend": "git" }
+  }
+}

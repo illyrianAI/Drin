@@ -1,0 +1,24 @@
+kind: complete words
+--- input
+what do you wh
+--- expected
+whale	dictionary
+wharf	dictionary
+what	document
+whatever	dictionary
+wheat	dictionary
+wheel	dictionary
+when	dictionary
+whenever	dictionary
+where	dictionary
+whereas	dictionary
+wherever	dictionary
+whether	dictionary
+which	dictionary
+while	dictionary
+whim	dictionary
+whine	dictionary
+whip	dictionary
+whirl	dictionary
+whisk	dictionary
+whisper	dictionary

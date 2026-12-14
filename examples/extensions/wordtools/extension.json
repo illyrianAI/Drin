@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "id": "drin-examples.wordtools",
+  "version": "1.1.0",
+  "name": "Word Tools",
+  "description": "Document & dictionary completion, English spell checking with suffix stemming and custom user dictionary, rich word-count status bar, and Markdown ATX/Setext outline.",
+  "api": 1,
+  "permissions": ["document:read", "storage"],
+  "contributes": {
+    "commands": [
+      { "id": "add-word", "title": "Word Tools: Add Selection to Dictionary", "menu": "edit", "input": "selection", "context_menu": ["editor"] },
+      { "id": "clear-dictionary", "title": "Word Tools: Clear Custom Dictionary", "menu": "edit", "input": "document" }
+    ],
+    "providers": [
+      { "id": "words", "kind": "completion", "title": "Words in this document", "extensions": ["md", "txt"] },
+      { "id": "dictionary", "kind": "spelling", "title": "English (stemmed + custom)", "extensions": ["md", "txt"] },
+      { "id": "count", "kind": "status", "title": "Word count", "extensions": ["md", "txt"] },
+      { "id": "headings", "kind": "outline", "title": "Markdown headings", "extensions": ["md"] }
+    ]
+  }
+}

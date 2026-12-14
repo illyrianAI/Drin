@@ -1,0 +1,34 @@
+{
+  "app-io": {
+    "files": 8,
+    "lines_found": 1395,
+    "lines_hit": 1308,
+    "functions_found": 256,
+    "functions_hit": 226,
+    "line_percent": 93.76
+  },
+  "editor-core": {
+    "files": 17,
+    "lines_found": 3900,
+    "lines_hit": 3679,
+    "functions_found": 527,
+    "functions_hit": 509,
+    "line_percent": 94.33
+  },
+  "formats": {
+    "files": 26,
+    "lines_found": 2999,
+    "lines_hit": 2842,
+    "functions_found": 540,
+    "functions_hit": 498,
+    "line_percent": 94.76
+  },
+  "workspace": {
+    "files": 4,
+    "lines_found": 768,
+    "lines_hit": 740,
+    "functions_found": 106,
+    "functions_hit": 102,
+    "line_percent": 96.35
+  }
+}

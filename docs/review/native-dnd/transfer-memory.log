@@ -1,0 +1,258 @@
+   Compiling native-dnd v0.1.0 (/home/et/Desktop/drin/crates/native-dnd)
+   Compiling app-shell v0.1.0 (/home/et/Desktop/drin/crates/app-shell)
+   Compiling app-ui v0.1.0 (/home/et/Desktop/drin/crates/app-ui)
+   Compiling drin v0.1.0 (/home/et/Desktop/drin/crates/app)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.70s
+     Running unittests src/lib.rs (target/debug/build/app-io/939fede74462e7ee/out/app_io-939fede74462e7ee)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 60 filtered out; finished in 0.00s
+
+     Running tests/no_replace.rs (target/debug/build/app-io/bd7abc95c1887904/out/no_replace-bd7abc95c1887904)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/app-shell/879ae38b735ef7ab/out/app_shell-879ae38b735ef7ab)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 32 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/app-ui/dd10254306d08452/out/app_ui-dd10254306d08452)
+
+running 1 test
+9 MiB tab transfer: 1056 bytes peak extra heap
+test app::tests::moving_a_large_rope_has_constant_extra_memory_and_no_document_copy ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 370 filtered out; finished in 0.11s
+
+     Running unittests src/main.rs (target/debug/build/drin/c186cba5120b2eaf/out/drin-c186cba5120b2eaf)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/drin-ext/8bbc22eb799558d9/out/drin_ext-8bbc22eb799558d9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/drin-mcp/02cbcf075a9e44cb/out/drin_mcp-02cbcf075a9e44cb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/drin-mcp/feea213207d6d56c/out/drin_mcp-feea213207d6d56c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/stress_mcp.rs (target/debug/build/drin-mcp/2a7b6056ce327224/out/stress_mcp-2a7b6056ce327224)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/editor-core/809c3b4000d033bb/out/editor_core-809c3b4000d033bb)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 120 filtered out; finished in 0.00s
+
+     Running tests/memory_history.rs (target/debug/build/editor-core/0cf35366b8060ce9/out/memory_history-0cf35366b8060ce9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/memory_io.rs (target/debug/build/editor-core/26f636aacb3de96e/out/memory_io-26f636aacb3de96e)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests/memory_search.rs (target/debug/build/editor-core/fdaadd458391c8a7/out/memory_search-fdaadd458391c8a7)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/perf_guards.rs (target/debug/build/editor-core/3d83145bf77ecfe2/out/perf_guards-3d83145bf77ecfe2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/search_differential.rs (target/debug/build/editor-core/84a6e8f2f96b6788/out/search_differential-84a6e8f2f96b6788)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/extensions/cb86ec04372de9dd/out/extensions-cb86ec04372de9dd)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 70 filtered out; finished in 0.00s
+
+     Running tests/budgets.rs (target/debug/build/extensions/91e4b08f876a3547/out/budgets-91e4b08f876a3547)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 5 filtered out; finished in 0.00s
+
+     Running tests/hostile.rs (target/debug/build/extensions/f34c042cef88dea9/out/hostile-f34c042cef88dea9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/extkit/ab597d5f122f73b4/out/extkit-ab597d5f122f73b4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/formats/08679bc62d06c434/out/formats-08679bc62d06c434)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 122 filtered out; finished in 0.00s
+
+     Running tests/memory_format.rs (target/debug/build/formats/79d6e5aa18836ce9/out/memory_format-79d6e5aa18836ce9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests/memory_ndjson.rs (target/debug/build/formats/df0e7f5ee9b0fa87/out/memory_ndjson-df0e7f5ee9b0fa87)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/perf_guards.rs (target/debug/build/formats/19d988a1dc1f2229/out/perf_guards-19d988a1dc1f2229)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/review_contracts.rs (target/debug/build/formats/dfc4959febd49d8f/out/review_contracts-dfc4959febd49d8f)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/memtrim/9ef22a0b77861aa4/out/memtrim-9ef22a0b77861aa4)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/rss_after_trim.rs (target/debug/build/memtrim/1ba696c0602ce809/out/rss_after_trim-1ba696c0602ce809)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/native-dnd/2582cff4a090f7a9/out/native_dnd-2582cff4a090f7a9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/opsbench/97ad229019087b43/out/opsbench-97ad229019087b43)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/perfkit/08174ed35353f4d2/out/perfkit-08174ed35353f4d2)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/plugin-host/4a73dfd6af6e0343/out/plugin_host-4a73dfd6af6e0343)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 40 filtered out; finished in 0.00s
+
+     Running tests/abi_v2.rs (target/debug/build/plugin-host/280d93a05b76accc/out/abi_v2-280d93a05b76accc)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 11 filtered out; finished in 0.00s
+
+     Running tests/hostile.rs (target/debug/build/plugin-host/6cba4ec28f5ccb35/out/hostile-6cba4ec28f5ccb35)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/sandbox.rs (target/debug/build/plugin-host/c924db0d9c0016c1/out/sandbox-c924db0d9c0016c1)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 21 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/policy/9db394efbb113160/out/policy-9db394efbb113160)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/build/policy/e815e3b8a7436c5c/out/policy-e815e3b8a7436c5c)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/rssbench/c8738b73fa4e2f33/out/rssbench-c8738b73fa4e2f33)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/softrender/8d3d6f423d637f8b/out/softrender-8d3d6f423d637f8b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+     Running tests/render.rs (target/debug/build/softrender/17cd270caa017aa9/out/render-17cd270caa017aa9)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 12 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/build/workspace/9ba4385155b94c5b/out/workspace-9ba4385155b94c5b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 22 filtered out; finished in 0.00s
+
+     Running tests/memory_workspace.rs (target/debug/build/workspace/608af23e3a9a42b0/out/memory_workspace-608af23e3a9a42b0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests/perf_guards.rs (target/debug/build/workspace/a8582ba8f1e39e71/out/perf_guards-a8582ba8f1e39e71)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s
+
+     Running tests/review_workspaces.rs (target/debug/build/workspace/98c14081b8516d1b/out/review_workspaces-98c14081b8516d1b)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.00s

@@ -1,0 +1,25 @@
+[package]
+name = "drin"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "drin"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[features]
+# Keep the locked desktop Agent and its HTTPS stack out of ordinary builds.
+default = ["plugins"]
+plugins = ["app-ui/plugins"]
+agent = ["app-ui/agent"]
+dev-tools = ["app-ui/dev-tools"]
+
+[dependencies]
+app-ui = { version = "0.1.0", path = "../app-ui", default-features = false }
+
+[build-dependencies]
+miniz_oxide = { version = "0.8.9", default-features = false, features = ["with-alloc"] }

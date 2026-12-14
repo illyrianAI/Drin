@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "id": "drin-examples.ini-pilot",
+  "version": "1.1.0",
+  "name": "INI (sandboxed pilot)",
+  "description": "Sandboxed INI format (.inix) with syntax highlighting, section outline, key sorting, validation, formatting, and tree preview.",
+  "api": 1,
+  "permissions": ["document:read", "document:replace"],
+  "contributes": {
+    "commands": [
+      { "id": "sort-keys", "title": "INI: Sort Keys in Sections", "menu": "edit", "input": "document" }
+    ],
+    "formats": [
+      { "id": "ini-sandboxed", "name": "INI (sandboxed)", "extensions": ["inix"], "format": true, "validate": true, "preview": "tree" }
+    ],
+    "languages": [
+      {
+        "id": "inix",
+        "name": "INI (sandboxed)",
+        "extensions": ["inix"],
+        "line_comment": ";",
+        "grammar": [
+          { "kind": "comment", "match": "^\\s*[;#].*$" },
+          { "kind": "heading", "match": "^\\s*\\[[^\\]]+\\]" },
+          { "kind": "key", "match": "^\\s*[A-Za-z0-9_.-]+" },
+          { "kind": "string", "match": "\"(?:[^\"\\\\]|\\\\.)*\"" },
+          { "kind": "number", "match": "\\b\\d+(?:\\.\\d+)?\\b" },
+          { "kind": "punct", "match": "=" }
+        ]
+      }
+    ],
+    "providers": [
+      { "id": "inix-outline", "kind": "outline", "title": "INI Sections", "extensions": ["inix"] }
+    ]
+  },
+  "limits": { "memory_mib": 64 }
+}
