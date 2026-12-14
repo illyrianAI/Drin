@@ -8,6 +8,7 @@ permissions:
   contents: read
 env:
   RUST_VERSION: '1.100.1'
+  BIN_DIR: target/release
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -148,7 +149,7 @@ jobs:
 
   test-macos:
     needs: test-windows
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps: *test_steps
 
   desktop-linux:
@@ -162,6 +163,9 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with: { shared-key: desktop }
       - run: cargo build --locked --release -p drin -p git-companion -p extkit --bins
+      - name: Build and check Universal macOS executables
+        if: runner.os == 'macOS'
+        run: bash scripts/macos-universal.sh
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: { python-version: '3.12' }
       - name: Prepare native desktop checks
@@ -180,12 +184,15 @@ jobs:
           set --
           if [ "$RUNNER_OS" = Windows ]; then ext=".exe"; fi
           if [ "$RUNNER_OS" = Linux ]; then set -- --source-archive; fi
+          if [ "$RUNNER_OS" = macOS ]; then
+            set -- --platform macos-universal --target x86_64-apple-darwin,aarch64-apple-darwin
+          fi
           version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
           "target/release/extkit$ext" pack examples/extensions/git/extension.json --data-only -o target/drin-git.dpx
           "target/release/extkit$ext" check target/drin-git.dpx
           python scripts/release-package.py package \
             --version "$version-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
-            --binary "target/release/drin$ext" --companion "target/release/drin-git$ext" \
+            --binary "$BIN_DIR/drin$ext" --companion "$BIN_DIR/drin-git$ext" \
             --git-dpx target/drin-git.dpx --signing-status unsigned-ci --out-dir target/dist "$@"
           python scripts/release-package.py verify target/dist
       - name: Collect desktop and editor measurements
@@ -195,7 +202,7 @@ jobs:
           mkdir -p target/desktop-metrics
           exe=drin
           if [ "$RUNNER_OS" = Windows ]; then exe=drin.exe; fi
-          cp "target/release/$exe" "target/desktop-metrics/$exe"
+          cp "$BIN_DIR/$exe" "target/desktop-metrics/$exe"
           checks=(cargo test --locked --release -p app-ui -p app-shell --lib --
                   input_frame_measurement native_clipboard_first_use_round_trip --ignored --nocapture --test-threads=1)
           if [ "$RUNNER_OS" = Linux ]; then checks=(xvfb-run -a "${checks[@]}"); fi
@@ -213,7 +220,7 @@ jobs:
             target/desktop-metrics/input.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: drin-ci-${{ runner.os }}-${{ runner.arch }}
+          name: drin-ci-${{ runner.os }}-${{ runner.os == 'macOS' && 'Universal' || runner.arch }}
           path: target/dist/*
           if-no-files-found: error
           compression-level: 0
@@ -225,7 +232,9 @@ jobs:
 
   desktop-macos:
     needs: desktop-windows
-    runs-on: macos-latest
+    env:
+      BIN_DIR: target/universal
+    runs-on: macos-15-intel
     steps: *desktop_steps
 
   android-check:

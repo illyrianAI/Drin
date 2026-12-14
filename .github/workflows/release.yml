@@ -19,6 +19,7 @@ permissions:
 
 env:
   RUST_VERSION: '1.100.1'
+  BIN_DIR: target/release
 
 jobs:
   verify-ci:
@@ -66,6 +67,9 @@ jobs:
         run: |
           set -euo pipefail
           cargo build --locked --release -p drin -p git-companion -p extkit --bins
+      - name: Build and check Universal macOS executables
+        if: runner.os == 'macOS'
+        run: bash scripts/macos-universal.sh
       - name: Pack checked Drin Git data extension
         shell: bash
         run: |
@@ -130,11 +134,12 @@ jobs:
           security import "$p12" -P "$MACOS_CERT_PASSWORD" -A -t cert -f pkcs12 -k "$keychain"
           security list-keychains -d user -s "$keychain"
           security set-key-partition-list -S apple-tool:,apple: -s -k "$kc_pass" "$keychain"
-          for bin in target/release/drin target/release/drin-git; do
+          for bin in "$BIN_DIR/drin" "$BIN_DIR/drin-git"; do
             codesign --force --options runtime --timestamp --sign "$MACOS_SIGN_IDENTITY" "$bin"
-            codesign --verify --strict --verbose=2 "$bin"
+            codesign --verify --strict --all-architectures --verbose=2 "$bin"
+            lipo -verify_arch x86_64 arm64 "$bin"
           done
-          zip -j "$RUNNER_TEMP/drin-notarize.zip" target/release/drin target/release/drin-git
+          zip -j "$RUNNER_TEMP/drin-notarize.zip" "$BIN_DIR/drin" "$BIN_DIR/drin-git"
           xcrun notarytool submit "$RUNNER_TEMP/drin-notarize.zip" \
             --apple-id "$APPLE_ID" --password "$APPLE_APP_PASSWORD" --team-id "$APPLE_TEAM_ID" --wait
       - name: Package deterministic archive, notices, manifest, and SHA-256 checksums
@@ -154,8 +159,8 @@ jobs:
           fi
           python scripts/release-package.py package \
             --version "$RELEASE_VERSION" \
-            --binary "target/release/drin${{ env.EXE_EXT }}" \
-            --companion "target/release/drin-git${{ env.EXE_EXT }}" \
+            --binary "$BIN_DIR/drin${{ env.EXE_EXT }}" \
+            --companion "$BIN_DIR/drin-git${{ env.EXE_EXT }}" \
             --git-dpx "$RUNNER_TEMP/drin-rel/drin-git.dpx" \
             --platform "${{ env.PLATFORM }}" \
             --target "${{ env.TARGET }}" \
@@ -214,12 +219,39 @@ jobs:
 
   package-macos:
     needs: package-windows
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     environment: release
     permissions: *release_permissions
     env:
-      PLATFORM: macos-aarch64
-      TARGET: aarch64-apple-darwin
+      BIN_DIR: target/universal
+      PLATFORM: macos-universal
+      TARGET: x86_64-apple-darwin,aarch64-apple-darwin
       EXE_EXT: ""
       SOURCE_ARCHIVE: "false"
     steps: *release_steps
+
+  verify-apple-silicon:
+    needs: package-macos
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { persist-credentials: false }
+      - uses: actions/download-artifact@634f93cb2916e3fdff6788551b99b062d0335ce0 # v5
+        with:
+          name: drin-${{ inputs.version }}-macos-universal
+          path: target/dist
+      - name: Run the packaged editor and Git companion natively on Apple Silicon
+        run: |
+          set -euo pipefail
+          test "$(uname -m)" = arm64
+          python3 scripts/release-package.py verify target/dist
+          mkdir -p target/apple-smoke
+          tar -xzf target/dist/drin-*-macos-universal.tar.gz -C target/apple-smoke
+          cd target/apple-smoke
+          test "$(cat SOURCE_REVISION)" = "$GITHUB_SHA"
+          for bin in drin drin-git; do
+            lipo -verify_arch x86_64 arm64 "$bin"
+            codesign --verify --strict --all-architectures "$bin"
+          done
+          arch -arm64 ./drin --help
+          python3 ../../scripts/git-release-smoke.py --protocol-only --binary ./drin --companion ./drin-git

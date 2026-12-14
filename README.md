@@ -8,6 +8,7 @@ Read the [release checklist and known gaps](docs/review/pre-beta.md), [release a
 and [license notices](THIRD_PARTY_NOTICES.md) before distributing a build.
 
 [Download CI test builds](docs/RELEASE.md#download-a-ci-build) for Linux, Windows, macOS and Android.
+The macOS Universal archive supports Intel and Apple Silicon.
 
 ## Build and run
 
