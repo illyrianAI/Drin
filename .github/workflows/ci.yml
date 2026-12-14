@@ -12,105 +12,57 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  test:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  supply-chain:
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { persist-credentials: false }
-      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-        with: { toolchain: "${{ env.RUST_VERSION }}", components: "clippy, rustfmt" }
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - if: runner.os == 'Linux'
-        run: cargo fmt --all --check
-      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
-      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
-      - run: cargo check --locked -p drin --no-default-features
-      - name: Install Linux Git sandbox prerequisites
-        if: runner.os == 'Linux'
+        with: { persist-credentials: false, fetch-depth: 0 }
+      - name: Scan reachable history with redacted output
         run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bubblewrap git libxfixes-dev
-      # Heap counters are process-wide; unrelated parallel tests pollute memory measurements.
-      - run: cargo test --locked --workspace -- --test-threads=1
-        env:
-          DRIN_REQUIRE_GIT_SANDBOX: ${{ runner.os == 'Linux' && '1' || '0' }}
-      - run: cargo test --locked -p app-ui --features agent agent -- --test-threads=1
+          set -euo pipefail
+          digest=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
+          curl --proto '=https' --fail --show-error --silent --location --retry 3 \
+            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
+            -o "$RUNNER_TEMP/gitleaks.tar.gz"
+          echo "$digest  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
+          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts=--all .
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with: { toolchain: "${{ env.RUST_VERSION }}", components: rustfmt }
+      - run: cargo fmt --all --check
+      - name: Check the component inventory
+        run: python3 scripts/distribution-notices.py --check
+      - name: Verify cargo-deny and check each locked dependency graph
+        run: |
+          set -euo pipefail
+          archive=cargo-deny-0.22.2-x86_64-unknown-linux-musl
+          digest=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
+          curl --proto '=https' --fail --show-error --silent --location --retry 3 \
+            "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/$archive.tar.gz" \
+            -o "$RUNNER_TEMP/deny.tar.gz"
+          echo "$digest  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check -
+          tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 "$archive/cargo-deny"
+          for manifest in Cargo.toml examples/extensions/Cargo.toml fuzz/Cargo.toml; do
+            "$RUNNER_TEMP/cargo-deny" --config deny.toml --locked --all-features \
+              --manifest-path "$manifest" check advisories bans licenses sources
+          done
 
-  # Build concurrently with debug tests. Only the protected release workflow can sign.
-  desktop:
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
-    runs-on: ${{ matrix.os }}
+  fuzz-targets:
+    needs: supply-chain
+    # Coverage-guided fuzzing needs nightly and cargo-fuzz (run locally: `cd fuzz && cargo +nightly fuzz run package`);
+    # CI only keeps the targets compiling.
+    runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with: { persist-credentials: false }
       - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
         with: { toolchain: "${{ env.RUST_VERSION }}" }
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-      - run: cargo build --locked --release -p drin -p git-companion -p extkit --bins
-      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
-        with: { python-version: '3.12' }
-      - name: Prepare native desktop checks
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends bubblewrap git xvfb xauth xdotool xclip libxfixes-dev libxkbcommon-x11-dev
-          python3 scripts/git-release-smoke.py --binary target/release/drin --companion target/release/drin-git
-          cargo build --locked -p native-dnd --example x11-cursor
-          python3 scripts/window-smoke.py --binary target/release/drin --check-clipboard
-      - name: Package the ordinary binaries before the dev-tools build
-        shell: bash
-        run: |
-          set -euo pipefail
-          ext=""
-          set --
-          if [ "$RUNNER_OS" = Windows ]; then ext=".exe"; fi
-          if [ "$RUNNER_OS" = Linux ]; then set -- --source-archive; fi
-          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
-          "target/release/extkit$ext" pack examples/extensions/git/extension.json --data-only -o target/drin-git.dpx
-          "target/release/extkit$ext" check target/drin-git.dpx
-          python scripts/release-package.py package \
-            --version "$version-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
-            --binary "target/release/drin$ext" --companion "target/release/drin-git$ext" \
-            --git-dpx target/drin-git.dpx --signing-status unsigned-ci --out-dir target/dist "$@"
-          python scripts/release-package.py verify target/dist
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: drin-ci-${{ runner.os }}-${{ runner.arch }}
-          path: target/dist/*
-          if-no-files-found: error
-          compression-level: 0
-      - name: Collect desktop and editor measurements
-        shell: bash
-        run: |
-          set -euo pipefail
-          mkdir -p target/desktop-metrics
-          exe=drin
-          if [ "$RUNNER_OS" = Windows ]; then exe=drin.exe; fi
-          cp "target/release/$exe" "target/desktop-metrics/$exe"
-          checks=(cargo test --locked --release -p app-ui -p app-shell --lib --
-                  input_frame_measurement native_clipboard_first_use_round_trip --ignored --nocapture --test-threads=1)
-          if [ "$RUNNER_OS" = Linux ]; then checks=(xvfb-run -a "${checks[@]}"); fi
-          DRIN_TEST_OS_CLIPBOARD=1 "${checks[@]}" | tee target/desktop-metrics/input.log
-          grep -q 'native_clipboard_first_use_round_trip .*ok' target/desktop-metrics/input.log
-          cargo build --locked --release -p drin --features dev-tools
-          command=(python scripts/desktop-smoke.py --binary "target/release/$exe" --release "target/desktop-metrics/$exe" --input-log target/desktop-metrics/input.log --output target/desktop-metrics/desktop.json)
-          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a "${command[@]}"; else "${command[@]}"; fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: desktop-metrics-${{ runner.os }}
-          if-no-files-found: error
-          path: |
-            target/desktop-metrics/desktop.json
-            target/desktop-metrics/input.log
+        with: { workspaces: fuzz }
+      - run: cd fuzz && cargo check --locked
 
   extensions:
+    needs: fuzz-targets
     # The SDK, extkit and the example extensions, built for the real target and run through the real sandbox.
     runs-on: ubuntu-latest
     steps:
@@ -165,7 +117,119 @@ jobs:
           done
           target/release/extkit highlight "$samples/sql-language.dpx" examples/extensions/sql-language/samples/report.sql
 
+  test-linux:
+    needs: extensions
+    runs-on: ubuntu-latest
+    steps: &test_steps
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { persist-credentials: false }
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with: { toolchain: "${{ env.RUST_VERSION }}", components: clippy }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: test }
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo clippy --locked --workspace --all-targets --all-features -- -D warnings
+      - run: cargo check --locked -p drin --no-default-features
+      - name: Install Linux Git sandbox prerequisites
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap git libxfixes-dev
+      # Heap counters are process-wide; unrelated parallel tests pollute memory measurements.
+      - run: cargo test --locked --workspace -- --test-threads=1
+        env:
+          DRIN_REQUIRE_GIT_SANDBOX: ${{ runner.os == 'Linux' && '1' || '0' }}
+      - run: cargo test --locked -p app-ui --features agent agent -- --test-threads=1
+
+  test-windows:
+    needs: test-linux
+    runs-on: windows-latest
+    steps: *test_steps
+
+  test-macos:
+    needs: test-windows
+    runs-on: macos-latest
+    steps: *test_steps
+
+  desktop-linux:
+    needs: test-macos
+    runs-on: ubuntu-latest
+    steps: &desktop_steps
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with: { persist-credentials: false }
+      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
+        with: { toolchain: "${{ env.RUST_VERSION }}" }
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
+        with: { shared-key: desktop }
+      - run: cargo build --locked --release -p drin -p git-companion -p extkit --bins
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with: { python-version: '3.12' }
+      - name: Prepare native desktop checks
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends bubblewrap git xvfb xauth xdotool xclip libxfixes-dev libxkbcommon-x11-dev
+          python3 scripts/git-release-smoke.py --binary target/release/drin --companion target/release/drin-git
+          cargo build --locked -p native-dnd --example x11-cursor
+          python3 scripts/window-smoke.py --binary target/release/drin --check-clipboard
+      - name: Package the ordinary binaries before the dev-tools build
+        shell: bash
+        run: |
+          set -euo pipefail
+          ext=""
+          set --
+          if [ "$RUNNER_OS" = Windows ]; then ext=".exe"; fi
+          if [ "$RUNNER_OS" = Linux ]; then set -- --source-archive; fi
+          version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
+          "target/release/extkit$ext" pack examples/extensions/git/extension.json --data-only -o target/drin-git.dpx
+          "target/release/extkit$ext" check target/drin-git.dpx
+          python scripts/release-package.py package \
+            --version "$version-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
+            --binary "target/release/drin$ext" --companion "target/release/drin-git$ext" \
+            --git-dpx target/drin-git.dpx --signing-status unsigned-ci --out-dir target/dist "$@"
+          python scripts/release-package.py verify target/dist
+      - name: Collect desktop and editor measurements
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p target/desktop-metrics
+          exe=drin
+          if [ "$RUNNER_OS" = Windows ]; then exe=drin.exe; fi
+          cp "target/release/$exe" "target/desktop-metrics/$exe"
+          checks=(cargo test --locked --release -p app-ui -p app-shell --lib --
+                  input_frame_measurement native_clipboard_first_use_round_trip --ignored --nocapture --test-threads=1)
+          if [ "$RUNNER_OS" = Linux ]; then checks=(xvfb-run -a "${checks[@]}"); fi
+          DRIN_TEST_OS_CLIPBOARD=1 "${checks[@]}" | tee target/desktop-metrics/input.log
+          grep -q 'native_clipboard_first_use_round_trip .*ok' target/desktop-metrics/input.log
+          cargo build --locked --release -p drin --features dev-tools
+          command=(python scripts/desktop-smoke.py --binary "target/release/$exe" --release "target/desktop-metrics/$exe" --input-log target/desktop-metrics/input.log --output target/desktop-metrics/desktop.json)
+          if [ "$RUNNER_OS" = Linux ]; then xvfb-run -a "${command[@]}"; else "${command[@]}"; fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: desktop-metrics-${{ runner.os }}
+          if-no-files-found: error
+          path: |
+            target/desktop-metrics/desktop.json
+            target/desktop-metrics/input.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: drin-ci-${{ runner.os }}-${{ runner.arch }}
+          path: target/dist/*
+          if-no-files-found: error
+          compression-level: 0
+
+  desktop-windows:
+    needs: desktop-linux
+    runs-on: windows-latest
+    steps: *desktop_steps
+
+  desktop-macos:
+    needs: desktop-windows
+    runs-on: macos-latest
+    steps: *desktop_steps
+
   android-check:
+    needs: desktop-macos
     # Verify the Android launcher and cfg(target_os = "android") UI/shell/I/O paths compile cleanly.
     runs-on: ubuntu-latest
     steps:
@@ -198,50 +262,3 @@ jobs:
             target/android/Drin-dual-ci.apk.sha256
             target/android/notices/
             target/android/SOURCE_REVISION
-
-  fuzz-targets:
-    # Coverage-guided fuzzing needs nightly and cargo-fuzz (run locally: `cd fuzz && cargo +nightly fuzz run package`);
-    # CI only keeps the targets compiling.
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { persist-credentials: false }
-      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-        with: { toolchain: "${{ env.RUST_VERSION }}" }
-      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
-        with: { workspaces: fuzz }
-      - run: cd fuzz && cargo check --locked
-
-  supply-chain:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
-        with: { persist-credentials: false, fetch-depth: 0 }
-      - name: Scan reachable history with redacted output
-        run: |
-          set -euo pipefail
-          digest=551f6fc83ea457d62a0d98237cbad105af8d557003051f41f3e7ca7b3f2470eb
-          curl --proto '=https' --fail --show-error --silent --location --retry 3 \
-            https://github.com/gitleaks/gitleaks/releases/download/v8.30.1/gitleaks_8.30.1_linux_x64.tar.gz \
-            -o "$RUNNER_TEMP/gitleaks.tar.gz"
-          echo "$digest  $RUNNER_TEMP/gitleaks.tar.gz" | sha256sum --check -
-          tar -xzf "$RUNNER_TEMP/gitleaks.tar.gz" -C "$RUNNER_TEMP" gitleaks
-          "$RUNNER_TEMP/gitleaks" git --redact=100 --no-banner --log-opts=--all .
-      - uses: dtolnay/rust-toolchain@e3de266d830a87de7ef0d2a8fd0427848d6e58f1 # stable
-        with: { toolchain: "${{ env.RUST_VERSION }}" }
-      - name: Check the component inventory
-        run: python3 scripts/distribution-notices.py --check
-      - name: Verify cargo-deny and check each locked dependency graph
-        run: |
-          set -euo pipefail
-          archive=cargo-deny-0.22.2-x86_64-unknown-linux-musl
-          digest=9f831cfb5d03a5093c0810091a7bd3b5e4724a1288cbe5718d8ce8cef2590adf
-          curl --proto '=https' --fail --show-error --silent --location --retry 3 \
-            "https://github.com/EmbarkStudios/cargo-deny/releases/download/0.22.2/$archive.tar.gz" \
-            -o "$RUNNER_TEMP/deny.tar.gz"
-          echo "$digest  $RUNNER_TEMP/deny.tar.gz" | sha256sum --check -
-          tar -xzf "$RUNNER_TEMP/deny.tar.gz" -C "$RUNNER_TEMP" --strip-components=1 "$archive/cargo-deny"
-          for manifest in Cargo.toml examples/extensions/Cargo.toml fuzz/Cargo.toml; do
-            "$RUNNER_TEMP/cargo-deny" --config deny.toml --locked --all-features \
-              --manifest-path "$manifest" check advisories bans licenses sources
-          done

@@ -1060,12 +1060,13 @@ Timing differences at this scale need replication on an idle native desktop.
 
 See the [audit and release gates](review/pre-beta.md) for the remaining limits.
 
-## CI work per pull request update
+## CI scheduling and build time
 
-For one push to an open, same-repository feature branch, the workflow at `1e71d20`
-scheduled both push and PR runs. The [updated workflow](../.github/workflows/ci.yml)
-schedules one PR run. Counting matrix entries and commands before cancellation gives
-14 → 10 jobs, 6 → 1 formatting checks and 8 → 3 ordinary desktop editor release builds.
-The three desktop builds now start independently of the test matrix. Android also builds
-two release libraries and packages an APK. These counts measure scheduled work only.
-There is no matched before/after wall-clock benchmark.
+The [initial CI run](https://github.com/illyrianAI/Drin/actions/runs/49367986909/attempts/1)
+spent 6 min 38 s compiling Windows workspace tests within a 10 min 07 s test step.
+The subsequent Agent test build took 1 min 24 s. These are first-run timings.
+
+The [CI workflow](../.github/workflows/ci.yml) chains all ten jobs and keeps separate
+test and release dependency caches per OS. A failure in the first job skips nine jobs.
+A macOS test failure skips all four package jobs. Successful runs may take longer
+because jobs no longer overlap. Queue time depends on runner availability.

@@ -8,7 +8,12 @@ Drin's public beta and subsequent releases.
 
 Open **Actions → CI**, choose the run for your commit and scroll to **Artifacts**.
 [CI](../.github/workflows/ci.yml) runs on pull requests, pushes to `main` and manual dispatch.
-Wait for the full run to pass. Uploads can finish while tests are still running.
+CI runs one job at a time. Formatting and supply-chain checks run first, then fuzz target
+compilation, extension tests and native tests on Linux, Windows and macOS in that order.
+Only after all tests pass does CI build the desktop packages in the same order, followed
+by Android. The first failure or cancellation skips the rest. Use **Re-run failed jobs**
+after a runner shortage to resume the chain. Each desktop upload follows that platform's
+smoke tests. Wait for the full run to pass before relying on all four platforms.
 Only run builds from revisions you trust.
 
 - Desktop artifacts named `drin-ci-<OS>-<architecture>` contain unsigned release binaries,
@@ -21,7 +26,8 @@ Only run builds from revisions you trust.
 
 Checksums detect corruption. They do not establish who built the package.
 CI never publishes a release or uses production keys. The separate
-[desktop release workflow](../.github/workflows/release.yml) is manually dispatched.
+[desktop release workflow](../.github/workflows/release.yml) is manually dispatched. It checks that the latest CI run for the
+selected commit succeeded before building Linux, Windows and macOS in sequence.
 
 ## 1. Versioning strategy
 

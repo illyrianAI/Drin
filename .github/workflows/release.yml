@@ -21,33 +21,36 @@ env:
   RUST_VERSION: '1.100.1'
 
 jobs:
-  package-desktop:
-    environment: release
+  verify-ci:
+    runs-on: ubuntu-latest
     permissions:
+      actions: read
+    steps:
+      - name: Require a successful CI run for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$GITHUB_SHA&per_page=1" --jq '.workflow_runs[0].conclusion')
+          if [[ "$result" != success ]]; then
+            echo "::error::Run CI successfully on $GITHUB_SHA before packaging."
+            exit 1
+          fi
+
+  package-linux:
+    needs: verify-ci
+    runs-on: ubuntu-latest
+    environment: release
+    permissions: &release_permissions
       contents: read
       id-token: write
       attestations: write
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - os: ubuntu-latest
-            platform: linux-x86_64
-            target: x86_64-unknown-linux-gnu
-            exe_ext: ""
-            source_archive: "true"
-          - os: windows-latest
-            platform: windows-x86_64
-            target: x86_64-pc-windows-msvc
-            exe_ext: ".exe"
-            source_archive: "false"
-          - os: macos-latest
-            platform: macos-aarch64
-            target: aarch64-apple-darwin
-            exe_ext: ""
-            source_archive: "false"
-    runs-on: ${{ matrix.os }}
-    steps:
+    env:
+      PLATFORM: linux-x86_64
+      TARGET: x86_64-unknown-linux-gnu
+      EXE_EXT: ""
+      SOURCE_ARCHIVE: "true"
+    steps: &release_steps
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
@@ -68,9 +71,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/drin-rel"
-          "target/release/extkit${{ matrix.exe_ext }}" pack examples/extensions/git/extension.json \
+          "target/release/extkit${{ env.EXE_EXT }}" pack examples/extensions/git/extension.json \
             --data-only -o "$RUNNER_TEMP/drin-rel/drin-git.dpx"
-          "target/release/extkit${{ matrix.exe_ext }}" check "$RUNNER_TEMP/drin-rel/drin-git.dpx"
+          "target/release/extkit${{ env.EXE_EXT }}" check "$RUNNER_TEMP/drin-rel/drin-git.dpx"
       - name: Sign Windows binaries with Authenticode
         if: runner.os == 'Windows' && inputs.sign
         shell: pwsh
@@ -140,22 +143,22 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          out="$RUNNER_TEMP/dist-${{ matrix.platform }}"
+          out="$RUNNER_TEMP/dist-${{ env.PLATFORM }}"
           set --
-          if [ "${{ matrix.source_archive }}" = "true" ]; then
+          if [ "${{ env.SOURCE_ARCHIVE }}" = "true" ]; then
             set -- --source-archive
           fi
           sign_status="unsigned-ci"
           if [ "${{ inputs.sign }}" = "true" ]; then
-            sign_status="signed-${{ matrix.platform }}"
+            sign_status="signed-${{ env.PLATFORM }}"
           fi
           python scripts/release-package.py package \
             --version "$RELEASE_VERSION" \
-            --binary "target/release/drin${{ matrix.exe_ext }}" \
-            --companion "target/release/drin-git${{ matrix.exe_ext }}" \
+            --binary "target/release/drin${{ env.EXE_EXT }}" \
+            --companion "target/release/drin-git${{ env.EXE_EXT }}" \
             --git-dpx "$RUNNER_TEMP/drin-rel/drin-git.dpx" \
-            --platform "${{ matrix.platform }}" \
-            --target "${{ matrix.target }}" \
+            --platform "${{ env.PLATFORM }}" \
+            --target "${{ env.TARGET }}" \
             --signing-status "$sign_status" \
             --out-dir "$out" \
             "$@"
@@ -177,7 +180,7 @@ jobs:
           trap 'rm -rf "$gnupg"' EXIT
           export GNUPGHOME="$gnupg"
           printf '%s' "$GPG_PRIVATE_KEY_B64" | base64 --decode | gpg --batch --import
-          out="$RUNNER_TEMP/dist-${{ matrix.platform }}"
+          out="$RUNNER_TEMP/dist-${{ env.PLATFORM }}"
           for f in "$out"/SHA256SUMS.txt "$out"/drin-*.tar.gz; do
             printf '%s' "$GPG_PASSPHRASE" | gpg --batch --yes --pinentry-mode loopback \
               --passphrase-fd 0 --armor --detach-sign "$f"
@@ -187,12 +190,36 @@ jobs:
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: |
-            ${{ runner.temp }}/dist-${{ matrix.platform }}/drin-*
-            ${{ runner.temp }}/dist-${{ matrix.platform }}/release-manifest.json
-            ${{ runner.temp }}/dist-${{ matrix.platform }}/SHA256SUMS.txt
+            ${{ runner.temp }}/dist-${{ env.PLATFORM }}/drin-*
+            ${{ runner.temp }}/dist-${{ env.PLATFORM }}/release-manifest.json
+            ${{ runner.temp }}/dist-${{ env.PLATFORM }}/SHA256SUMS.txt
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: drin-${{ inputs.version }}-${{ matrix.platform }}
+          name: drin-${{ inputs.version }}-${{ env.PLATFORM }}
           compression-level: 0
-          path: ${{ runner.temp }}/dist-${{ matrix.platform }}/*
+          path: ${{ runner.temp }}/dist-${{ env.PLATFORM }}/*
           if-no-files-found: error
+
+  package-windows:
+    needs: package-linux
+    runs-on: windows-latest
+    environment: release
+    permissions: *release_permissions
+    env:
+      PLATFORM: windows-x86_64
+      TARGET: x86_64-pc-windows-msvc
+      EXE_EXT: ".exe"
+      SOURCE_ARCHIVE: "false"
+    steps: *release_steps
+
+  package-macos:
+    needs: package-windows
+    runs-on: macos-latest
+    environment: release
+    permissions: *release_permissions
+    env:
+      PLATFORM: macos-aarch64
+      TARGET: aarch64-apple-darwin
+      EXE_EXT: ""
+      SOURCE_ARCHIVE: "false"
+    steps: *release_steps
