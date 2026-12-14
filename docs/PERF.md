@@ -1066,7 +1066,7 @@ The [initial CI run](https://github.com/illyrianAI/Drin/actions/runs/49367986909
 spent 6 min 38 s compiling Windows workspace tests within a 10 min 07 s test step.
 The subsequent Agent test build took 1 min 24 s. These are first-run timings.
 
-The [CI workflow](../.github/workflows/ci.yml) chains all ten jobs and keeps separate
-test and release dependency caches per OS. A failure in the first job skips nine jobs.
-A macOS test failure skips all four package jobs. Successful runs may take longer
-because jobs no longer overlap. Queue time depends on runner availability.
+The [CI workflow](../.github/workflows/ci.yml) runs eight jobs in sequence by default
+and keeps separate test and release dependency caches per OS. A failure in the first
+job skips the remaining seven. Optional macOS testing and packaging add two jobs.
+Successful runs may take longer because jobs no longer overlap.

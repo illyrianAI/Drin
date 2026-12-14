@@ -7,8 +7,7 @@ for JSON, JSONC (preview and validation), JSON Lines, Markdown, TOML, YAML, HTML
 Read the [release checklist and known gaps](docs/review/pre-beta.md), [release and signing guide](docs/RELEASE.md), [security reporting policy](SECURITY.md)
 and [license notices](THIRD_PARTY_NOTICES.md) before distributing a build.
 
-[Download CI test builds](docs/RELEASE.md#download-a-ci-build) for Linux, Windows, macOS and Android.
-The macOS Universal archive supports Intel and Apple Silicon.
+[Download CI test builds](docs/RELEASE.md#download-a-ci-build) for Linux, Windows and Android. macOS Actions are currently disabled.
 
 ## Build and run
 

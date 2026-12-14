@@ -9,18 +9,14 @@ Drin's public beta and subsequent releases.
 Open **Actions → CI**, choose the run for your commit and scroll to **Artifacts**.
 [CI](../.github/workflows/ci.yml) runs on pull requests, pushes to `main` and manual dispatch.
 CI runs one job at a time. Formatting and supply-chain checks run first, then fuzz target
-compilation, extension tests and native tests on Linux, Windows and macOS in that order.
+compilation, extension tests and native tests on Linux and then Windows.
 Only after all tests pass does CI build the desktop packages in the same order, followed
 by Android. The first failure or cancellation skips the rest. Use **Re-run failed jobs**
 after a runner shortage to resume the chain. Each desktop upload follows that platform's
-smoke tests. Wait for the full run to pass before relying on all four platforms.
+smoke tests. Wait for the full run to pass before using the artifacts.
 Only run builds from revisions you trust.
 
-- `drin-ci-macOS-Universal` contains both Intel and Apple Silicon slices in each of
-  `drin` and `drin-git`. CI runs the tests on `macos-15-intel`, builds the arm64 slice
-  separately, combines each executable with `lipo` and applies an ad hoc signature.
-  This does not establish Developer ID trust. No separate download is needed for arm64.
-- Desktop artifacts named `drin-ci-<OS>-<architecture>` contain release binaries without production signatures,
+- Desktop artifacts named `drin-ci-<OS>-<architecture>` contain unsigned release binaries,
   checksums and a manifest. Extract the Actions download and run
   `python scripts/release-package.py verify <extracted-directory>` with a trusted checkout.
 - `drin-ci-Android-dual` contains `Drin-dual-ci.apk` for arm64-v8a and x86_64, its SHA-256
@@ -31,11 +27,13 @@ Only run builds from revisions you trust.
 Checksums detect corruption. They do not establish who built the package.
 CI never publishes a release or uses production keys. The separate
 [desktop release workflow](../.github/workflows/release.yml) is manually dispatched. It checks that the latest CI run for the
-selected commit succeeded before building Linux, Windows and macOS in sequence.
-It then downloads the macOS package on an Apple Silicon runner, verifies its checksums,
-signatures and architecture slices, and runs the editor help and Git protocol checks.
-Require this native check before distribution. A successful Intel CI run alone does
-not verify Apple Silicon execution.
+selected commit succeeded before building Linux and Windows in sequence.
+
+macOS Actions are disabled by default. Both workflows retain the native Apple Silicon
+configuration. To opt in, set the repository Actions variable `DRIN_ENABLE_MACOS` to
+`true` and run CI again before dispatching a release. This adds macOS after Windows
+in both the test and desktop build stages. A run with macOS skipped provides no
+macOS release verification.
 
 ## 1. Versioning strategy
 
@@ -120,11 +118,6 @@ development credentials.
   resuming normal work.
 
 ### Linux and macOS
-
-On macOS verify both executables after extraction with `lipo -verify_arch x86_64 arm64 drin`
-and `lipo -verify_arch x86_64 arm64 drin-git`. Both commands must exit successfully.
-The manifest records both Rust targets as a comma-separated pair for Universal archives.
-
 - **Install:** Verify `SHA256SUMS.txt` (and `.asc` / `codesign` / `gh attestation verify`), extract
   the `.tar.gz`, and install `drin` (and `drin-git` if using Drin Git) into `~/.local/bin`.
 - **Upgrade / Rollback:** Close all instances cleanly, preserve `$XDG_CONFIG_HOME/drin` (Linux) or

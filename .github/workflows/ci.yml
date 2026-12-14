@@ -8,7 +8,6 @@ permissions:
   contents: read
 env:
   RUST_VERSION: '1.100.1'
-  BIN_DIR: target/release
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
@@ -148,12 +147,18 @@ jobs:
     steps: *test_steps
 
   test-macos:
+    if: vars.DRIN_ENABLE_MACOS == 'true'
     needs: test-windows
-    runs-on: macos-15-intel
+    runs-on: macos-latest
     steps: *test_steps
 
   desktop-linux:
-    needs: test-macos
+    # Only an intentionally disabled macOS check may be skipped.
+    needs: [test-windows, test-macos]
+    if: >-
+      !cancelled() && needs.test-windows.result == 'success' &&
+      (needs.test-macos.result == 'success' ||
+       (vars.DRIN_ENABLE_MACOS != 'true' && needs.test-macos.result == 'skipped'))
     runs-on: ubuntu-latest
     steps: &desktop_steps
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
@@ -163,9 +168,6 @@ jobs:
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with: { shared-key: desktop }
       - run: cargo build --locked --release -p drin -p git-companion -p extkit --bins
-      - name: Build and check Universal macOS executables
-        if: runner.os == 'macOS'
-        run: bash scripts/macos-universal.sh
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
         with: { python-version: '3.12' }
       - name: Prepare native desktop checks
@@ -184,15 +186,12 @@ jobs:
           set --
           if [ "$RUNNER_OS" = Windows ]; then ext=".exe"; fi
           if [ "$RUNNER_OS" = Linux ]; then set -- --source-archive; fi
-          if [ "$RUNNER_OS" = macOS ]; then
-            set -- --platform macos-universal --target x86_64-apple-darwin,aarch64-apple-darwin
-          fi
           version=$(python -c 'import tomllib; print(tomllib.load(open("Cargo.toml", "rb"))["workspace"]["package"]["version"])')
           "target/release/extkit$ext" pack examples/extensions/git/extension.json --data-only -o target/drin-git.dpx
           "target/release/extkit$ext" check target/drin-git.dpx
           python scripts/release-package.py package \
             --version "$version-ci.$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" \
-            --binary "$BIN_DIR/drin$ext" --companion "$BIN_DIR/drin-git$ext" \
+            --binary "target/release/drin$ext" --companion "target/release/drin-git$ext" \
             --git-dpx target/drin-git.dpx --signing-status unsigned-ci --out-dir target/dist "$@"
           python scripts/release-package.py verify target/dist
       - name: Collect desktop and editor measurements
@@ -202,7 +201,7 @@ jobs:
           mkdir -p target/desktop-metrics
           exe=drin
           if [ "$RUNNER_OS" = Windows ]; then exe=drin.exe; fi
-          cp "$BIN_DIR/$exe" "target/desktop-metrics/$exe"
+          cp "target/release/$exe" "target/desktop-metrics/$exe"
           checks=(cargo test --locked --release -p app-ui -p app-shell --lib --
                   input_frame_measurement native_clipboard_first_use_round_trip --ignored --nocapture --test-threads=1)
           if [ "$RUNNER_OS" = Linux ]; then checks=(xvfb-run -a "${checks[@]}"); fi
@@ -220,25 +219,29 @@ jobs:
             target/desktop-metrics/input.log
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
-          name: drin-ci-${{ runner.os }}-${{ runner.os == 'macOS' && 'Universal' || runner.arch }}
+          name: drin-ci-${{ runner.os }}-${{ runner.arch }}
           path: target/dist/*
           if-no-files-found: error
           compression-level: 0
 
   desktop-windows:
     needs: desktop-linux
+    if: ${{ !cancelled() && needs.desktop-linux.result == 'success' }}
     runs-on: windows-latest
     steps: *desktop_steps
 
   desktop-macos:
     needs: desktop-windows
-    env:
-      BIN_DIR: target/universal
-    runs-on: macos-15-intel
+    if: vars.DRIN_ENABLE_MACOS == 'true'
+    runs-on: macos-latest
     steps: *desktop_steps
 
   android-check:
-    needs: desktop-macos
+    needs: [desktop-windows, desktop-macos]
+    if: >-
+      !cancelled() && needs.desktop-windows.result == 'success' &&
+      (needs.desktop-macos.result == 'success' ||
+       (vars.DRIN_ENABLE_MACOS != 'true' && needs.desktop-macos.result == 'skipped'))
     # Verify the Android launcher and cfg(target_os = "android") UI/shell/I/O paths compile cleanly.
     runs-on: ubuntu-latest
     steps:
